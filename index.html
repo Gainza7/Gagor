@@ -3406,7 +3406,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.78";
+<script>window.GAGOR_VERSION = "1.79";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6476,7 +6476,7 @@ window.GAGOR_reducirFoto = function (file) {
               setAvisoMov('Movida al ' + ST.fmtFecha(f).toLowerCase() + (ocupado(f) ? ' · ese día ya tenía otra sesión' : '')); }
             function copiar() { var f = dia(); if (!f) return; var nid = ST.uid();
               commit(function (st) { var q = st.sesiones.filter(function (z) { return z.id === s.id; })[0]; if (!q) return;
-                st.sesiones.push({ id: nid, clienteId: q.clienteId, fecha: f, titulo: q.titulo, plantillaId: q.plantillaId || null, estado: 'pendiente', bloques: JSON.parse(JSON.stringify(q.bloques)), registros: {}, rpe: null, comentario: '', duracion: null }); });
+                st.sesiones.push({ id: nid, clienteId: q.clienteId, fecha: f, titulo: esDeGym(q.bloques) ? nombreGym(q.clienteId, f) : q.titulo, plantillaId: q.plantillaId || null, estado: 'pendiente', bloques: JSON.parse(JSON.stringify(q.bloques)), registros: {}, rpe: null, comentario: '', duracion: null }); });
               setAvisoMov('Copiada al ' + ST.fmtFecha(f).toLowerCase() + (ocupado(f) ? ' · ese día ya tenía otra sesión' : '')); setVerSes(nid); }
             return h('div', { className: 'dses__mov' },
               h('label', { className: 'dses__ml' }, h('span', null, puedeMover ? 'Mover o copiar a otro día' : 'Copiar a otro día'),
@@ -6785,7 +6785,7 @@ window.GAGOR_reducirFoto = function (file) {
                           if (pid === '__blanco') { nuevaSesion(c.id, d); return; }
                           if (pid === '__bici') { nuevaBici(c.id, d); return; }
                           if (pid === '__gen') { preguntarGen(c, d); return; }
-                          commit(function (st) { var pl = st.plantillas.filter(function (q) { return q.id === pid; })[0]; if (pl) st.sesiones.push(ST.sesionDesde(pl, c.id, d)); }); } },
+                          commit(function (st) { var pl = st.plantillas.filter(function (q) { return q.id === pid; })[0]; if (pl) { var ns = ST.sesionDesde(pl, c.id, d); if (esDeGym(ns.bloques)) ns.titulo = nombreGym(c.id, d); st.sesiones.push(ns); } }); } },
                         h('option', { value: '' }, 'Añadir sesión…'),
                         h('option', { value: '__blanco' }, '+ Sesión en blanco'),
                         h('option', { value: '__gen' }, '+ Generar sesión (preguntas)'),
@@ -6919,7 +6919,7 @@ window.GAGOR_reducirFoto = function (file) {
           h('div', { className: 'g-planner__grid' }, dias.map(function (d) {
             var ss = sesDia(d.iso);
             return h('div', { key: d.iso, className: 'g-planner__day', onDragOver: function (e) { e.preventDefault(); }, onDrop: function (e) { e.preventDefault(); var pid = drag.current; drag.current = null; if (!pid) return;
-                commit(function (st) { var pl = st.plantillas.filter(function (q) { return q.id === pid; })[0]; st.sesiones.push(ST.sesionDesde(pl, cliente.id, d.iso)); }); } },
+                commit(function (st) { var pl = st.plantillas.filter(function (q) { return q.id === pid; })[0]; if (!pl) return; var ns = ST.sesionDesde(pl, cliente.id, d.iso); if (esDeGym(ns.bloques)) ns.titulo = nombreGym(cliente.id, d.iso); st.sesiones.push(ns); }); } },
               h('span', { className: 'g-planner__dayname' }, d.label), h('span', { className: 'g-planner__date' }, d.date),
               ss.length ? ss.map(function (s) {
                 var fl = ST.ejerciciosPlanos(s);
@@ -6934,7 +6934,7 @@ window.GAGOR_reducirFoto = function (file) {
                     s.estado === 'hecha' ? null : h('button', { type: 'button', className: 'link', onClick: function () { setVerSes(s.id); } }, 'Mover'),
                     s.estado === 'hecha' ? null : h('button', { type: 'button', className: 'link', onClick: function () { commit(function (st) { st.sesiones = st.sesiones.filter(function (q) { return q.id !== s.id; }); }); } }, 'Quitar')));
               }) : h('span', { className: 'g-planner__empty' }, 'Descanso'),
-              h('select', { className: 'g-import__select', value: '', style: { marginTop: 'auto' }, onChange: function (e) { var pid = e.target.value; if (!pid) return; if (pid === '__blanco') { nuevaSesion(cliente.id, d.iso); return; } if (pid === '__bici') { nuevaBici(cliente.id, d.iso); return; } if (pid === '__gen') { preguntarGen(cliente, d.iso); return; } commit(function (st) { var pl = st.plantillas.filter(function (q) { return q.id === pid; })[0]; st.sesiones.push(ST.sesionDesde(pl, cliente.id, d.iso)); }); } },
+              h('select', { className: 'g-import__select', value: '', style: { marginTop: 'auto' }, onChange: function (e) { var pid = e.target.value; if (!pid) return; if (pid === '__blanco') { nuevaSesion(cliente.id, d.iso); return; } if (pid === '__bici') { nuevaBici(cliente.id, d.iso); return; } if (pid === '__gen') { preguntarGen(cliente, d.iso); return; } commit(function (st) { var pl = st.plantillas.filter(function (q) { return q.id === pid; })[0]; if (!pl) return; var ns = ST.sesionDesde(pl, cliente.id, d.iso); if (esDeGym(ns.bloques)) ns.titulo = nombreGym(cliente.id, d.iso); st.sesiones.push(ns); }); } },
                 h('option', { value: '' }, '+ Añadir…'), state.plantillas.map(function (p) { return h('option', { key: p.id, value: p.id }, p.nombre); }), h('option', { value: '__blanco' }, 'Sesión en blanco'), h('option', { value: '__gen' }, 'Generar sesión (preguntas)'), h('option', { value: '__bici' }, 'HIIT de bici')));
           }))),
         h('div', { key: 'cp', className: 'rowline', style: { justifyContent: 'flex-start', flexWrap: 'wrap' } },
@@ -7377,7 +7377,7 @@ window.GAGOR_reducirFoto = function (file) {
       return { titulo: nombreFoco + ' · ' + (r.tipo === 'potencia' ? 'potencia' : 'fuerza'), bloques: bloques, avisos: avisos, prop: prop, rpeProg: rpes.length ? Math.round(rpes.reduce(function (a, b) { return a + b; }, 0) / rpes.length * 10) / 10 : null };
     }
     function abrirGenerada(c, r) { var g = generarSesion(c, r);
-      setEd({ tipo: 'sesion', id: null, nombre: g.titulo, fecha: r.fecha, clienteId: c.id, volver: view === 'editor' && ed ? ed.volver : view, sucio: true, error: '', bloques: g.bloques, auto: { avisos: g.avisos, resp: r, prop: g.prop, rpeProg: g.rpeProg, fecha: new Date().toISOString() } }); setConf(''); setAviso(''); setView('editor'); }
+      setEd({ tipo: 'sesion', id: null, nombre: nombreGym(c.id, r.fecha), fecha: r.fecha, clienteId: c.id, volver: view === 'editor' && ed ? ed.volver : view, sucio: true, error: '', bloques: g.bloques, auto: { avisos: g.avisos, resp: r, prop: g.prop, rpeProg: g.rpeProg, fecha: new Date().toISOString() } }); setConf(''); setAviso(''); setView('editor'); }
     // 1 · al guardar una sesión generada: qué propuso y qué cambiaste
     function genLogDe(d) { var A = d.auto; if (!A || !A.prop) return null; var fin = []; d.bloques.forEach(function (b) { (b.ejercicios || []).forEach(function (e) { if (e.ejId) fin.push(e); }); });
       var finIds = fin.map(function (e) { return e.ejId; }), propIds = A.prop.map(function (q) { return q.ejId; });
@@ -7478,7 +7478,10 @@ window.GAGOR_reducirFoto = function (file) {
       trs.pop(); trs.push(ivBorrador({ tipo: 'calma', seg: 180, rpm: 75, res: '2', nota: 'Baja pulsaciones' }));
       setEd({ tipo: 'sesion', id: null, nombre: 'HIIT bici', fecha: fecha, clienteId: cid0, volver: view, sucio: true, error: '', bloques: [{ _u: ST.uid(), titulo: 'Bici · intervalos', ejercicios: [], _iv: null, intervalos: trs }] }); setConf(''); setAviso(''); setView('editor');
     }
-    function nuevaSesion(cid0, fecha) { setEd({ tipo: 'sesion', id: null, nombre: '', fecha: fecha, clienteId: cid0, volver: view, sucio: false, error: '', bloques: [{ _u: ST.uid(), titulo: 'Principal', ejercicios: [] }] }); setConf(''); setAviso(''); setView('editor'); }
+    // 1.79 · nombre por defecto de las sesiones de gimnasio: «Gym Mikel D. 04/12» (nombre del cliente y día dd/mm). Se puede cambiar a mano.
+    function nombreGym(cid, fecha) { var c0 = state.clientes.filter(function (q) { return q.id === cid; })[0]; return 'Gym ' + (c0 ? c0.nombre : '') + ' ' + String(fecha || '').slice(8, 10) + '/' + String(fecha || '').slice(5, 7); }
+    function esDeGym(bl) { return (bl || []).some(function (b) { return !b.intervalos; }); }
+    function nuevaSesion(cid0, fecha) { setEd({ tipo: 'sesion', id: null, nombre: nombreGym(cid0, fecha), fecha: fecha, clienteId: cid0, volver: view, sucio: false, error: '', bloques: [{ _u: ST.uid(), titulo: 'Principal', ejercicios: [] }] }); setConf(''); setAviso(''); setView('editor'); }
     var PATRONES_BASE = ['Rodilla dominante', 'Cadera dominante', 'Unilateral', 'Empuje', 'Tracción', 'Hombros', 'Brazos', 'Potencia', 'Core', 'Movilidad', 'Prevención', 'Condición', 'A. Exposito'];
     // 1.40 · grupos propios: cualquier grupo que tenga algún ejercicio (se sincroniza con los ejercicios) + los recién creados aún vacíos
     var PATRONES = PATRONES_BASE.concat((function () { var vistos = {}; state.ejercicios.forEach(function (x) { if (x.patron && PATRONES_BASE.indexOf(x.patron) < 0) vistos[x.patron] = 1; }); gruposNuevos.forEach(function (g) { if (PATRONES_BASE.indexOf(g) < 0) vistos[g] = 1; }); return Object.keys(vistos).sort(function (a, b) { return a.localeCompare(b, 'es'); }); })());
@@ -7663,7 +7666,7 @@ window.GAGOR_reducirFoto = function (file) {
           h('div', { className: 'rowline' }, h(G.Button, { size: 'md', variant: 'secondary', onClick: function () { setConf(''); } }, 'Seguir editando'), h(G.Button, { size: 'md', icon: 'borrar', className: 'g-btn--danger', onClick: salirSin }, 'Descartar'))) : null,
         h('div', { key: 'top', className: 'panel edx__top' },
           h(G.TextField, { label: esSesion ? 'Título' : 'Nombre', value: d.nombre, placeholder: esSesion ? 'Fuerza inferior' : 'Fuerza inferior · fase 1', onChange: function (v) { up(function (x) { x.nombre = v; }); } }),
-          esSesion ? h(G.TextField, { label: 'Fecha', type: 'date', value: d.fecha, onChange: function (v) { if (v) up(function (x) { x.fecha = v; }); } }) : null,
+          esSesion ? h(G.TextField, { label: 'Fecha', type: 'date', value: d.fecha, onChange: function (v) { if (v) up(function (x) { if (x.nombre === nombreGym(x.clienteId, x.fecha)) x.nombre = nombreGym(x.clienteId, v); x.fecha = v; }); } }) : null,
           h('div', { className: 'edx__sum' },
             h('span', null, h('b', null, res.ejercicios), res.ejercicios === 1 ? ' ejercicio' : ' ejercicios'),
             h('span', null, h('b', null, res.series), ' series'),
