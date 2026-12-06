@@ -913,7 +913,9 @@ div.g-exrow { cursor: default; }
 .g-exrow__name { font-size: 17px; line-height: 22px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .g-exrow__name.has-nota { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .g-exrow__nt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.g-exrow__nota { flex: 0 0 auto; display: inline-flex; color: var(--alert); }
+.g-exrow__nota { flex: 0 0 auto; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e0a63a; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.22); }
+.g-exrow__nota svg { stroke: #fff; }
+.g-exrow__nota svg path { fill: #fff; }
 .g-exrow__meta { font-size: 14px; line-height: 18px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .g-exrow.is-done .g-exrow__name { color: var(--ink-muted); }
 .g-exrow__side { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
@@ -2630,7 +2632,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return h(Tag, { type: p.onOpen ? 'button' : undefined, className: cx('g-exrow', done && 'is-done', p.current && 'is-current', p.className), onClick: p.onOpen },
       h('span', { className: 'g-exrow__n', 'aria-hidden': 'true' }, done ? h(Icon, { name: 'check', size: 16 }) : p.index),
       h('span', { className: 'g-exrow__body' },
-        h('span', { className: 'g-exrow__name' + (p.nota ? ' has-nota' : '') }, p.nota ? h('span', { className: 'g-exrow__nt' }, p.name) : p.name, p.nota ? h('span', { className: 'g-exrow__nota', role: 'img', 'aria-label': t('Tiene una nota del entrenador'), title: t('Tiene una nota del entrenador') }, h(Icon, { name: 'mensaje', size: 17 })) : null),
+        h('span', { className: 'g-exrow__name' + (p.nota ? ' has-nota' : '') }, p.nota ? h('span', { className: 'g-exrow__nt' }, p.name) : p.name, p.nota ? h('span', { className: 'g-exrow__nota', role: 'img', 'aria-label': t('Tiene una nota del entrenador'), title: t('Tiene una nota del entrenador') }, h(Icon, { name: 'mensaje', size: 14 })) : null),
         h('span', { className: 'g-exrow__meta' }, scheme + (p.extra ? ' \u00b7 ' + p.extra : ''))),
       p.progress ? h('span', { className: 'g-exrow__side' }, p.progress) : null,
       p.onOpen ? h(Icon, { name: 'adelante', size: 16, className: 'g-exrow__chev' }) : null);
@@ -3409,7 +3411,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.80";
+<script>window.GAGOR_VERSION = "1.81";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
