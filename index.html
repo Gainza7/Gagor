@@ -911,6 +911,9 @@ div.g-exrow { cursor: default; }
 .g-exrow.is-current .g-exrow__n { box-shadow: 0 0 0 2px var(--accent); color: var(--ink); }
 .g-exrow__body { display: grid; min-width: 0; gap: 2px; }
 .g-exrow__name { font-size: 17px; line-height: 22px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-exrow__name.has-nota { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.g-exrow__nt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-exrow__nota { flex: 0 0 auto; display: inline-flex; color: var(--alert); }
 .g-exrow__meta { font-size: 14px; line-height: 18px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .g-exrow.is-done .g-exrow__name { color: var(--ink-muted); }
 .g-exrow__side { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
@@ -2627,7 +2630,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return h(Tag, { type: p.onOpen ? 'button' : undefined, className: cx('g-exrow', done && 'is-done', p.current && 'is-current', p.className), onClick: p.onOpen },
       h('span', { className: 'g-exrow__n', 'aria-hidden': 'true' }, done ? h(Icon, { name: 'check', size: 16 }) : p.index),
       h('span', { className: 'g-exrow__body' },
-        h('span', { className: 'g-exrow__name' }, p.name),
+        h('span', { className: 'g-exrow__name' + (p.nota ? ' has-nota' : '') }, p.nota ? h('span', { className: 'g-exrow__nt' }, p.name) : p.name, p.nota ? h('span', { className: 'g-exrow__nota', role: 'img', 'aria-label': t('Tiene una nota del entrenador'), title: t('Tiene una nota del entrenador') }, h(Icon, { name: 'mensaje', size: 17 })) : null),
         h('span', { className: 'g-exrow__meta' }, scheme + (p.extra ? ' \u00b7 ' + p.extra : ''))),
       p.progress ? h('span', { className: 'g-exrow__side' }, p.progress) : null,
       p.onOpen ? h(Icon, { name: 'adelante', size: 16, className: 'g-exrow__chev' }) : null);
@@ -3406,7 +3409,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.79";
+<script>window.GAGOR_VERSION = "1.80";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -5559,7 +5562,7 @@ window.GAGOR_reducirFoto = function (file) {
             h('span', null, h('b', null, (hecho ? '✓ ' : '') + t(b.titulo)), h('small', null, t('Bici · ') + fmtS(tt0) + ' min · ' + b.intervalos.length + t(' tramos'))), h(G.Icon, { name: 'reproducir', size: 22 }), h(G.IntervalProfile, { tramos: b.intervalos })));
           return; }
         fl.forEach(function (fx, i) { if (fx.key.split('-')[0] !== String(bi)) return; var e = fx.e;
-          filas.push(h(G.ExerciseRow, { key: fx.key, index: ST.etiquetas(s.bloques)[fx.key] || i + 1, name: ST.nombreEj(state, e.ejId), sets: e.series, reps: ST.repTxt(e), load: e.carga, loadX: e.cargaX, state: exDone(s, fx) && s.estado !== 'pendiente' || (s.estado === 'hecha') ? 'done' : 'pending',
+          filas.push(h(G.ExerciseRow, { key: fx.key, index: ST.etiquetas(s.bloques)[fx.key] || i + 1, name: ST.nombreEj(state, e.ejId), nota: !!e.nota, sets: e.series, reps: ST.repTxt(e), load: e.carga, loadX: e.cargaX, state: exDone(s, fx) && s.estado !== 'pendiente' || (s.estado === 'hecha') ? 'done' : 'pending',
             onOpen: s.fecha <= hoyIso ? function () { setSesId(s.id); setIdx(i); setView('sesion'); } : undefined })); }); });
       return h(G.ListGroup, { title: ST.fmtFecha(s.fecha) + ' · ' + t(s.titulo), meta: meta }, filas);
     }
@@ -5787,7 +5790,7 @@ window.GAGOR_reducirFoto = function (file) {
                 var key = bi + '-' + ei; var fi = fl.findIndex(function (x) { return x.key === key; }); var fx = fl[fi];
                 var rr = regs(ses, key, e); var hechas = rr.filter(function (r) { return r.done; }).length;
                 var notaR = String(e.nota || '').trim();
-                return [h(G.ExerciseRow, { key: key, index: ST.etiquetas(ses.bloques)[key] || fi + 1, name: ST.nombreEj(state, e.ejId), sets: e.series, reps: ST.repTxt(e), load: e.carga, loadX: e.cargaX, rpe: e.rpe,
+                return [h(G.ExerciseRow, { key: key, index: ST.etiquetas(ses.bloques)[key] || fi + 1, name: ST.nombreEj(state, e.ejId), nota: !!e.nota, sets: e.series, reps: ST.repTxt(e), load: e.carga, loadX: e.cargaX, rpe: e.rpe,
                   state: exDone(ses, fx) ? 'done' : 'pending', current: fi === primero && tot.done > 0 && !exDone(ses, fx), progress: hechas && hechas < rr.length ? hechas + '/' + rr.length : null,
                   onOpen: function () { setIdx(fi); setView('sesion'); } })];
               }));
@@ -7625,7 +7628,7 @@ window.GAGOR_reducirFoto = function (file) {
       function ytIdDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
       function elegirEj(id) { var pk = pickEj; setPickEj(null); if (!pk || !id) return;
         if (pk.ei === null) up(function (x) { x.bloques[pk.bi].ejercicios.push({ _u: ST.uid(), _k: null, ejId: id, series: '3', reps: '8', lado: ST.esUnilateral(state, id), repsIzq: ST.esUnilateral(state, id) ? '8' : '', repsDer: ST.esUnilateral(state, id) ? '8' : '', seg: '', carga: '', descanso: '90', tempo: '', rpe: '', ss: '', nota: '' }); });
-        else up(function (x) { var q = x.bloques[pk.bi].ejercicios[pk.ei]; q.ejId = id; q.lado = ST.esUnilateral(state, id); if (q.lado) { q.repsIzq = q.repsIzq || q.reps; q.repsDer = q.repsDer || q.reps; } }); }
+        else up(function (x) { var q = x.bloques[pk.bi].ejercicios[pk.ei]; if (q.ejId !== id) q.nota = ''; /* 1.80 · la nota era del ejercicio anterior */ q.ejId = id; q.lado = ST.esUnilateral(state, id); if (q.lado) { q.repsIzq = q.repsIzq || q.reps; q.repsDer = q.repsDer || q.reps; } }); }
       var pickModal = pickEj ? (function () { var res0 = buscarEj(pickEj.q); var tot0 = res0.length; var mejor = res0[0];
         // 1.50 · todos los ejercicios, agrupados como en la Biblioteca; con búsqueda, dentro de cada grupo van por relevancia
         var grp = PATRONES.concat(['Otros']).map(function (g) { return { g: g, items: res0.filter(function (x) { return grupoDe(x) === g; }) }; }).filter(function (o) { return o.items.length; });
