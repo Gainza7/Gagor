@@ -2439,8 +2439,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return h(
       'header',
       { className: cx('g-head', p.className) },
-      p.onBack
-        ? h('button', { type: 'button', className: 'g-head__back', onClick: p.onBack, 'aria-label': t('Volver') }, h(Icon, { name: 'atras', size: 22 }))
+      (p.onBack || (!p.noBack && global.GAGOR && global.GAGOR.volver))
+        ? h('button', { type: 'button', className: 'g-head__back', onClick: p.onBack || global.GAGOR.volver, 'aria-label': t('Volver') }, h(Icon, { name: 'atras', size: 22 }))
         : null,
       h(
         'div',
@@ -3420,7 +3420,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.82";
+<script>window.GAGOR_VERSION = "1.83";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -5390,7 +5390,11 @@ window.GAGOR_reducirFoto = function (file) {
     var state = props.state, commit = props.commit, salir = props.salir, sync = props.sync || {};
     var cid = state.usuario.clienteId;
     var cliente = state.clientes.filter(function (c) { return c.id === cid; })[0];
-    var v = useState('hoy'); var view = v[0], setView = v[1];
+    var v = useState('hoy'); var view = v[0], setView0 = v[1];
+    var navR = React.useRef({ st: [] });
+    function setView(nx) { var n = navR.current; if (nx === view) return setView0(nx); if (nx === 'hoy') n.st = []; else if (n.st.length && n.st[n.st.length - 1] === nx) n.st.pop(); else { n.st.push(view); if (n.st.length > 30) n.st.shift(); } setView0(nx); }
+    function volverGen() { var n = navR.current; if (!n.st.length) return; setView0(n.st.pop()); }
+    G.volver = navR.current.st.length ? volverGen : null;
     var si = useState(null); var sesId = si[0], setSesId = si[1];
     var ix = useState(0); var idx = ix[0], setIdx = ix[1];
     var ivx = useState(0); var ivBi = ivx[0], setIvBi = ivx[1];
@@ -6343,7 +6347,11 @@ window.GAGOR_reducirFoto = function (file) {
 
   function Entrenador(props) {
     var state = props.state, commit = props.commit, salir = props.salir, sync = props.sync || {};
-    var v = useState('inicio'); var view = v[0], setView = v[1];
+    var v = useState('inicio'); var view = v[0], setView0 = v[1];
+    var navR = React.useRef({ st: [] });
+    function setView(nx) { var n = navR.current; if (nx === view) return setView0(nx); if (nx === 'inicio') n.st = []; else if (n.st.length && n.st[n.st.length - 1] === nx) n.st.pop(); else { n.st.push(view); if (n.st.length > 30) n.st.shift(); } setView0(nx); }
+    function volverGen() { var n = navR.current; if (!n.st.length) return; setView0(n.st.pop()); }
+    G.volver = navR.current.st.length ? volverGen : null;
     var cpy = useState(''); var copiado = cpy[0], setCopiado = cpy[1];
     var bj = useState(false); var bajaConf = bj[0], setBajaConf = bj[1];
     var cs = useState(state.clientes[0] ? state.clientes[0].id : null); var cid = cs[0], setCid = cs[1];
