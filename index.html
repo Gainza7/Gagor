@@ -1349,6 +1349,35 @@ body.scl .flback { opacity: 1; transform: none; pointer-events: auto; }
 .cwk__s.is-miss small { color: var(--warning, #8a5a00); font-weight: 600; }
 .cwk__s:hover { filter: brightness(.97); }
 .whist { display: grid; gap: 8px; }
+.mu__tg { border: 1px solid var(--line-strong); background: transparent; color: var(--ink); border-radius: 99px; padding: 5px 12px; font: 600 12.5px var(--font-sans); cursor: pointer; }
+.mu__tg.is-on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.mu__fechas { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.mu__fechas .g-input { min-width: 0; }
+.mu__rap { display: flex; gap: 6px; flex-wrap: wrap; }
+.mu__rap button { border: 1px solid var(--line); background: var(--surface-sunken); color: var(--ink-muted); border-radius: 99px; padding: 5px 10px; font: 600 12px var(--font-sans); cursor: pointer; }
+.mu__figs { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-sunken); border-radius: 16px; padding: 8px 4px 6px; }
+.mu__figs > div { display: grid; justify-items: center; gap: 2px; }
+.mu__figs span { font-size: 10.5px; letter-spacing: .12em; color: var(--ink-muted); }
+.mu__svg { width: 100%; max-width: 170px; height: auto; }
+.mu__svg .mu-b { fill: var(--line-strong); opacity: .55; }
+.mu__svg .mu-m { stroke: var(--surface-sunken); stroke-width: 1.6; cursor: pointer; }
+.mu__svg .mu-m.is-sel { stroke: var(--ink); stroke-width: 2.6; }
+.mu__svg .mu-v { font: 800 13px var(--font-sans); fill: #fff; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 3px; pointer-events: none; }
+.mu__leg { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-muted); }
+.mu__leg i { flex: 1; height: 8px; border-radius: 9px; background: linear-gradient(90deg, #36d27a, #b8e04a, #f2c230, #ef6a3a, #d42a2a, #6e0f12); }
+.mu__det { background: var(--surface-sunken); border-radius: 14px; padding: 10px 12px; display: grid; gap: 6px; }
+.mu__ejs { display: grid; gap: 4px; }
+.mu__ej, .mu__row { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; text-align: left; border: 0; background: transparent; color: var(--ink); font: 14px var(--font-sans); padding: 4px 0; cursor: pointer; }
+.mu__ej em, .mu__row em { font-style: normal; font-weight: 700; }
+.mu__row { grid-template-columns: 1fr 80px 34px; border-top: 1px solid var(--line); padding: 8px 2px; }
+.mu__row em { text-align: right; } .mu__row.is-sel { background: var(--surface-sunken); }
+.mu__bar { height: 7px; border-radius: 9px; background: var(--line); overflow: hidden; } .mu__bar i { display: block; height: 100%; border-radius: 9px; }
+.mu__ed { border-top: 1px solid var(--line); padding-top: 8px; }
+.mu__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mu__chip { border: 1px solid var(--line-strong); background: transparent; color: var(--ink-muted); border-radius: 99px; padding: 5px 10px; font: 600 12px var(--font-sans); cursor: pointer; }
+.mu__chip.is-p { background: #d42a2a; border-color: #d42a2a; color: #fff; } .mu__chip.is-s { background: #f2c230; border-color: #f2c230; color: #222; }
+.mu__lnk { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; font: inherit; cursor: pointer; }
+
 .whist__head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 6px; }
 .whist__w { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-card); overflow: hidden; }
 .whist__w > summary, .libre--fold > summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; list-style: none; }
@@ -3425,7 +3454,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.85";
+<script>window.GAGOR_VERSION = "1.86";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6379,7 +6408,7 @@ window.GAGOR_reducirFoto = function (file) {
     var acf = useState(null); var actF = acf[0], setActF = acf[1];
     var avv = useState(function () { try { return JSON.parse(localStorage.getItem('gagor_avisos_vistos') || '{}') || {}; } catch (e) { return {}; } }); var avVis = avv[0], setAvVis = avv[1];
     var avn = useState([]); var avNuevos = avn[0], setAvNuevos = avn[1];
-    var jts = useState(null); var jt = jts[0], setJt = jts[1];
+    var jts = useState(null); var jt = jts[0], setJt = jts[1]; var muS = useState(null); var muSt = muS[0], setMuSt = muS[1];
     var smn = useState(''); var saltoMano = smn[0], setSaltoMano = smn[1];
     var pke = useState(null); var pickEj = pke[0], setPickEj = pke[1];
     var gnq = useState(null); var genQ = gnq[0], setGenQ = gnq[1];
@@ -6867,7 +6896,7 @@ window.GAGOR_reducirFoto = function (file) {
                     h('div', { className: 'whist__body' }, modoSel ? h('button', { type: 'button', className: 'ms__wk', onClick: function () { var ids = g.map(function (q) { return q.id; }), todas = ids.every(function (id) { return mSel.ids.indexOf(id) >= 0; });
                         setMSel(Object.assign({}, mSel, { ids: todas ? mSel.ids.filter(function (id) { return ids.indexOf(id) < 0; }) : mSel.ids.concat(ids.filter(function (id) { return mSel.ids.indexOf(id) < 0; })) })); } }, g.every(function (q) { return mSel.ids.indexOf(q.id) >= 0; }) ? 'Quitar esta semana' : 'Elegir toda la semana') : null, g.map(fila)));
                 }) : h('p', { className: 'muted small', style: { margin: 0 } }, 'Aún no tiene sesiones.'));
-              return [carga.filter(function (x) { return x.value > 0; }).length >= 2 ? h(G.ProgressChart, { key: 'car', title: 'Carga semanal (gimnasio + por su cuenta)', unit: 'ua', data: carga }) : null, ActPanel(c), SaltoPanel(c), hist];
+              return [carga.filter(function (x) { return x.value > 0; }).length >= 2 ? h(G.ProgressChart, { key: 'car', title: 'Carga semanal (gimnasio + por su cuenta)', unit: 'ua', data: carga }) : null, MusculoPanel(c), ActPanel(c), SaltoPanel(c), hist];
             })()),
           h('div', { style: { display: 'grid', gap: '16px' } },
             (function () {
@@ -8348,6 +8377,131 @@ window.GAGOR_reducirFoto = function (file) {
                 if (!x) { x = { id: ST.uid(), clienteId: c.id, origen: 'entrenador' }; st.externos.push(x); }
                 x.fecha = a.fecha; x.minutos = min; x.rpe = a.rpe; x.tipo = ty[0]; x.titulo = ty[1]; if (km) x.km = km; else delete x.km; var des = conDes ? Number(a.des) || 0 : 0; if (des) x.desnivel = des; else delete x.desnivel; if (a.nota && a.nota.trim()) x.nota = a.nota.trim(); else delete x.nota; });
               setActF(null); } }, a.id ? 'Guardar cambios' : 'Añadir a su carga'))));
+    }
+    // ===== Carga por músculo (1.86): series hechas por grupo muscular en las fechas elegidas (solo en la ficha del entrenador) =====
+    var MU_G = [['hom', 'Hombros'], ['bic', 'Bíceps'], ['tri', 'Tríceps'], ['pec', 'Pectoral'], ['dor', 'Dorsal ancho'], ['tra', 'Trapecio / romboides / rot. externos'], ['glu', 'Glúteo'], ['cua', 'Cuádriceps'], ['isq', 'Isquiotibiales'], ['sur', 'Tríceps sural / tibial'], ['abd', 'Abdominales']];
+    var MU_N = {}; MU_G.forEach(function (g) { MU_N[g[0]] = g[1]; });
+    var MU_R = [
+      [/movilidad|estiramiento|gato-vaca|cadera 90|deslizamientos en pared|sentadilla profunda mantenida|bici|carrera|sprint|comba|trineo|ergometro|skierg|assault/, [], [], true],
+      [/curl femoral|nordic|nordico|leg curl|puente de isquio/, ['isq'], ['glu']],
+      [/curl/, ['bic'], []],
+      [/press banca agarre cerrado|press cerrado/, ['tri', 'pec'], ['hom']],
+      [/fondos en paralelas|fondos de pecho/, ['pec', 'tri'], ['hom']],
+      [/triceps|tricep|press frances|fondos en banco|fondos de triceps/, ['tri'], []],
+      [/pogo|gemel|soleo|tibial|pantorrilla|calf/, ['sur'], []],
+      [/cargada|clean|arrancada|snatch|envion/, ['glu', 'cua'], ['tra', 'isq']],
+      [/salto|saltad|jump|cajon pliometrico/, ['cua', 'glu'], ['sur']],
+      [/press militar|press de hombro|press hombro|arnold|push press|press a un brazo|press landmine/, ['hom'], ['tri']],
+      [/press|flexion|aperturas|pec deck|cruce de poleas|push ?up/, ['pec'], ['tri', 'hom']],
+      [/elevaciones? (laterales|frontales)|pajaro|reverse fly/, ['hom'], []],
+      [/face pull|y-t-w|ytw|rotacion externa|remo al menton|encogimiento|romboide|trapecio/, ['tra'], ['hom']],
+      [/dominada|jalon|pullover|pull ?up|chin ?up/, ['dor'], ['bic', 'tra']],
+      [/remo(?!ergometro)/, ['dor', 'tra'], ['bic']],
+      [/hip thrust|puente de gluteo|puente gluteo|patada de gluteo|abduccion|paso lateral|monster walk|clamshell|almeja/, ['glu'], ['isq']],
+      [/peso muerto rumano|peso muerto a una pierna|rdl|buenos dias|stiff/, ['isq', 'glu'], []],
+      [/hiperextension|peso muerto|swing/, ['glu', 'isq'], ['cua']],
+      [/extension de (cuadriceps|rodilla)|sissy|sentadilla isometrica|wall sit/, ['cua'], []],
+      [/zancada|bulgara|split|subida al cajon|step ?up|sentadilla (dividida|a una pierna|skater|cosaca)|pistol|bajada excentrica/, ['cua', 'glu'], ['isq']],
+      [/sentadilla|prensa|squat|hack|goblet/, ['cua'], ['glu']],
+      [/copenhague|copenhagen/, [], ['abd']],
+      [/lanzamiento|slam|balon medicinal/, ['abd'], ['hom']],
+      [/paseo|granjero|carry/, ['abd'], ['tra']],
+      [/plancha|plank|hollow|dead ?bug|bird ?dog|pallof|rueda|rollout|crunch|abdominal|lenador|elevacion de piernas|v-up|russian|anti-?rotacion/, ['abd'], []]
+    ];
+    var MU_P = { 'Rodilla dominante': [['cua'], ['glu']], 'Cadera dominante': [['glu', 'isq'], []], 'Empuje': [['pec'], ['tri', 'hom']], 'Tracción': [['dor'], ['bic', 'tra']], 'Unilateral': [['cua', 'glu'], []], 'Core': [['abd'], []], 'Potencia': [['cua', 'glu'], []] };
+    function muNorm(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+    function muDe(ej) {
+      if (!ej) return { p: [], s: [] };
+      if (ej.musc && (ej.musc.p || ej.musc.s)) return { p: ej.musc.p || [], s: ej.musc.s || [], manual: true };
+      if (ej.patron === 'Movilidad' || ej.patron === 'Condición') return { p: [], s: [], nada: true };
+      var n = muNorm(ej.nombre);
+      for (var i = 0; i < MU_R.length; i++) if (MU_R[i][0].test(n)) return { p: MU_R[i][1], s: MU_R[i][2], nada: !!MU_R[i][3] };
+      var pp = MU_P[ej.patron]; return pp ? { p: pp[0], s: pp[1] } : { p: [], s: [] };
+    }
+    function muCol(n, sem) { n = n / (sem || 1); var S = [[0, [54, 210, 122]], [.3, [184, 224, 74]], [.5, [242, 194, 48]], [.7, [239, 106, 58]], [.85, [212, 42, 42]], [1, [110, 15, 18]]], t = Math.min(n / 20, 1);
+      for (var i = 1; i < S.length; i++) if (t <= S[i][0]) { var a = S[i - 1], b = S[i], k = (t - a[0]) / (b[0] - a[0]); return 'rgb(' + a[1].map(function (v, j) { return Math.round(v + (b[1][j] - v) * k); }).join(',') + ')'; } }
+    function muCalc(cid, desde, hasta) {
+      var tot = {}, det = {}, sin = {}; MU_G.forEach(function (g) { tot[g[0]] = 0; det[g[0]] = {}; });
+      state.sesiones.forEach(function (s) {
+        if (s.clienteId !== cid || s.local || s.fecha < desde || s.fecha > hasta) return;
+        ST.ejerciciosPlanos(s).forEach(function (fx) {
+          var e = fx.e, rr = ((s.registros || {})[fx.key] || []).filter(function (r) { return r.done; });
+          var n = rr.length || (s.estado === 'hecha' ? (Number(e.series) || 0) : 0); if (!n) return;
+          var ej = ST.ejercicio ? ST.ejercicio(state, e.ejId) : state.ejercicios.filter(function (x) { return x.id === e.ejId; })[0];
+          var m = muDe(ej); if (!m.p.length && !m.s.length) { if (ej && !m.nada && !m.manual) sin[ej.id] = ej.nombre; return; }
+          function add(k, v) { if (tot[k] == null) return; tot[k] += v; var nm = ej ? ej.nombre : e.ejId; det[k][nm] = (det[k][nm] || 0) + v; }
+          m.p.forEach(function (k) { add(k, n); }); m.s.forEach(function (k) { add(k, n / 2); });
+        });
+      });
+      return { tot: tot, det: det, sin: sin };
+    }
+    var MU_BASE = '<ellipse class="mu-b" cx="120" cy="46" rx="20" ry="25"/><path class="mu-b" d="M110,66 L130,66 L133,88 L107,88Z"/>'
+      + '<path class="mu-b" d="M80,90 Q120,80 160,90 L170,140 Q166,190 156,224 L152,250 L88,250 L84,224 Q74,190 70,140Z"/><path class="mu-b" d="M88,244 L152,244 L161,294 L120,306 L79,294Z"/>';
+    var MU_L = '<path class="mu-b" d="M64,96 L84,104 L76,192 L52,188Z"/><path class="mu-b" d="M52,190 L75,194 L66,266 L45,262Z"/><ellipse class="mu-b" cx="54" cy="281" rx="9" ry="14"/>'
+      + '<path class="mu-b" d="M80,286 L120,302 L116,394 L88,394Z"/><path class="mu-b" d="M89,396 L115,396 L111,478 L95,478Z"/><ellipse class="mu-b" cx="102" cy="488" rx="11" ry="9"/>';
+    function muMir(s) { return '<g transform="matrix(-1 0 0 1 240 0)">' + s + '</g>'; }
+    function muFig(lado, tot, sel, vals, sem) {
+      function z(k, s, sim, tx, ty) { var v = tot[k] || 0; return '<g data-k="' + k + '" class="mu-m' + (sel === k ? ' is-sel' : '') + '" fill="' + muCol(v, sem) + '">' + s + (sim === false ? '' : muMir(s)) + '</g>'
+        + (vals ? '<text class="mu-v" x="' + tx + '" y="' + ty + '" data-k="' + k + '">' + (Math.round(v * 2) / 2).toString().replace('.', ',') + '</text>' : ''); }
+      var out = MU_BASE + MU_L + muMir(MU_L);
+      if (lado === 'f') out += z('hom', '<path d="M64,98 Q70,88 86,92 Q90,108 82,124 Q68,128 60,116Z"/>', true, 73, 112)
+        + z('pec', '<path d="M88,100 Q104,93 118,99 L118,136 Q102,146 88,136 Q83,118 88,100Z"/>', true, 104, 122)
+        + z('bic', '<path d="M62,128 Q72,126 78,134 L74,176 Q66,184 58,174 Q56,148 62,128Z"/>', true, 67, 158)
+        + z('abd', '<rect x="104" y="146" width="15" height="22" rx="5"/><rect x="104" y="171" width="15" height="22" rx="5"/><rect x="104" y="196" width="15" height="22" rx="5"/><rect x="105" y="221" width="14" height="24" rx="6"/>', true, 120, 200)
+        + z('cua', '<path d="M86,298 Q100,290 117,306 L113,382 Q102,394 93,384 Q82,338 86,298Z"/>', true, 101, 344)
+        + z('sur', '<path d="M95,404 Q101,400 105,406 L104,462 Q100,468 97,462Z"/>', true, 100, 440);
+      else out += z('tra', '<path d="M106,76 L134,76 L160,96 L146,116 L132,156 L120,172 L108,156 L94,116 L80,96Z"/>', false, 120, 120)
+        + z('hom', '<path d="M64,98 Q70,88 84,92 Q86,108 80,124 Q68,128 60,116Z"/>', true, 72, 112)
+        + z('dor', '<path d="M88,122 L96,124 L106,158 L118,178 L114,222 Q96,212 86,176 Q80,148 88,122Z"/>', true, 98, 178)
+        + z('tri', '<path d="M60,128 Q70,124 78,132 L75,178 Q66,186 58,176 Q55,150 60,128Z"/>', true, 67, 158)
+        + z('glu', '<path d="M88,250 Q104,246 118,256 L118,294 Q102,302 86,292 Q82,268 88,250Z"/>', true, 103, 278)
+        + z('isq', '<path d="M86,304 L117,306 L113,388 L93,388 Q84,346 86,304Z"/>', true, 101, 350)
+        + z('sur', '<path d="M92,400 Q102,392 112,402 L110,446 Q102,458 94,446 Q88,420 92,400Z"/>', true, 101, 428);
+      return out;
+    }
+    function MusculoPanel(c) {
+      var lun = ST.semanaDe(hoyIso), mu = muSt && muSt.cid === c.id ? muSt : { cid: c.id, desde: lun, hasta: ST.iso(ST.addDays(new Date(lun + 'T12:00:00'), 6)), sel: null, vals: false, edit: null };
+      function set(p) { setMuSt(Object.assign({}, mu, p)); }
+      var r = muCalc(c.id, mu.desde, mu.hasta);
+      var dias = Math.round((new Date(mu.hasta + 'T12:00:00') - new Date(mu.desde + 'T12:00:00')) / 864e5) + 1, sem = Math.max(1, dias / 7);
+      function clic(ev) { var t = ev.target.closest && ev.target.closest('[data-k]'); if (t) set({ sel: mu.sel === t.getAttribute('data-k') ? null : t.getAttribute('data-k'), edit: null }); }
+      function rapido(tipo) { if (tipo === 'sem') set({ desde: lun, hasta: ST.iso(ST.addDays(new Date(lun + 'T12:00:00'), 6)) });
+        else if (tipo === 'ant') { var l2 = ST.iso(ST.addDays(new Date(lun + 'T12:00:00'), -7)); set({ desde: l2, hasta: ST.iso(ST.addDays(new Date(l2 + 'T12:00:00'), 6)) }); }
+        else set({ desde: ST.iso(ST.addDays(new Date(hoyIso + 'T12:00:00'), -27)), hasta: hoyIso }); }
+      function fmt(v) { return (Math.round(v * 2) / 2).toString().replace('.', ','); }
+      function editor(ejId) {
+        var ej = state.ejercicios.filter(function (x) { return x.id === ejId; })[0]; if (!ej) return null; var m = muDe(ej);
+        function rol(k) { return m.p.indexOf(k) >= 0 ? 'p' : (m.s.indexOf(k) >= 0 ? 's' : ''); }
+        function cambia(k) { var p = m.p.filter(function (x) { return x !== k; }), s = m.s.filter(function (x) { return x !== k; }), ro = rol(k);
+          if (ro === '') p.push(k); else if (ro === 'p') s.push(k);
+          commit(function (st) { var x = st.ejercicios.filter(function (q) { return q.id === ejId; })[0]; if (x) x.musc = { p: p, s: s }; }); }
+        return h('div', { className: 'mu__ed' }, h('p', { className: 'small', style: { margin: '0 0 6px' } }, h('b', null, ej.nombre), ' · toca para cambiar: principal (1 serie) → secundario (½) → nada'),
+          h('div', { className: 'mu__chips' }, MU_G.map(function (g) { var ro = rol(g[0]); return h('button', { key: g[0], type: 'button', className: 'mu__chip' + (ro ? ' is-' + ro : ''), onClick: function () { cambia(g[0]); } }, g[1] + (ro === 'p' ? ' · 1' : ro === 's' ? ' · ½' : '')); })),
+          h('div', { className: 'rowline', style: { justifyContent: 'flex-start', gap: '8px', marginTop: '8px' } },
+            m.manual ? h(G.Button, { size: 'sm', variant: 'ghost', onClick: function () { commit(function (st) { var x = st.ejercicios.filter(function (q) { return q.id === ejId; })[0]; if (x) delete x.musc; }); } }, 'Volver a lo automático') : null,
+            h(G.Button, { size: 'sm', variant: 'secondary', onClick: function () { set({ edit: null }); } }, 'Hecho')));
+      }
+      var ids = {}; state.ejercicios.forEach(function (x) { ids[x.nombre] = x.id; });
+      var lista = MU_G.map(function (g) { return { k: g[0], n: g[1], v: r.tot[g[0]] }; }).sort(function (a, b) { return b.v - a.v; });
+      var sinL = Object.keys(r.sin).map(function (id) { return { id: id, n: r.sin[id] }; });
+      return h('div', { key: 'mu', className: 'whist mu' },
+        h('div', { className: 'whist__head' }, h('span', { className: 'g-list__title' }, 'Carga por músculo'),
+          h('button', { type: 'button', className: 'mu__tg' + (mu.vals ? ' is-on' : ''), onClick: function () { set({ vals: !mu.vals }); } }, mu.vals ? 'Ocultar valores' : 'Ver valores')),
+        h('div', { className: 'mu__fechas' }, h('input', { type: 'date', className: 'g-input', value: mu.desde, onChange: function (e) { if (e.target.value) set({ desde: e.target.value }); } }), h('span', { className: 'muted small' }, 'a'),
+          h('input', { type: 'date', className: 'g-input', value: mu.hasta, onChange: function (e) { if (e.target.value) set({ hasta: e.target.value }); } })),
+        h('div', { className: 'mu__rap' }, [['sem', 'Esta semana'], ['ant', 'Semana pasada'], ['4s', 'Últimas 4 semanas']].map(function (o) { return h('button', { key: o[0], type: 'button', onClick: function () { rapido(o[0]); } }, o[1]); })),
+        h('div', { className: 'mu__figs', onClick: clic },
+          ['f', 'b'].map(function (l) { return h('div', { key: l }, h('svg', { viewBox: '36 16 168 484', className: 'mu__svg', dangerouslySetInnerHTML: { __html: muFig(l, r.tot, mu.sel, mu.vals, sem) } }), h('span', null, l === 'f' ? 'DELANTE' : 'DETRÁS')); })),
+        h('div', { className: 'mu__leg' }, h('span', null, 'Fresco'), h('i'), h('span', null, 'Muy cargado')),
+        mu.sel ? h('div', { className: 'mu__det' }, h('b', null, MU_N[mu.sel] + ' · ' + fmt(r.tot[mu.sel]) + ' series'),
+          Object.keys(r.det[mu.sel]).length ? h('div', { className: 'mu__ejs' }, Object.keys(r.det[mu.sel]).sort(function (a, b) { return r.det[mu.sel][b] - r.det[mu.sel][a]; }).map(function (nm) {
+            return h('button', { key: nm, type: 'button', className: 'mu__ej', onClick: function () { set({ edit: ids[nm] || null }); } }, h('span', null, nm), h('em', null, fmt(r.det[mu.sel][nm]))); }))
+            : h('p', { className: 'muted small', style: { margin: '4px 0 0' } }, 'Nada de este grupo en estas fechas.'),
+          mu.edit ? editor(mu.edit) : (Object.keys(r.det[mu.sel]).length ? h('p', { className: 'muted small', style: { margin: '6px 0 0' } }, 'Toca un ejercicio si sus músculos no están bien.') : null)) : null,
+        mu.vals ? h('div', { className: 'mu__lst' }, lista.map(function (o) { return h('button', { key: o.k, type: 'button', className: 'mu__row' + (mu.sel === o.k ? ' is-sel' : ''), onClick: function () { set({ sel: mu.sel === o.k ? null : o.k, edit: null }); } },
+          h('span', null, o.n), h('span', { className: 'mu__bar' }, h('i', { style: { width: Math.min(o.v / sem / 20, 1) * 100 + '%', background: muCol(o.v, sem) } })), h('em', null, fmt(o.v))); })) : null,
+        sinL.length ? h('p', { className: 'muted small', style: { margin: 0 } }, 'Sin músculo asignado (no cuentan): ', sinL.map(function (o, i) { return h('button', { key: o.id, type: 'button', className: 'mu__lnk', onClick: function () { set({ edit: o.id, sel: mu.sel || 'abd' }); } }, o.n + (i < sinL.length - 1 ? ', ' : '')); })) : null,
+        h('p', { className: 'muted small', style: { margin: 0 } }, 'Cuenta las series hechas (si cerró la sesión sin apuntar, las programadas). Principal 1 serie, secundario ½.' + (sem > 1 ? ' El color va por series a la semana (' + dias + ' días); los números son el total.' : '')));
     }
     function ActPanel(c) {
       var lista = state.externos.filter(function (x) { return x.clienteId === c.id; }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
