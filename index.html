@@ -3425,7 +3425,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.84";
+<script>window.GAGOR_VERSION = "1.85";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6495,7 +6495,7 @@ window.GAGOR_reducirFoto = function (file) {
                 rr.length ? h('div', { className: 'dses__sets' }, rr.map(function (r, i) { return h('span', { key: i }, (r.carga !== null && r.carga !== undefined && r.carga !== '' ? (e.cargaX === 2 ? '2 \u00d7 ' : '') + nn(r.carga) + ' kg × ' : '') + nn(r.reps) + (r.repsD !== undefined && r.repsD !== null && e.lado ? '/' + nn(r.repsD) : '') + (r.carga !== null && r.carga !== undefined && r.carga !== '' ? '' : ' reps')); })) : null))];
           })),
           (function () {
-            var man = ST.iso(ST.addDays(new Date((s.fecha > hoyIso ? s.fecha : hoyIso) + 'T12:00:00'), 1));
+            var man = ST.iso(ST.hoy);
             var puedeMover = s.estado !== 'hecha';
             function dia() { var el = document.getElementById('dsesDia'); return el && el.value; }
             function ocupado(f) { return state.sesiones.some(function (q) { return q.clienteId === s.clienteId && q.fecha === f && q.id !== s.id && !q.local; }); }
