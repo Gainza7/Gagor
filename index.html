@@ -3453,7 +3453,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.87";
+<script>window.GAGOR_VERSION = "1.88";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6412,7 +6412,7 @@ window.GAGOR_reducirFoto = function (file) {
     var pke = useState(null); var pickEj = pke[0], setPickEj = pke[1];
     var gnq = useState(null); var genQ = gnq[0], setGenQ = gnq[1];
     var apo = useState(false); var aprOpen = apo[0], setAprOpen = apo[1];
-    var mte = useState(false); var modoEtiq = mte[0], setModoEtiq = mte[1]; var ete = useState(null); var etiqAbierto = ete[0], setEtiqAbierto = ete[1];
+    var mte = useState(false); var modoEtiq = mte[0], setModoEtiq = mte[1]; var mmu = useState(false); var modoMu = mmu[0], setModoMu = mmu[1]; var ete = useState(null); var etiqAbierto = ete[0], setEtiqAbierto = ete[1];
     var gnv = useState([]); var gruposNuevos = gnv[0], setGruposNuevos = gnv[1]; var gtx = useState(''); var grupoTxt = gtx[0], setGrupoTxt = gtx[1];
     var mc = useState(null); var mesCal = mc[0], setMesCal = mc[1];
     var ta = useState(false); var show = ta[0], setShow = ta[1];
@@ -7988,7 +7988,7 @@ window.GAGOR_reducirFoto = function (file) {
           h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
             h(G.Button, { size: 'md', icon: 'check', onClick: function () { commit(function (st) { mover.forEach(function (m) { var x = st.ejercicios.filter(function (q) { return q.id === m.id; })[0]; if (x) x.patron = m.a; }); }); setAviso('Movidos ' + mover.length + ' ejercicios a Hombros y Brazos.'); } }, 'Moverlos'),
             h(G.Button, { size: 'md', variant: 'ghost', onClick: function () { try { localStorage.setItem('gagor_grupos_17', 'no'); } catch (e) {} setAviso('Vale, se quedan donde estaban. Puedes cambiar el grupo de cualquiera al editarlo.'); } }, 'Dejarlos como están'))) : null,
-        h(G.AppHeader, { key: 'h', title: 'Biblioteca', subtitle: state.ejercicios.length + (modoEtiq ? ' ejercicios · di qué papel tiene cada uno y qué zonas carga' : (modoGrupos ? ' ejercicios · elige el grupo de cada uno' : ' ejercicios · toca uno para editarlo')), action: h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, modoEtiq ? null : h(G.Button, { size: 'md', variant: modoGrupos ? 'primary' : 'secondary', icon: modoGrupos ? 'check' : 'editar', onClick: function () { setModoGrupos(!modoGrupos); } }, modoGrupos ? 'Listo' : 'Cambiar grupos'),
+        h(G.AppHeader, { key: 'h', title: 'Biblioteca', subtitle: state.ejercicios.length + (modoMu ? ' ejercicios · qué músculos trabaja cada uno (para «Carga por músculo»)' : modoEtiq ? ' ejercicios · di qué papel tiene cada uno y qué zonas carga' : (modoGrupos ? ' ejercicios · elige el grupo de cada uno' : ' ejercicios · toca uno para editarlo')), action: modoMu ? h(G.Button, { size: 'md', icon: 'check', onClick: function () { setModoMu(false); setEtiqAbierto(null); } }, 'Listo') : h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, modoEtiq || modoGrupos ? null : h(G.Button, { size: 'md', variant: 'secondary', icon: 'semana', onClick: function () { setModoMu(true); setEtiqAbierto(null); } }, 'Músculos'), modoEtiq ? null : h(G.Button, { size: 'md', variant: modoGrupos ? 'primary' : 'secondary', icon: modoGrupos ? 'check' : 'editar', onClick: function () { setModoGrupos(!modoGrupos); } }, modoGrupos ? 'Listo' : 'Cambiar grupos'),
           modoGrupos ? null : h(G.Button, { size: 'md', variant: modoEtiq ? 'primary' : 'secondary', icon: modoEtiq ? 'check' : 'plantilla', onClick: function () { setModoEtiq(!modoEtiq); setEtiqAbierto(null); } }, modoEtiq ? 'Listo' : 'Etiquetar para el generador'),
           modoEtiq ? null : h(G.Button, { size: 'md', variant: 'ghost', icon: 'informe', onClick: function () { setAprOpen(true); } }, 'Generador: lo aprendido'), editando && !modoGrupos && !modoEtiq ? h(G.Button, { size: 'md', variant: 'secondary', icon: 'mas', onClick: limpiar }, 'Nuevo ejercicio') : null) }),
         nuevos.length ? h('div', { key: 'nv', className: 'panel rowline', style: { flexWrap: 'wrap' } }, h('p', { style: { margin: 0 } }, h('b', null, nuevos.length + ' ejercicios nuevos'), ' en la biblioteca de GAGOR, con su técnica explicada. Los tuyos no se tocan.'),
@@ -8022,7 +8022,22 @@ window.GAGOR_reducirFoto = function (file) {
                   h('button', { type: 'button', className: 'etq__chip is-z' + (T.impacto ? ' is-on' : ''), 'aria-pressed': T.impacto ? 'true' : 'false', onClick: function () { tog('impacto'); } }, 'Impacto / saltos')),
                 man ? h('button', { type: 'button', className: 'apr__undo', style: { justifySelf: 'start' }, onClick: function () { var id = x.id; commit(function (st) { var y = st.ejercicios.filter(function (q) { return q.id === id; })[0]; if (y && y.gen) { y.gen = Object.assign({}, y.gen); delete y.gen.tags; } }); } }, 'Volver a automático') : null) : null);
           })); })) : null,
-        modoEtiq ? null : h('div', { key: 'c', className: 'cols' },
+        // 1.88 · músculos de cada ejercicio para «Carga por músculo» (ficha del cliente); lo manual manda sobre lo automático
+        modoMu ? h('div', { key: 'mus', className: 'etq' }, h('p', { className: 'muted small', style: { margin: 0 } }, 'Al abrir uno sale lo que la app deduce sola. Toca un músculo para cambiarlo: principal (cuenta 1 serie) → secundario (½) → nada. Lo que cambies queda «a mano» y vale para todos los clientes. Usa el buscador y los filtros para ir más rápido.'),
+          grupos.map(function (g) { return h(G.ListGroup, { key: g.pt, title: g.pt, meta: g.items.length + (g.items.length === 1 ? ' ejercicio' : ' ejercicios') }, g.items.map(function (x) {
+            var m = muDe(x), man = !!m.manual, abierto = etiqAbierto === x.id;
+            function rol(k) { return m.p.indexOf(k) >= 0 ? 'p' : (m.s.indexOf(k) >= 0 ? 's' : ''); }
+            function cambia(k) { var pp = m.p.filter(function (q) { return q !== k; }), ss = m.s.filter(function (q) { return q !== k; }), ro = rol(k); if (ro === '') pp.push(k); else if (ro === 'p') ss.push(k);
+              var id = x.id; commit(function (st) { var y = st.ejercicios.filter(function (q) { return q.id === id; })[0]; if (y) y.musc = { p: pp, s: ss }; }); }
+            return h('div', { key: x.id, className: 'etq__row' },
+              h('button', { type: 'button', className: 'etq__hd', 'aria-expanded': abierto ? 'true' : 'false', onClick: function () { setEtiqAbierto(abierto ? null : x.id); } },
+                h('span', null, h('b', null, x.nombre), h('span', { className: 'etq__sum' }, m.p.map(function (k) { return h('i', { key: k }, MU_N[k]); }), m.s.map(function (k) { return h('i', { key: 's' + k, className: 'is-z' }, MU_N[k] + ' ½'); }), !m.p.length && !m.s.length ? h('i', { key: 'none' }, m.nada ? 'No cuenta (movilidad / cardio)' : 'Sin músculo: no cuenta') : null)),
+                h('span', { className: 'etq__badge' + (man ? ' is-man' : '') }, man ? 'a mano' : 'auto')),
+              abierto ? h('div', { className: 'etq__body' },
+                h('div', { className: 'mu__chips' }, MU_G.map(function (q) { var ro = rol(q[0]); return h('button', { key: q[0], type: 'button', className: 'mu__chip' + (ro ? ' is-' + ro : ''), onClick: function () { cambia(q[0]); } }, q[1] + (ro === 'p' ? ' · 1' : ro === 's' ? ' · ½' : '')); })),
+                man ? h('button', { type: 'button', className: 'apr__undo', style: { justifySelf: 'start' }, onClick: function () { var id = x.id; commit(function (st) { var y = st.ejercicios.filter(function (q) { return q.id === id; })[0]; if (y) delete y.musc; }); } }, 'Volver a automático') : null) : null);
+          })); })) : null,
+        modoEtiq || modoMu ? null : h('div', { key: 'c', className: 'cols' },
           h('div', { className: 'stack' }, grupos.length ? grupos.map(function (g) { return h(G.ListGroup, { key: g.pt, title: g.pt, meta: g.items.length + (g.items.length === 1 ? ' ejercicio' : ' ejercicios') }, g.items.map(function (x) { if (modoGrupos) { var ops = PATRONES.indexOf(x.patron) >= 0 ? PATRONES : [x.patron].concat(PATRONES); return h('div', { key: x.id, className: 'gmov' }, h('span', null, x.nombre), h('select', { value: x.patron, 'aria-label': 'Grupo de ' + x.nombre, onChange: function (ev) { var nv = ev.target.value; commit(function (st) { var y = st.ejercicios.filter(function (q) { return q.id === x.id; })[0]; if (y) y.patron = nv; }); setAviso(x.nombre + ' → ' + nv); } }, ops.map(function (o) { return h('option', { key: o, value: o }, o); }))); }
               return h(G.LibraryItem, { key: x.id, name: x.nombre, equipment: x.material, difficulty: x.dificultad, duration: x.videoUrl ? 'Vídeo' : 'Sin vídeo', posterUrl: ytPoster(x.videoUrl), onOpen: function () { abrir(x); } }); })); })
             : h(G.EmptyState, { title: 'Nada con esos filtros', detail: 'Quita algún filtro o busca otra palabra.' })),
