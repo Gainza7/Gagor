@@ -3453,7 +3453,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.88";
+<script>window.GAGOR_VERSION = "1.89";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -8393,7 +8393,7 @@ window.GAGOR_reducirFoto = function (file) {
               setActF(null); } }, a.id ? 'Guardar cambios' : 'Añadir a su carga'))));
     }
     // ===== Carga por músculo (1.86): series hechas por grupo muscular en las fechas elegidas (solo en la ficha del entrenador) =====
-    var MU_G = [['hom', 'Hombros'], ['bic', 'Bíceps'], ['tri', 'Tríceps'], ['pec', 'Pectoral'], ['dor', 'Dorsal ancho'], ['tra', 'Trapecio / romboides / rot. externos'], ['glu', 'Glúteo'], ['cua', 'Cuádriceps'], ['isq', 'Isquiotibiales'], ['sur', 'Tríceps sural / tibial'], ['abd', 'Abdominales']];
+    var MU_G = [['hom', 'Hombros'], ['bic', 'Bíceps'], ['tri', 'Tríceps'], ['pec', 'Pectoral'], ['dor', 'Dorsal ancho'], ['tra', 'Trapecio / romboides / rot. externos'], ['lum', 'Lumbares'], ['glu', 'Glúteo'], ['gme', 'Glúteo medio'], ['cua', 'Cuádriceps'], ['adu', 'Aductores'], ['isq', 'Isquiotibiales'], ['sur', 'Tríceps sural / tibial'], ['abd', 'Abdominales']];
     var MU_N = {}; MU_G.forEach(function (g) { MU_N[g[0]] = g[1]; });
     var MU_R = [
       [/movilidad|estiramiento|gato-vaca|cadera 90|deslizamientos en pared|sentadilla profunda mantenida|bici|carrera|sprint|comba|trineo|ergometro|skierg|assault/, [], [], true],
@@ -8410,14 +8410,24 @@ window.GAGOR_reducirFoto = function (file) {
       [/elevaciones? (laterales|frontales)|pajaro|reverse fly/, ['hom'], []],
       [/face pull|y-t-w|ytw|rotacion externa|remo al menton|encogimiento|romboide|trapecio/, ['tra'], ['hom']],
       [/dominada|jalon|pullover|pull ?up|chin ?up/, ['dor'], ['bic', 'tra']],
+      [/remo con barra|remo pendlay/, ['dor', 'tra'], ['bic', 'lum']],
       [/remo(?!ergometro)/, ['dor', 'tra'], ['bic']],
-      [/hip thrust|puente de gluteo|puente gluteo|patada de gluteo|abduccion|paso lateral|monster walk|clamshell|almeja/, ['glu'], ['isq']],
-      [/peso muerto rumano|peso muerto a una pierna|rdl|buenos dias|stiff/, ['isq', 'glu'], []],
-      [/hiperextension|peso muerto|swing/, ['glu', 'isq'], ['cua']],
+      [/copenhague|copenhagen/, ['adu'], ['abd']],
+      [/aduc/, ['adu'], []],
+      [/abduccion|paso lateral|monster walk|clamshell|almeja|equilibrio a una pierna|banda lateral/, ['gme'], []],
+      [/hip thrust|puente de gluteo|puente gluteo|patada de gluteo/, ['glu'], ['isq']],
+      [/hiperextension|superman|extension lumbar/, ['lum'], ['glu', 'isq']],
+      [/buenos dias/, ['isq', 'lum'], ['glu']],
+      [/peso muerto rumano a una pierna|peso muerto a una pierna|rdl a una pierna/, ['isq', 'glu'], ['gme']],
+      [/peso muerto rumano|rdl|stiff/, ['isq', 'glu'], ['lum']],
+      [/peso muerto sumo/, ['glu', 'adu'], ['isq', 'cua', 'lum']],
+      [/peso muerto|swing/, ['glu', 'isq'], ['cua', 'lum']],
       [/extension de (cuadriceps|rodilla)|sissy|sentadilla isometrica|wall sit/, ['cua'], []],
-      [/zancada|bulgara|split|subida al cajon|step ?up|sentadilla (dividida|a una pierna|skater|cosaca)|pistol|bajada excentrica/, ['cua', 'glu'], ['isq']],
+      [/zancada lateral|sentadilla cosaca/, ['cua', 'glu', 'adu'], ['gme']],
+      [/zancada|bulgara|split|subida al cajon|step ?up|sentadilla (dividida|a una pierna|skater)|pistol|bajada excentrica/, ['cua', 'glu'], ['isq', 'gme']],
       [/sentadilla|prensa|squat|hack|goblet/, ['cua'], ['glu']],
-      [/copenhague|copenhagen/, [], ['abd']],
+      [/bird ?dog/, ['abd'], ['lum']],
+      [/plancha lateral|side plank/, ['abd'], ['gme']],
       [/lanzamiento|slam|balon medicinal/, ['abd'], ['hom']],
       [/paseo|granjero|carry/, ['abd'], ['tra']],
       [/plancha|plank|hollow|dead ?bug|bird ?dog|pallof|rueda|rollout|crunch|abdominal|lenador|elevacion de piernas|v-up|russian|anti-?rotacion/, ['abd'], []]
@@ -8462,15 +8472,20 @@ window.GAGOR_reducirFoto = function (file) {
       ['bic', 'M64,150 C60,162 59,177 62,190 C66,196 72,196 75,190 C78,176 78,161 76,149 C72,144 67,145 64,150Z', 'muFV', 1, 68, 170],
       ['abd', 'M85,150 C92,160 100,170 104,178 L105,250 C107,266 112,280 117,292 C104,288 92,280 85,270 C83,240 82,200 85,150Z', 'muF', 1],
       ['abd', 'M107,147 C111,145 116,145 119,146 L119,170 C114,171 110,171 107,169Z M107,173 C111,172 116,172 119,173 L119,196 C114,197 110,197 107,195Z M107,199 C111,198 116,198 119,199 L119,222 C114,223 110,223 107,221Z M107,225 C111,224 116,224 119,225 L119,296 C115,294 111,284 109,270 C108,258 107,244 107,225Z', 'muFV', 1, 120, 210],
+      ['adu', 'M108,302 C113,300 117,304 119,312 C119,326 117,340 112,350 C109,340 107,322 108,302Z', 'muFV', 1, 114, 322],
+      ['gme', 'M84,250 C80,262 79,276 82,292 C87,286 90,272 91,256Z', 'muFV', 1],
       ['cua', 'M85,298 C80,322 80,350 86,380 C89,388 95,388 97,381 C98,350 96,322 93,300Z M96,297 C94,330 96,360 102,383 C106,386 110,381 110,372 C112,340 110,312 104,296Z M110,342 C116,352 118,368 114,387 C108,393 102,389 104,379 C106,363 106,351 110,342Z', 'muFV', 1, 100, 345],
       ['sur', 'M97,404 C94,420 94,445 97,465 L102,465 C103,440 103,418 101,404Z', 'muFV', 1, 99, 436]];
     var MU_B = [
       ['tra', 'M120,66 C112,74 104,82 92,89 C84,92 80,96 86,100 C96,104 104,112 110,130 C114,146 118,160 120,172 C122,160 126,146 130,130 C136,112 144,104 154,100 C160,96 156,92 148,89 C136,82 128,74 120,66Z', 'muFH', 0, 120, 118],
       ['tra', 'M89,108 C96,111 104,119 108,132 C100,137 91,135 85,128 C83,120 85,112 89,108Z', 'muF', 1],
       ['hom', 'M86,93 C72,93 61,101 58,118 C57,130 59,140 63,147 C69,136 77,124 88,113 C93,105 92,96 86,93Z', 'muFV', 1, 72, 118],
+      ['lum', 'M110,198 C114,202 118,212 119,222 L119,246 C114,246 108,244 103,240 C103,226 106,210 110,198Z', 'muFV', 1, 120, 232],
       ['dor', 'M85,132 C92,139 104,143 112,151 C116,171 116,197 112,222 C103,215 93,201 88,185 C83,167 81,147 85,132Z', 'muF', 1, 100, 178],
       ['tri', 'M62,148 C58,160 58,178 62,192 C68,196 74,194 76,186 C78,170 78,156 74,146 C70,142 65,143 62,148Z', 'muFV', 1, 68, 170],
+      ['gme', 'M88,236 C96,231 108,235 117,244 C108,248 98,250 89,255 C86,248 86,242 88,236Z', 'muF', 1, 92, 244],
       ['glu', 'M92,250 C86,264 86,283 94,297 C104,303 114,301 119,293 L119,254 C110,247 100,245 92,250Z', 'muF', 1, 104, 276],
+      ['adu', 'M111,304 C115,306 119,312 119,320 L118,350 C116,356 113,356 112,350 C111,336 111,320 111,304Z', 'muFV', 1],
       ['isq', 'M87,305 C83,331 85,360 93,386 C97,390 101,386 101,380 C101,350 99,322 97,305Z M100,305 C104,330 108,356 111,384 C109,390 103,390 101,384 C101,356 100,330 100,305Z', 'muFV', 1, 97, 345],
       ['sur', 'M92,400 C86,414 86,432 92,449 C96,453 100,449 101,441 C101,425 100,410 98,400Z M102,400 C108,410 112,428 108,451 C104,457 100,453 100,445 C100,428 100,412 102,400Z', 'muFV', 1, 100, 428]];
     function muMir(s) { return '<g transform="matrix(-1 0 0 1 240 0)">' + s + '</g>'; }
