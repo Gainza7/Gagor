@@ -1374,7 +1374,7 @@ body.scl .flback { opacity: 1; transform: none; pointer-events: auto; }
 .mu__ico { width: 44px; height: 44px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; }
 .mu__ring { flex: none; color: var(--ink); }
 .mu__leg { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-muted); }
-.mu__leg i { flex: 1; height: 10px; border-radius: 9px; background: linear-gradient(90deg, rgb(46,204,80), rgb(150,224,70) 25%, rgb(247,214,40) 42%, rgb(247,150,40) 58%, rgb(226,36,36) 73%, rgb(140,14,22)); }
+.mu__leg i { flex: 1; height: 10px; border-radius: 9px; background: linear-gradient(90deg, rgb(72,168,88), rgb(148,190,90) 25%, rgb(226,190,72) 42%, rgb(222,132,58) 58%, rgb(196,58,52) 73%, rgb(128,30,34)); }
 .mu__det { background: var(--surface-sunken); border-radius: 14px; padding: 10px 12px; display: grid; gap: 6px; }
 .mu__ejs { display: grid; gap: 4px; }
 .mu__ej, .mu__row { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; text-align: left; border: 0; background: transparent; color: var(--ink); font: 14px var(--font-sans); padding: 4px 0; cursor: pointer; }
@@ -3465,7 +3465,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.91";
+<script>window.GAGOR_VERSION = "1.92";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -8477,11 +8477,11 @@ window.GAGOR_reducirFoto = function (file) {
     // 1.91 · figura realista: la imagen del entrenador en gris + mapa de etiquetas por grupo; se colorea en un <canvas>
     var MU_OBJ = 16; // 100 % = 16 series a la semana en ese grupo
     function muPct(n, sem) { return n / (sem || 1) / MU_OBJ * 100; }
-    var MU_ESC = [[0, [46, 204, 80]], [37, [150, 224, 70]], [62, [247, 214, 40]], [88, [247, 150, 40]], [110, [226, 36, 36]], [150, [140, 14, 22]]];
+    var MU_ESC = [[0, [72, 168, 88]], [37, [148, 190, 90]], [62, [226, 190, 72]], [88, [222, 132, 58]], [110, [196, 58, 52]], [150, [128, 30, 34]]];
     function muColA(n, sem) { var t = Math.min(muPct(n, sem), 150), S = MU_ESC;
       for (var i = 1; i < S.length; i++) if (t <= S[i][0]) { var a = S[i - 1], b = S[i], k = (t - a[0]) / (b[0] - a[0]); return a[1].map(function (v, j) { return Math.round(v + (b[1][j] - v) * k); }); } return S[S.length - 1][1]; }
     function muCol(n, sem) { return 'rgb(' + muColA(n, sem).join(',') + ')'; }
-    var MU_NIV = [['Muy baja', '0 – 25 %', 'rgb(46,204,80)'], ['Baja', '26 – 50 %', 'rgb(150,224,70)'], ['Moderada', '51 – 75 %', 'rgb(247,214,40)'], ['Alta', '76 – 100 %', 'rgb(247,150,40)'], ['Muy alta', '> 100 %', 'rgb(226,36,36)']];
+    var MU_NIV = [['Muy baja', '0 – 25 %', 'rgb(72,168,88)'], ['Baja', '26 – 50 %', 'rgb(148,190,90)'], ['Moderada', '51 – 75 %', 'rgb(226,190,72)'], ['Alta', '76 – 100 %', 'rgb(222,132,58)'], ['Muy alta', '> 100 %', 'rgb(196,58,52)']];
     var MU_C = {};
     function muCarga(lado, cb) {
       var c = MU_C[lado]; if (c && c.ok) return cb(c); if (c) { c.cbs.push(cb); return; }
@@ -8502,8 +8502,9 @@ window.GAGOR_reducirFoto = function (file) {
           var s = G0[i], id = lab[p]; P[i + 3] = 255;
           if (!id) { P[i] = P[i + 1] = P[i + 2] = s; continue; }
           if (si && id === si && (lab[p - 1] !== id || lab[p + 1] !== id || lab[p - w] !== id || lab[p + w] !== id || lab[p - 2] !== id || lab[p + 2] !== id || lab[p - 2 * w] !== id || lab[p + 2 * w] !== id)) { P[i] = P[i + 1] = P[i + 2] = 255; continue; }
-          var f = s / 255, cc = cols[id], m = f * 1.25, hl = Math.max(0, f - 0.9) * 2.5; if (si && id !== si) m *= 0.62;
-          P[i] = Math.min(255, cc[0] * m + 255 * hl); P[i + 1] = Math.min(255, cc[1] * m + 255 * hl); P[i + 2] = Math.min(255, cc[2] * m + 255 * hl);
+          var f = s / 255, cc = cols[id], m = 0.25 + f * 0.85, hl = Math.max(0, f - 0.92) * 1.2, gr = s * 0.9; if (si && id !== si) m *= 0.62;
+          // color mate: 82 % color del grupo con su sombreado + 18 % del gris original (quita el efecto fosforito)
+          P[i] = Math.min(255, (cc[0] * m) * 0.82 + gr * 0.18 + 255 * hl); P[i + 1] = Math.min(255, (cc[1] * m) * 0.82 + gr * 0.18 + 255 * hl); P[i + 2] = Math.min(255, (cc[2] * m) * 0.82 + gr * 0.18 + 255 * hl);
         }
         x.putImageData(I, 0, 0);
       });
