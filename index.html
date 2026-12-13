@@ -3465,7 +3465,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.92";
+<script>window.GAGOR_VERSION = "1.93";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6408,7 +6408,7 @@ window.GAGOR_reducirFoto = function (file) {
     var amk = useState(''); var avisoMov = amk[0], setAvisoMov = amk[1];
     function setVerSes(id) { setVerSes0(id); if (!id) setAvisoMov(''); }
     var f = useState({}); var filters = f[0], setFilters = f[1];
-    var nu = useState({ nombre: '', grupo: '', codigo: '' }); var nuevo = nu[0], setNuevo = nu[1];
+    var nu = useState({ nombre: '', grupo: '', codigo: '' }); var nuevo = nu[0], setNuevo = nu[1]; var edcS = useState(null); var edCli = edcS[0], setEdCli = edcS[1];
     var ne = useState({ nombre: '', patron: 'Rodilla dominante', material: '', dificultad: 'Media', videoUrl: '', como: '', evita: '' }); var nEj = ne[0], setNEj = ne[1];
     var msg = useState(''); var aviso = msg[0], setAviso = msg[1];
     var mg = useState(false); var modoGrupos = mg[0], setModoGrupos = mg[1];
@@ -6933,6 +6933,21 @@ window.GAGOR_reducirFoto = function (file) {
               h('summary', null, h('span', { className: 'rfold__ic is-g' }, h(G.Icon, { name: 'usuario', size: 18 })), h('span', { className: 'rfold__tt' }, h('span', { className: 'h2' }, 'Acceso a la app'), h('small', null, 'Código: ', h('b', { className: 'code' }, c.codigo))), h(G.Icon, { name: 'abajo', size: 16, className: 'whist__chev' })),
               (function () { var a = (state.avisos || []).filter(function (x) { return x.id === c.id; })[0]; return state.demo === false ? h('p', { className: 'muted small', style: { margin: '-6px 0 12px' } }, a && a.activo && (a.subs || []).length ? 'Recordatorios activados · ' + (a.hora || '09:00') : 'Recordatorios desactivados') : null; })(),
               h('div', { className: 'stack stack--8' },
+                // 1.93 · cambiar nombre, grupo y código del cliente
+                edCli && edCli.id === c.id ? (function () {
+                  var cod = (edCli.codigo || '').trim().toUpperCase(), min = state.demo === false ? 8 : 3;
+                  var rep2 = state.clientes.some(function (q) { return q.id !== c.id && (q.codigo || '').toUpperCase() === cod; });
+                  var errC = !cod ? 'Pon un código' : (cod.length < min ? 'Mínimo ' + min + ' caracteres' : (rep2 ? 'Ese código ya es de otro cliente' : (/\s/.test(cod) ? 'Sin espacios' : '')));
+                  var cambiaCod = cod !== (c.codigo || '').toUpperCase();
+                  return h('div', { className: 'confirm stack stack--8' },
+                    h(G.TextField, { label: 'Nombre', value: edCli.nombre, onChange: function (x) { setEdCli(Object.assign({}, edCli, { nombre: x })); } }),
+                    h(G.TextField, { label: 'Grupo', value: edCli.grupo, onChange: function (x) { setEdCli(Object.assign({}, edCli, { grupo: x })); } }),
+                    h(G.TextField, { label: 'Código de acceso', value: edCli.codigo, error: errC || null, onChange: function (x) { setEdCli(Object.assign({}, edCli, { codigo: x.toUpperCase().replace(/\s/g, '') })); } }),
+                    cambiaCod && !errC ? h('p', { className: 'small', style: { margin: 0, color: 'var(--alert)' } }, 'Con el código nuevo, ' + (edCli.nombre || c.nombre).split(' ')[0] + ' tendrá que usar el código nuevo si se le cierra la sesión, y el enlace de la invitación antigua deja de valer. Mándale la invitación nueva.') : null,
+                    h('div', { className: 'rowline' }, h(G.Button, { size: 'md', variant: 'secondary', onClick: function () { setEdCli(null); } }, 'Cancelar'),
+                      h(G.Button, { size: 'md', icon: 'check', disabled: !!errC || !edCli.nombre.trim(), onClick: function () { var id = c.id, n = edCli.nombre.trim(), g = edCli.grupo.trim();
+                        commit(function (st) { var q = st.clientes.filter(function (z) { return z.id === id; })[0]; if (q) { q.nombre = n; q.grupo = g; q.codigo = cod; } }); setEdCli(null); } }, 'Guardar')));
+                })() : h(G.Button, { full: true, size: 'md', variant: 'secondary', icon: 'editar', onClick: function () { setEdCli({ id: c.id, nombre: c.nombre || '', grupo: c.grupo || '', codigo: c.codigo || '' }); } }, 'Editar nombre y código'),
                 h(G.Button, { full: true, size: 'md', icon: copiado === 'inv' + c.id ? 'check' : 'copiar', onClick: function () { copiar(invitacion(c), 'inv' + c.id); } }, copiado === 'inv' + c.id ? 'Invitación copiada' : 'Copiar invitación'),
                 h('a', { className: 'g-btn g-btn--secondary g-btn--md g-btn--full', href: 'https://wa.me/?text=' + encodeURIComponent(invitacion(c)), target: '_blank', rel: 'noopener' }, h(G.Icon, { name: 'mensaje', size: 18 }), 'Enviar por WhatsApp'),
                 bajaConf ? h('div', { className: 'confirm' }, h('p', { className: 'small', style: { margin: 0 } }, 'Deja de poder entrar. Sus sesiones y cobros se quedan en tu historial.'),
