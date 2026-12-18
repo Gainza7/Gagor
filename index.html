@@ -3479,7 +3479,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.95";
+<script>window.GAGOR_VERSION = "1.96";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6552,17 +6552,23 @@ window.GAGOR_reducirFoto = function (file) {
             var man = ST.iso(ST.hoy);
             var puedeMover = s.estado !== 'hecha';
             function dia() { var el = document.getElementById('dsesDia'); return el && el.value; }
-            function ocupado(f) { return state.sesiones.some(function (q) { return q.clienteId === s.clienteId && q.fecha === f && q.id !== s.id && !q.local; }); }
-            function mover() { var f = dia(); if (!f || f === s.fecha) return;
+            // 1.96 · copiar también a otro cliente
+            function cli() { var el = document.getElementById('dsesCli'); return (el && el.value) || s.clienteId; }
+            function ocupado(f, cid) { cid = cid || s.clienteId; return state.sesiones.some(function (q) { return q.clienteId === cid && q.fecha === f && q.id !== s.id && !q.local; }); }
+            function nomCli(cid) { var c0 = state.clientes.filter(function (z) { return z.id === cid; })[0]; return c0 ? c0.nombre : ''; }
+            function mover() { var f = dia(); if (cli() !== s.clienteId) { setAvisoMov('Para otro cliente usa «Copiar aquí»'); return; } if (!f || f === s.fecha) return;
               commit(function (st) { var q = st.sesiones.filter(function (z) { return z.id === s.id; })[0]; if (q) q.fecha = f; });
               setAvisoMov('Movida al ' + ST.fmtFecha(f).toLowerCase() + (ocupado(f) ? ' · ese día ya tenía otra sesión' : '')); }
-            function copiar() { var f = dia(); if (!f) return; var nid = ST.uid();
+            function copiar() { var f = dia(); if (!f) return; var nid = ST.uid(), cid = cli(), otro = cid !== s.clienteId;
               commit(function (st) { var q = st.sesiones.filter(function (z) { return z.id === s.id; })[0]; if (!q) return;
-                st.sesiones.push({ id: nid, clienteId: q.clienteId, fecha: f, titulo: esDeGym(q.bloques) ? nombreGym(q.clienteId, f) : q.titulo, plantillaId: q.plantillaId || null, estado: 'pendiente', bloques: JSON.parse(JSON.stringify(q.bloques)), registros: {}, rpe: null, comentario: '', duracion: null }); });
+                st.sesiones.push({ id: nid, clienteId: cid, fecha: f, titulo: esDeGym(q.bloques) ? nombreGym(cid, f) : q.titulo, plantillaId: q.plantillaId || null, estado: 'pendiente', bloques: JSON.parse(JSON.stringify(q.bloques)), registros: {}, rpe: null, comentario: '', duracion: null }); });
+              if (otro) { setAvisoMov('Copiada a ' + nomCli(cid) + ' el ' + ST.fmtFecha(f).toLowerCase() + (ocupado(f, cid) ? ' · ese día ya tenía otra sesión' : '') + '. Revisa los kg: son los de ' + nomCli(s.clienteId).split(' ')[0] + '.'); return; }
               setAvisoMov('Copiada al ' + ST.fmtFecha(f).toLowerCase() + (ocupado(f) ? ' · ese día ya tenía otra sesión' : '')); setVerSes(nid); }
             return h('div', { className: 'dses__mov' },
-              h('label', { className: 'dses__ml' }, h('span', null, puedeMover ? 'Mover o copiar a otro día' : 'Copiar a otro día'),
+              h('label', { className: 'dses__ml' }, h('span', null, puedeMover ? 'Mover o copiar a otro día o cliente' : 'Copiar a otro día o cliente'),
                 h('input', { id: 'dsesDia', key: s.id, type: 'date', className: 'dses__in', defaultValue: man })),
+              h('label', { className: 'dses__ml' }, h('span', null, 'Cliente'),
+                h('select', { id: 'dsesCli', key: 'c' + s.id, className: 'dses__in', defaultValue: s.clienteId }, state.clientes.slice().sort(function (a, b) { return (a.id === s.clienteId ? -1 : b.id === s.clienteId ? 1 : (a.nombre || '').localeCompare(b.nombre || '')); }).map(function (c0) { return h('option', { key: c0.id, value: c0.id }, c0.nombre + (c0.id === s.clienteId ? ' (este)' : '')); }))),
               h('div', { className: 'dses__mb' },
                 puedeMover ? h(G.Button, { size: 'md', icon: 'calendario', onClick: mover }, 'Mover aquí') : null,
                 h(G.Button, { size: 'md', variant: 'secondary', icon: 'copiar', onClick: copiar }, 'Copiar aquí')),
