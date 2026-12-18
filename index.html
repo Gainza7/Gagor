@@ -1459,6 +1459,9 @@ details[open] > summary .whist__chev { transform: rotate(180deg); }
 .edx__cl .edx__in.edx__clt { width: 76px; }
 .edx__cl .edx__in { width: 42px; height: 28px; padding: 0 6px; text-align: center; }
 .edx__clr { color: var(--ink-muted); font-variant-numeric: tabular-nums; } .edx__clr.is-al { color: var(--alert); }
+@media (max-width: 760px) { .edx__bhead { flex-wrap: wrap; row-gap: 6px; } .edx__btitle { flex-basis: 100%; } }
+.edx__bser { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 13px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .04em; }
+.edx__bser input { width: 56px; padding: 6px 8px; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--surface); color: var(--ink); font: 800 16px var(--font-sans); text-align: center; }
 .edx__lado { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); cursor: pointer; user-select: none; }
 .edx__lado input { margin: 0; accent-color: var(--accent); }
 .edx__rw { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 4px; }
@@ -3476,7 +3479,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 })(window);
 </script>
-<script>window.GAGOR_VERSION = "1.94";
+<script>window.GAGOR_VERSION = "1.95";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -4079,7 +4082,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function esUnilateral(st, id) { var x = (st.ejercicios || []).filter(function (q) { return q.id === id; })[0]; return !!(x && /^Unilateral/.test(x.patron || '')); }
   function aplicarEdicion(ses, bloques) {
     var reg = {};
-    var limpio = bloques.map(function (b, bi) { if (b.intervalos) { var kk = 'iv' + (b._iv !== undefined && b._iv !== null ? b._iv : bi); if (ses.registros && ses.registros[kk]) reg['iv' + bi] = ses.registros[kk]; return { titulo: b.titulo, intervalos: b.intervalos, ejercicios: [] }; } return { titulo: b.titulo, circuito: b.circuito || undefined, ejercicios: b.ejercicios.map(function (e, ei) {
+    var limpio = bloques.map(function (b, bi) { if (b.intervalos) { var kk = 'iv' + (b._iv !== undefined && b._iv !== null ? b._iv : bi); if (ses.registros && ses.registros[kk]) reg['iv' + bi] = ses.registros[kk]; return { titulo: b.titulo, intervalos: b.intervalos, ejercicios: [] }; } return { titulo: b.titulo, circuito: b.circuito || undefined, series: b.series || undefined, ejercicios: b.ejercicios.map(function (e, ei) {
       if (e._k && ses.registros && ses.registros[e._k]) reg[bi + '-' + ei] = ses.registros[e._k];
       var x = Object.assign({}, e); delete x._k; return x; }) }; });
     ses.bloques = limpio; ses.registros = reg; return ses;
@@ -7064,11 +7067,13 @@ window.GAGOR_reducirFoto = function (file) {
     function txtSeg(v) { v = String(v || '').trim().replace(',', '.'); if (!v) return 0; var m = /^(\d+):(\d{1,2})$/.exec(v); if (m) return Number(m[1]) * 60 + Number(m[2]); var n0 = Number(v); return isNaN(n0) ? NaN : Math.round(n0); }
     function ivBorrador(x) { return { _u: ST.uid(), tipo: x.tipo || 'trabajo', seg: segTxt(x.seg), rpm: x.rpm ? String(x.rpm) : '', res: x.res || '', nota: x.nota || '' }; }
     function ivLimpio(x) { var o = { tipo: x.tipo || 'trabajo', seg: txtSeg(x.seg) }; var r = Math.round(numTxt(x.rpm) || 0); if (r) o.rpm = r; if (String(x.res || '').trim()) o.res = String(x.res).trim(); if (String(x.nota || '').trim()) o.nota = String(x.nota).trim(); return o; }
-    function bloquesDe(draft, conClave) { return draft.bloques.map(function (b) { if (b.intervalos) { var oi = { titulo: (b.titulo || '').trim() || 'Bici', intervalos: b.intervalos.map(ivLimpio), ejercicios: [] }; if (conClave) oi._iv = b._iv; return oi; } var o = { titulo: (b.titulo || '').trim() || 'Bloque', ejercicios: b.ejercicios.map(function (d) { return deBorrador(d, conClave); }) }; if (b.circuito) o.circuito = true; return o; }); }
+    // 1.94b · series del bloque: la más repetida entre sus ejercicios (bloques antiguos sin b.series)
+    function serModa(ejs) { var c = {}, mx = 0, r = ''; (ejs || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r || '2'; }
+    function bloquesDe(draft, conClave) { return draft.bloques.map(function (b) { if (b.intervalos) { var oi = { titulo: (b.titulo || '').trim() || 'Bici', intervalos: b.intervalos.map(ivLimpio), ejercicios: [] }; if (conClave) oi._iv = b._iv; return oi; } var o = { titulo: (b.titulo || '').trim() || 'Bloque', ejercicios: b.ejercicios.map(function (d) { return deBorrador(d, conClave); }) }; if (b.circuito) o.circuito = true; if (b.series) o.series = String(b.series); return o; }); }
     function abrirEditor(tipo, obj, extra) {
       var bl = (obj && obj.bloques) || [{ titulo: 'Calentamiento', ejercicios: [] }, { titulo: 'Principal', ejercicios: [] }];
       setEd(Object.assign({ tipo: tipo, id: obj ? obj.id : null, nombre: obj ? (obj.nombre || obj.titulo || '') : '', volver: view, sucio: false, error: '',
-        bloques: bl.map(function (b, bi) { var o = { _u: ST.uid(), titulo: b.titulo, circuito: !!b.circuito, ejercicios: b.ejercicios.map(function (e, ei) { return aBorrador(e, tipo === 'sesion' ? bi + '-' + ei : null); }) }; if (b.intervalos) { o.intervalos = b.intervalos.map(ivBorrador); o._iv = tipo === 'sesion' ? bi : null; } return o; }) }, extra || {}));
+        bloques: bl.map(function (b, bi) { var o = { _u: ST.uid(), titulo: b.titulo, circuito: !!b.circuito, series: b.series || serModa(b.ejercicios), ejercicios: b.ejercicios.map(function (e, ei) { return aBorrador(e, tipo === 'sesion' ? bi + '-' + ei : null); }) }; if (b.intervalos) { o.intervalos = b.intervalos.map(ivBorrador); o._iv = tipo === 'sesion' ? bi : null; } return o; }) }, extra || {}));
       setConf(''); setAviso(''); setView('editor');
     }
     function editarSesion(s) { abrirEditor('sesion', s, { fecha: s.fecha, clienteId: s.clienteId }); }
@@ -7718,7 +7723,7 @@ window.GAGOR_reducirFoto = function (file) {
       var sal = conf === 'salir-editor';
       function ytIdDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
       function elegirEj(id) { var pk = pickEj; setPickEj(null); if (!pk || !id) return;
-        if (pk.ei === null) up(function (x) { x.bloques[pk.bi].ejercicios.push({ _u: ST.uid(), _k: null, ejId: id, series: '3', reps: '8', lado: ST.esUnilateral(state, id), repsIzq: ST.esUnilateral(state, id) ? '8' : '', repsDer: ST.esUnilateral(state, id) ? '8' : '', seg: '', carga: '', descanso: '90', tempo: '', rpe: '', ss: '', nota: '' }); });
+        if (pk.ei === null) up(function (x) { x.bloques[pk.bi].ejercicios.push({ _u: ST.uid(), _k: null, ejId: id, series: String(x.bloques[pk.bi].series || '2'), reps: '8', lado: ST.esUnilateral(state, id), repsIzq: ST.esUnilateral(state, id) ? '8' : '', repsDer: ST.esUnilateral(state, id) ? '8' : '', seg: '', carga: '', descanso: '90', tempo: '', rpe: '', ss: '', nota: '' }); });
         else up(function (x) { var q = x.bloques[pk.bi].ejercicios[pk.ei]; if (q.ejId !== id) q.nota = ''; /* 1.80 · la nota era del ejercicio anterior */ q.ejId = id; q.lado = ST.esUnilateral(state, id); if (q.lado) { q.repsIzq = q.repsIzq || q.reps; q.repsDer = q.repsDer || q.reps; } }); }
       var pickModal = pickEj ? (function () { var res0 = buscarEj(pickEj.q); var tot0 = res0.length; var mejor = res0[0];
         // 1.50 · todos los ejercicios, agrupados como en la Biblioteca; con búsqueda, dentro de cada grupo van por relevancia
@@ -7795,6 +7800,9 @@ window.GAGOR_reducirFoto = function (file) {
             h('div', { className: 'edx__bhead' },
               h('input', { className: 'edx__btitle', value: b.titulo, 'aria-label': 'Nombre del bloque', placeholder: 'Bloque', onChange: function (e) { var v = e.target.value; up(function (x) { x.bloques[bi].titulo = v; }); } }),
               h('label', { className: 'edx__lado' + (b.circuito ? ' is-on' : ''), title: 'En circuito: una serie de cada ejercicio del bloque, por orden, y vuelta a empezar' }, h('input', { type: 'checkbox', checked: !!b.circuito, onChange: function (ev) { var v = ev.target.checked; up(function (x) { x.bloques[bi].circuito = v; }); } }), 'En circuito'),
+              h('label', { className: 'edx__bser', title: 'Series de todo el bloque. Cambiarlo cambia los ejercicios que tenían las del bloque; en cada ejercicio puedes poner otras.' }, 'Series',
+                h('input', { type: 'text', inputMode: 'numeric', value: b.series || '', 'aria-label': 'Series del bloque', onChange: function (ev) { var v = ev.target.value.replace(/[^0-9]/g, '');
+                  up(function (x) { var bl = x.bloques[bi], prev = String(bl.series || ''); bl.series = v; bl.ejercicios.forEach(function (e) { if (!e.series || String(e.series) === prev) e.series = v; }); }); } })),
               h('span', { className: 'edx__bmeta' }, sb.ejercicios + ' ej. · ' + sb.series + ' series'),
               h('span', { className: 'edx__acts' },
                 h('button', { type: 'button', className: 'edx__ib', 'aria-label': 'Subir bloque', disabled: bi === 0, onClick: function () { moverBloque(bi, -1); } }, h(G.Icon, { name: 'arriba', size: 16 })),
@@ -7813,7 +7821,7 @@ window.GAGOR_reducirFoto = function (file) {
                   h('div', { className: 'edx__row' },
                     h('span', { className: 'edx__n' + (reg ? ' is-reg' : ''), title: reg ? 'Ya registrado' : undefined }, reg ? h(G.Icon, { name: 'check', size: 14 }) : (lab || flat + ei + 1)),
                     h('button', { type: 'button', className: 'edx__in edx__sel edx__pick' + (e.ejId ? '' : ' is-vacio'), 'aria-label': 'Ejercicio: ' + (ST.nombreEj(state, e.ejId) || 'elegir'), title: 'Buscar ejercicio', onClick: function () { setPickEj({ bi: bi, ei: ei, q: '' }); } }, h('span', null, e.ejId ? (ST.nombreEj(state, e.ejId) || 'Ejercicio que ya no está') : 'Elige ejercicio…'), h(G.Icon, { name: 'buscar', size: 15 })),
-                    inp('series', '3'), h('label', { className: 'edx__f' }, h('span', { className: 'edx__fl' }, 'Reps'),
+                    inp('series', String(b.series || '2')), h('label', { className: 'edx__f' }, h('span', { className: 'edx__fl' }, 'Reps'),
                       h('div', { className: 'edx__rw' + (e.lado ? ' is-2' : '') },
                         h('select', { className: 'edx__in edx__rsel', value: e.lado ? '2' : '1', 'aria-label': 'Un número (bilateral) o dos (izquierda y derecha)', title: '1: bilateral · 2: unilateral (izquierda y derecha)', onChange: function (ev) { var dos = ev.target.value === '2'; up(function (x) { var q = x.bloques[bi].ejercicios[ei]; q.lado = dos; if (dos) { q.repsIzq = q.repsIzq || q.reps; q.repsDer = q.repsDer || q.reps; } else if (q.repsIzq) { q.reps = q.repsIzq; } }); } },
                           h('option', { value: '1' }, '1'), h('option', { value: '2' }, '2')),
@@ -7856,7 +7864,7 @@ window.GAGOR_reducirFoto = function (file) {
               })) : h('p', { className: 'muted small', style: { margin: '4px 0 0' } }, 'Bloque vacío. Añade el primer ejercicio.'),
             h('button', { type: 'button', className: 'g-import__select edx__add edx__pick', 'aria-label': 'Añadir ejercicio a ' + b.titulo, onClick: function () { setPickEj({ bi: bi, ei: null, q: '' }); } }, h(G.Icon, { name: 'buscar', size: 16 }), h('span', null, 'Añadir ejercicio…')));
         })),
-        h('div', { key: 'nb', className: 'rowline', style: { flexWrap: 'wrap' } }, h(G.Button, { size: 'md', variant: 'secondary', icon: 'mas', onClick: function () { up(function (x) { x.bloques.push({ _u: ST.uid(), titulo: 'Bloque ' + (x.bloques.length + 1), ejercicios: [] }); }); } }, 'Añadir bloque'),
+        h('div', { key: 'nb', className: 'rowline', style: { flexWrap: 'wrap' } }, h(G.Button, { size: 'md', variant: 'secondary', icon: 'mas', onClick: function () { up(function (x) { x.bloques.push({ _u: ST.uid(), titulo: 'Bloque ' + (x.bloques.length + 1), series: '2', ejercicios: [] }); }); } }, 'Añadir bloque'),
           h(G.Button, { size: 'md', variant: 'secondary', icon: 'cronometro', onClick: function () { up(function (x) { x.bloques.push({ _u: ST.uid(), titulo: 'Bici · intervalos', ejercicios: [], _iv: null, intervalos: [ivBorrador({ tipo: 'calentamiento', seg: 120, rpm: 80, res: '3' }), ivBorrador({ tipo: 'trabajo', seg: 30, rpm: 100, res: '6' }), ivBorrador({ tipo: 'descanso', seg: 30, rpm: 70 })] }); }); } }, 'Añadir bici por intervalos')),
         d.error ? h('p', { key: 'er', className: 'g-field__error', role: 'alert', style: { margin: 0 } }, d.error) : null,
         h('div', { key: 'ft', className: 'edx__foot' },
