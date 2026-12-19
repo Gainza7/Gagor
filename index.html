@@ -3627,7 +3627,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       for (var rad = 0; rad <= 10; rad += 2) for (var dy = -rad; dy <= rad; dy += 2) for (var dx = -rad; dx <= rad; dx += 2) { var X = px + dx, Y = py + dy; if (X < 0 || Y < 0 || X >= c.w || Y >= c.h) continue; var id = c.lab[Y * c.w + X]; if (id) return MU_IMG.G[id - 1]; }
       return null; }
 </script>
-<script>window.GAGOR_VERSION = "1.97";
+<script>window.GAGOR_VERSION = "1.98";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6014,7 +6014,6 @@ window.GAGOR_reducirFoto = function (file) {
               h('h1', null, t(ses.titulo)),
               h('div', { className: 'rs__chips' }, fl.length ? h('span', null, fl.length + (fl.length === 1 ? t(' ejercicio') : t(' ejercicios'))) : null, h('span', null, '~' + minutos + t(' min')), tot.all ? h('span', null, tot.all + ' ' + t('series')) : null)),
             Object.keys(mus).length ? h('div', { className: 'rs__fig' }, ['f', 'b'].map(function (l) { return h('canvas', { key: l, width: MU_IMG.v[l].w, height: MU_IMG.v[l].h, ref: function (el) { muPinta(el, l, mus, 0.5, null, { trans: true, ceroGris: true }); } }); })) : null,
-            top.length ? h('p', { className: 'rs__mus' }, t('Hoy trabajas '), top.map(function (n, i) { return h(React.Fragment, { key: n }, i ? (i === top.length - 1 ? ' ' + t('y') + ' ' : ', ') : null, h('b', null, n)); })) : null,
             tot.all ? h('div', { className: 'rs__prog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': tot.all, 'aria-valuenow': tot.done, 'aria-label': t('Series hechas') }, h('i', null, h('span', { style: { width: pct + '%' } })), h('em', null, tot.done ? tot.done + t(' de ') + tot.all + t(' series hechas') : t('Sin empezar'))) : null),
           ses.bloques.map(function (b, bi) {
             var col = RES_COL[bi % RES_COL.length];
