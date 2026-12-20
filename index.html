@@ -1465,16 +1465,21 @@ details[open] > summary .whist__chev { transform: rotate(180deg); }
 .rs__nm { text-transform: none; }
 .rs__hero h1 { text-transform: uppercase; letter-spacing: -.01em; }
 .rs-bar .g-btn, .rs-ses .scroll > .g-btn { text-transform: uppercase; letter-spacing: .04em; }
-.rs__hero { position: relative; overflow: hidden; border-radius: 24px; padding: 18px 16px 16px; color: #fff; display: grid; grid-template-columns: 1fr 118px; gap: 4px 8px; background: radial-gradient(120% 90% at 85% 15%, #2f5a45 0%, #1c3328 55%, #142219 100%); margin-bottom: 14px; }
-.rs__hero:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.03) 0 2px, transparent 2px 9px); pointer-events: none; }
+.rs-ses { background: repeating-linear-gradient(115deg, rgba(255,255,255,.09) 0 1px, rgba(255,255,255,.025) 1px 4px, rgba(0,0,0,.32) 4px 6px, transparent 6px 14px), radial-gradient(140% 60% at 80% 0%, #2f5a45 0%, #1c3328 45%, #142219 100%); }
+.rs-ses .g-head { background: transparent; color: #fff; position: relative; border-color: transparent; box-shadow: none; } .rs-ses .g-head__back { color: #fff; border-color: rgba(255,255,255,.35); background: transparent; }
+.rs__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); } .rs__logo .g-logo rect[fill="var(--ink)"] { fill: #F1EDE4; }
+.rs-ses .scroll > .g-btn:not(.g-btn--primary), .rs-ses .scroll > .g-btn:not(.g-btn--primary) * { color: #fff; border-color: rgba(255,255,255,.3); }
+.rs-bar { background: #142219; border-top-color: rgba(255,255,255,.08); box-shadow: none; } .rs-bar .g-btn--secondary, .rs-bar .g-btn--secondary * { color: #fff; border-color: rgba(255,255,255,.3); background: transparent; }
+.rs__hero { position: relative; overflow: hidden; border-radius: 24px; padding: 18px 16px 16px; color: #1d2420; display: grid; grid-template-columns: 1fr 118px; gap: 4px 8px; background: #eeefeb; margin-bottom: 14px; }
+.rs__hero:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(0,0,0,.025) 0 2px, transparent 2px 9px); pointer-events: none; }
 .rs__ht small { font: 700 11px var(--font-sans); letter-spacing: .14em; opacity: .7; }
-.rs__ht h1 { font: 800 28px var(--font-display); letter-spacing: -.02em; line-height: 1.05; margin: 6px 0 0; color: #fff; }
+.rs__ht h1 { font: 800 28px var(--font-display); letter-spacing: -.02em; line-height: 1.05; margin: 6px 0 0; color: #1d2420; }
 .rs__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.rs__chips span { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16); border-radius: 99px; padding: 4px 10px; font: 600 12px var(--font-sans); }
+.rs__chips span { background: rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.12); border-radius: 99px; padding: 4px 10px; font: 600 12px var(--font-sans); }
 .rs__fig { display: flex; align-items: center; justify-content: center; gap: 2px; grid-row: 1 / span 2; grid-column: 2; }
 .rs__fig canvas { height: 138px; width: auto; }
 .rs__mus { grid-column: 1 / -1; margin: 6px 0 0; font-size: 13px; opacity: .9; } .rs__mus b { color: #f2c98a; font-weight: 700; }
-.rs__prog { grid-column: 1 / -1; display: grid; gap: 5px; margin-top: 8px; } .rs__prog i { height: 6px; border-radius: 9px; background: rgba(255,255,255,.15); overflow: hidden; } .rs__prog i span { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #7fcf9e, #f2c98a); }
+.rs__prog { grid-column: 1 / -1; display: grid; gap: 5px; margin-top: 8px; } .rs__prog i { height: 6px; border-radius: 9px; background: rgba(0,0,0,.09); overflow: hidden; } .rs__prog i span { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #3f8a5f, #c9a25a); }
 .rs__prog em { font-style: normal; font-size: 12px; opacity: .75; }
 .rs__blk { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; margin-bottom: 12px; position: relative; }
 .rs__bh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 8px 18px; }
@@ -2553,6 +2558,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         h('h1', { className: 'g-head__title' }, p.title),
         p.subtitle ? h('p', { className: 'g-head__sub' }, p.subtitle) : null
       ),
+      p.center ? h('div', { className: 'rs__logo', 'aria-hidden': 'true' }, p.center) : null,
       p.action ? h('div', { className: 'g-head__action' }, p.action) : null,
       p.crestUrl
         ? h('img', { className: 'g-head__crest', src: p.crestUrl, alt: p.crestAlt || 'Escudo del club' })
@@ -3627,7 +3633,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       for (var rad = 0; rad <= 10; rad += 2) for (var dy = -rad; dy <= rad; dy += 2) for (var dx = -rad; dx <= rad; dx += 2) { var X = px + dx, Y = py + dy; if (X < 0 || Y < 0 || X >= c.w || Y >= c.h) continue; var id = c.lab[Y * c.w + X]; if (id) return MU_IMG.G[id - 1]; }
       return null; }
 </script>
-<script>window.GAGOR_VERSION = "1.98";
+<script>window.GAGOR_VERSION = "1.99";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6006,7 +6012,7 @@ window.GAGOR_reducirFoto = function (file) {
       var etq = ST.etiquetas(ses.bloques);
       function abrir(fi) { setIdx(fi); setView('sesion'); }
       return h('div', { className: 'phone rs-ses' },
-        h(G.AppHeader, { title: '', className: 'g-head--min', onBack: function () { setView('hoy'); } }),
+        h(G.AppHeader, { title: '', className: 'g-head--min', onBack: function () { setView('hoy'); }, center: h(G.Logo, { variant: 'mark', height: 42 }) }),
         h('div', { className: 'scroll' },
           h('section', { className: 'rs__hero' },
             h('div', { className: 'rs__ht' },
