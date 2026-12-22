@@ -1277,6 +1277,19 @@ a.g-btn { text-decoration: none; }
 .msgs__thread { display: flex; flex-direction: column-reverse; gap: 10px; min-height: 240px; max-height: 60vh; overflow-y: auto; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
 .flback { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 232px; width: 46px; height: 46px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: 0 6px 20px rgba(0,0,0,.22); cursor: pointer; opacity: 0; transform: translateY(-8px) scale(.9); pointer-events: none; transition: opacity .18s, transform .18s; }
 .flback .g-icon { display: block; }
+.dses__box.dsx { max-width: 480px; grid-template-columns: minmax(0, 1fr); color: #fff; border: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.09) 0 1px, rgba(255,255,255,.025) 1px 4px, rgba(0,0,0,.32) 4px 6px, transparent 6px 14px), radial-gradient(140% 60% at 80% 0%, #2f5a45 0%, #1c3328 45%, #142219 100%); background-attachment: local; }
+.dsx .dses__q { color: rgba(255,255,255,.7); } .dsx .dses__t { color: #fff; } .dsx .dses__x { color: #fff; border-color: rgba(255,255,255,.35); }
+.dsx .dses__e { background: rgba(255,255,255,.14); color: #fff; } .dsx .dses__e.is-ok { background: rgba(127,207,158,.22); color: #9fe0b6; } .dsx .dses__e.is-mal { background: rgba(224,166,58,.2); color: #f2c98a; }
+.dsx .dses__com { background: rgba(255,255,255,.1); color: #fff; }
+.dsx .confirm, .dsx .dses__mov { background: #eeefeb; color: #1d2420; border: 0; border-radius: 20px; }
+.dsx .dses__mov .dses__ml { color: #5b625d; } .dsx .dses__ok { color: #2f7a4f; }
+.dsx .dses__pie .g-btn--secondary, .dsx .dses__pie .g-btn--ghost, .dsx .dses__pie .g-btn--secondary *, .dsx .dses__pie .g-btn--ghost * { color: #fff; border-color: rgba(255,255,255,.3); background: transparent; }
+.dsx .rs__hero { margin-bottom: 0; }
+.dsx .vc__list .rs__blk { margin: 0; border-radius: 0; border-top: 1px solid var(--line-strong); } .dsx .vc__list .rs__blk:first-child { border-radius: 20px 20px 0 0; } .dsx .vc__list .rs__blk:last-child { border-radius: 0 0 20px 20px; } .dsx .vc__list .rs__blk:only-child { border-radius: 20px; }
+.dsx .vc__list .rs__blk:first-child { border-top: 1px solid var(--line); }
+.dsx .vc__list .dses__sets { margin-top: 2px; }
+.vc__iv { padding: 0 14px 12px 18px; }
+@media (max-width: 520px) { .dses:has(.dsx) { padding: 8px; } .dses__box.dsx { padding: 16px 12px; } }
 .tbx__fab { position: fixed; z-index: 7; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 14px; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 700 14px var(--font-sans); box-shadow: 0 6px 20px rgba(0,0,0,.22); cursor: pointer; }
 .tbx__fab.is-on { background: var(--ink); color: var(--surface); }
 .tbx { position: fixed; z-index: 7; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); width: min(440px, calc(100vw - 32px)); max-height: min(60vh, 560px); display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.28); overflow: hidden; }
@@ -1522,6 +1535,14 @@ details[open] > summary .whist__chev { transform: rotate(180deg); }
 .rs__kgv { position: relative; border: 0; background: transparent; padding: 2px 14px 0 0; cursor: pointer; display: grid; justify-items: end; gap: 2px; color: var(--ink); } .rs__pen { position: absolute; top: -4px; right: -2px; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-sunken); color: var(--ink-muted); } .rs__kgv b { font: 800 20px var(--font-display); line-height: 1; } .rs__kgv small { font: 700 10.5px var(--font-sans); color: var(--ink-muted); letter-spacing: .08em; } .rs__kgv.is-set b, .rs__kgv.is-set small { color: var(--bc); }
 .rs__go { color: var(--ink-muted); }
 .rs__ex.is-done .rs__nm, .rs__ex.is-done .rs__met { opacity: .55; }
+.rs__ex { grid-template-columns: 56px 1fr auto auto; }
+.rs__chk { width: 34px; height: 34px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--bc) 55%, var(--line-strong)); background: transparent; color: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .15s, color .15s, transform .1s; }
+.rs__chk:active { transform: scale(.92); }
+.rs__chk.is-on { background: var(--bc); border-color: var(--bc); color: #fff; }
+@media (hover: hover) { .rs__chk:not(.is-on):hover { color: color-mix(in srgb, var(--bc) 45%, transparent); } }
+.rs__chk--demo { display: inline-grid; width: 24px; height: 24px; vertical-align: -6px; margin: 0 2px; --bc: #5f9a78; border-width: 0; }
+.rs__tip2 { margin-top: 8px !important; font-size: 14px; opacity: .8; }
+
 .rs__vm { position: fixed; inset: 0; z-index: 60; background: rgba(10,16,13,.7); display: grid; place-items: center; padding: 16px; }
 .rs__vb { width: min(520px, 100%); background: var(--surface); border-radius: 20px; padding: 12px; display: grid; gap: 10px; }
 .rs__vh { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .rs__vh b { font-size: 16px; }
@@ -3647,8 +3668,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var px = Math.round((ev.clientX - r.left) / r.width * c.w), py = Math.round((ev.clientY - r.top) / r.height * c.h);
       for (var rad = 0; rad <= 10; rad += 2) for (var dy = -rad; dy <= rad; dy += 2) for (var dx = -rad; dx <= rad; dx += 2) { var X = px + dx, Y = py + dy; if (X < 0 || Y < 0 || X >= c.w || Y >= c.h) continue; var id = c.lab[Y * c.w + X]; if (id) return MU_IMG.G[id - 1]; }
       return null; }
+    // 2.01 · compartidos por la sesión del cliente (Resumen) y su vista previa en la web del entrenador
+    var RES_COL = ['#5f9a78', '#c67b56', '#5b7aa0', '#c29a3e', '#8e6a8f', '#4f8f8f'];
+    function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
+    function serBloque(b) { if (b.series) return String(b.series); var c = {}, mx = 0, r = ''; (b.ejercicios || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r; }
 </script>
-<script>window.GAGOR_VERSION = "2.00";
+<script>window.GAGOR_VERSION = "2.02";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -5626,6 +5651,9 @@ window.GAGOR_reducirFoto = function (file) {
     var si = useState(null); var sesId = si[0], setSesId = si[1];
     var ix = useState(0); var idx = ix[0], setIdx = ix[1];
     var ivx = useState(0); var ivBi = ivx[0], setIvBi = ivx[1]; var vdS = useState(null); var vidAb = vdS[0], setVidAb = vdS[1]; var ekS = useState(null); var edKg = ekS[0], setEdKg = ekS[1];
+    // 2.02 · explicación del botón ✓ de cada ejercicio (solo la primera vez, por móvil)
+    var tcS = useState(function () { try { return !localStorage.getItem('gagor_tip_chk'); } catch (e) { return false; } }); var tipChk = tcS[0], setTipChk = tcS[1];
+    function cerrarTipChk() { try { localStorage.setItem('gagor_tip_chk', '1'); } catch (e) {} setTipChk(false); }
     var gm = useState({ si: 0, phase: 'work', key: 0 }); var guide = gm[0], setGuide = gm[1];
     var f = useState({}); var filters = f[0], setFilters = f[1];
     var pk = useState(null); var picked = pk[0], setPicked = pk[1];
@@ -6012,9 +6040,7 @@ window.GAGOR_reducirFoto = function (file) {
     /* ---------------------------------------------------- RESUMEN DE SESIÓN */
     // 1.97 · pantalla de la sesión del cliente (diseño A): portada con los músculos del día, bloques con color y series,
     // miniatura del vídeo en vez del número y las series como puntos que se rellenan
-    var RES_COL = ['#5f9a78', '#c67b56', '#5b7aa0', '#c29a3e', '#8e6a8f', '#4f8f8f'];
-    function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
-    function serBloque(b) { if (b.series) return String(b.series); var c = {}, mx = 0, r = ''; (b.ejercicios || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r; }
+    // 2.01 · RES_COL, ytDe y serBloque están en el script compartido (los usa también la vista del cliente en la web del entrenador)
     function Resumen() {
       if (!ses) return Hoy();
       var fl = flat(ses); var tot = totales(ses); var primero = 0;
@@ -6056,8 +6082,7 @@ window.GAGOR_reducirFoto = function (file) {
                 return h('div', { key: key, className: 'rs__ex' + (hecho ? ' is-done' : '') + (actual ? ' is-cur' : '') },
                   h('button', { type: 'button', className: 'rs__th' + (yid ? ' has-v' : ''), 'aria-label': yid ? t('Ver vídeo de ') + ex.nombre : t('Abrir ') + ex.nombre, style: yid ? { backgroundImage: 'url(https://i.ytimg.com/vi/' + yid + '/mqdefault.jpg)' } : null,
                     onClick: function () { if (yid) setVidAb({ t: ex.nombre, u: ex.videoUrl }); else abrir(fi); } },
-                    yid ? h('span', { className: 'rs__play' }, h(G.Icon, { name: 'reproducir', size: 14 })) : h('span', { className: 'rs__n' }, etq[key] || fi + 1),
-                    hecho ? h('span', { className: 'rs__ok' }, h(G.Icon, { name: 'check', size: 14 })) : null),
+                    yid ? h('span', { className: 'rs__play' }, h(G.Icon, { name: 'reproducir', size: 14 })) : h('span', { className: 'rs__n' }, etq[key] || fi + 1)),
                   h('button', { type: 'button', className: 'rs__bd', onClick: function () { abrir(fi); } },
                     h('span', { className: 'rs__nm' }, ST.nombreEj(state, e.ejId), notaR ? h('span', { className: 'rs__nota', title: t('Nota del entrenador') }) : null),
                     h('span', { className: 'rs__met' },
@@ -6073,7 +6098,7 @@ window.GAGOR_reducirFoto = function (file) {
                       e.descanso && !circ ? h('span', { className: 'rs__pill rs__pill--d' }, h(G.Icon, { name: 'cronometro', size: 12 }), e.descanso + '″') : null)),
                   (function () { // 1.97 · el cliente apunta aquí los kg que ha movido (se guardan en todas las series del ejercicio)
                     var reg = ses.registros && ses.registros[key]; var kv = reg && reg.length && reg[0].carga !== undefined && reg[0].carga !== null && String(reg[0].carga) !== '' ? String(reg[0].carga).replace('.', ',') : '';
-                    if (!kg && !kv) return h('span', { className: 'rs__go' }, h(G.Icon, { name: 'adelante', size: 18 }));
+                    if (!kg && !kv) return h('span', { className: 'rs__go' }); // 2.02 · sin flecha: el ✓ de la derecha ocupa su sitio
                     function guarda(v) { v = String(v || '').replace(',', '.').trim(); if (v !== '' && isNaN(Number(v))) return; var cur = kv.replace(',', '.'); if (v === cur || (v === '' && !reg)) return;
                       commit(function (st) { var x = st.sesiones.filter(function (q) { return q.id === ses.id; })[0]; if (!x) return; x.registros = x.registros || {}; var arr = regs(x, key, e).map(function (r) { return Object.assign({}, r, { carga: v === '' ? e.carga : Number(v) }); }); x.registros[key] = arr; }); }
                     // sin recuadro: se ve el número; al tocarlo se puede escribir
@@ -6085,7 +6110,14 @@ window.GAGOR_reducirFoto = function (file) {
                       h('input', { key: key + '|' + kv, type: 'text', inputMode: 'decimal', autoFocus: true, defaultValue: kv, placeholder: kg || '—', 'aria-label': t('Kg que has movido en ') + ex.nombre,
                         onBlur: function (ev) { guarda(ev.target.value); setEdKg(null); }, onKeyDown: function (ev) { if (ev.key === 'Enter') ev.target.blur(); } }),
                       h('small', null, 'KG'));
-                  })());
+                  })(),
+                  // 2.02 · marcar el ejercicio entero como hecho sin entrar (todas sus series); otra vez = desmarcar
+                  h('button', { type: 'button', className: 'rs__chk' + (hecho ? ' is-on' : ''), 'aria-pressed': hecho ? 'true' : 'false', 'aria-label': (hecho ? t('Desmarcar ') : t('Marcar como hecho: ')) + ex.nombre,
+                    onClick: function () { var poner = !hecho;
+                      commit(function (st) { var x = st.sesiones.filter(function (q) { return q.id === ses.id; })[0]; if (!x) return; x.registros = x.registros || {};
+                        x.registros[key] = regs(x, key, e).map(function (r) { return Object.assign({}, r, { done: poner }); });
+                        if (poner && !x.inicio) x.inicio = Date.now(); }); } },
+                    h('svg', { viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }, h('path', { d: 'M5 12.5l4.5 4.5L19 7.5' }))));
               }));
           }),
           botonChat()
@@ -6093,10 +6125,21 @@ window.GAGOR_reducirFoto = function (file) {
         vidAb ? h('div', { className: 'rs__vm', role: 'dialog', 'aria-label': t('Vídeo'), onClick: function (ev) { if (ev.target === ev.currentTarget) setVidAb(null); } },
           h('div', { className: 'rs__vb' }, h('div', { className: 'rs__vh' }, h('b', null, vidAb.t), h('button', { type: 'button', className: 'rs__vx', 'aria-label': t('Cerrar'), onClick: function () { setVidAb(null); } }, h(G.Icon, { name: 'cerrar', size: 18 }))),
             h(G.ExerciseVideo, { title: vidAb.t, url: vidAb.u }))) : null,
+        tipChk && fl.length && ses.estado !== 'hecha' ? h('div', { className: 'ani', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('Novedad') },
+          h('div', { className: 'ani__sheet' },
+            global.GAGOR_MUNECO ? h('div', { className: 'ani__mun', dangerouslySetInnerHTML: { __html: global.GAGOR_MUNECO('top') } }) : null,
+            h('div', { className: 'ani__bocadillo' },
+              h('p', null, h('b', null, t('¡Novedad! ')), t('Si haces los ejercicios por tu cuenta, sin el modo guiado, toca el círculo '), h('span', { className: 'rs__chk is-on rs__chk--demo', 'aria-hidden': 'true' }, h('svg', { viewBox: '0 0 24 24', width: 14, height: 14, fill: 'none', stroke: 'currentColor', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('path', { d: 'M5 12.5l4.5 4.5L19 7.5' }))),
+                t(' de cada ejercicio cuando lo termines. Así me llega que lo has hecho.')),
+              h('p', { className: 'rs__tip2' }, t('Cuando los tengas todos, pulsa «Terminar sesión» abajo.'))),
+            h('div', { className: 'ani__pie' }, h('button', { type: 'button', className: 'g-btn g-btn--primary g-btn--lg g-btn--full', onClick: cerrarTipChk }, t('Entendido'))))) : null,
         h('div', { className: 'bar rs-bar' }, !fl.length ? h('div', { style: { display: 'grid', gap: '8px' } }, (function () { var pv = ses.bloques.map(function (b, bi) { return b.intervalos && !ivDone(ses, bi) ? bi : -1; }).filter(function (k) { return k >= 0; })[0];
               return pv !== undefined ? h(G.Button, { full: true, icon: 'reproducir', onClick: function () { setIvBi(pv); setView('intervalos'); } }, t('Empezar intervalos')) : h(G.Button, { full: true, icon: 'check', onClick: function () { setView('cierre'); } }, t('Terminar sesión')); })()) :
           h('div', { style: { display: 'grid', gap: '8px' } },
-            h(G.Button, { full: true, icon: 'reproducir', onClick: function () { setIdx(primero); setRonda(pend ? { i: pend.i, r: pend.r } : null); setView('sesion'); } }, tot.done ? t('Seguir por el ejercicio ') + (primero + 1) : t('Empezar')),
+            // 2.02 · si ya está todo marcado (también con los ✓ de la lista), el botón principal cierra la sesión
+            tot.all && tot.done >= tot.all && ses.estado !== 'hecha' && !ses.bloques.some(function (b, bi) { return b.intervalos && !ivDone(ses, bi); })
+              ? h(G.Button, { full: true, icon: 'check', onClick: function () { setView('cierre'); } }, t('Terminar sesión'))
+              : h(G.Button, { full: true, icon: 'reproducir', onClick: function () { setIdx(primero); setRonda(pend ? { i: pend.i, r: pend.r } : null); setView('sesion'); } }, tot.done ? t('Seguir por el ejercicio ') + (primero + 1) : t('Empezar')),
             h(G.Button, { full: true, variant: 'secondary', icon: 'cronometro', onClick: function () { startGuided(ses); } }, t('Modo entrenamiento guiado'))))
       );
     }
@@ -6734,6 +6777,55 @@ window.GAGOR_reducirFoto = function (file) {
           h(G.SyncBadge, { short: true, fase: sync.fase, error: sync.error, when: sync.ultima ? ST.horaCorta(sync.ultima) : '' }),
           h(G.Button, { variant: 'ghost', size: 'md', icon: 'salir', onClick: salir }, 'Cerrar sesión')));
     }
+    // 2.01 · detalle de sesión del entrenador con el estilo de la pantalla del cliente (portada, bloques con color seguidos, miniaturas)
+    function vcCuerpo(s, nn) {
+      var fl = ST.ejerciciosPlanos(s); var etq = ST.etiquetas(s.bloques); var R = s.registros || {};
+      function rg(key, e) { if (R[key]) return R[key]; var a = []; for (var i = 0; i < (Number(e.series) || 0); i++) a.push({ done: false }); return a; }
+      var done = 0, all = 0; fl.forEach(function (fx) { rg(fx.key, fx.e).forEach(function (r) { all++; if (r.done) done++; }); });
+      var pct = all ? Math.round(done / all * 100) : 0;
+      var minutos = s.duracion || ST.resumenBloques(s.bloques).minutos || 45;
+      var mus = {}; s.bloques.forEach(function (b) { (b.ejercicios || []).forEach(function (e) { var n = Number(e.series) || 0; if (!n) return; var m = muDe(ST.ejercicio(state, e.ejId)); m.p.forEach(function (k) { mus[k] = (mus[k] || 0) + n; }); m.s.forEach(function (k) { mus[k] = (mus[k] || 0) + n / 2; }); }); });
+      var hero = h('section', { key: 'hero', className: 'rs__hero' },
+        h('div', { className: 'rs__ht' },
+          h('small', null, ST.fmtFecha(s.fecha).toUpperCase()),
+          h('h1', null, s.titulo),
+          h('div', { className: 'rs__chips' }, fl.length ? h('span', null, fl.length + (fl.length === 1 ? ' ejercicio' : ' ejercicios')) : null, h('span', null, '~' + minutos + ' min'), all ? h('span', null, all + ' series') : null)),
+        Object.keys(mus).length ? h('div', { className: 'rs__fig' }, ['f', 'b'].map(function (l) { return h('canvas', { key: l, width: MU_IMG.v[l].w, height: MU_IMG.v[l].h, ref: function (el) { muPinta(el, l, mus, 0.5, null, { trans: true, ceroGris: true }); } }); })) : null,
+        all ? h('div', { className: 'rs__prog' }, h('i', null, h('span', { style: { width: pct + '%' } })), h('em', null, done ? done + ' de ' + all + ' series hechas' : 'Sin empezar')) : null);
+      var blks = s.bloques.map(function (b, bi) {
+        var col = RES_COL[bi % RES_COL.length];
+        if (b.intervalos) { var ivH = (R['iv' + bi] || []).some(function (r) { return r && r.done; }); var tt = G.intTotal(b.intervalos);
+          return h('section', { key: bi, className: 'rs__blk', style: { '--bc': col } }, h('div', { className: 'rs__bh' }, h('b', null, b.titulo), h('span', { className: 'rs__bs' }, 'Bici · ' + Math.floor(tt / 60) + ':' + ('0' + tt % 60).slice(-2) + ' min' + (ivH ? ' · ✓' : ''))),
+            h('div', { className: 'vc__iv' }, h(G.IntervalProfile, { tramos: b.intervalos }))); }
+        var sb = serBloque(b), circ = b.circuito && b.ejercicios.length > 1;
+        return h('section', { key: bi, className: 'rs__blk', style: { '--bc': col } },
+          h('div', { className: 'rs__bh' }, h('b', null, b.titulo),
+            h('span', { className: 'rs__bm' }, circ ? h('span', { className: 'rs__tag' }, 'Circuito') : null, sb ? h('span', { className: 'rs__bs' }, sb + ' ' + (sb === '1' ? 'serie' : 'series')) : null)),
+          b.ejercicios.map(function (e, ei) {
+            var key = bi + '-' + ei; var fi = fl.findIndex(function (x) { return x.key === key; });
+            var rr = rg(key, e); var hch = rr.filter(function (r) { return r.done; }); var hechas = hch.length; var hecho = rr.length && hechas === rr.length;
+            var ex = ST.ejercicio(state, e.ejId) || {}; var yid = ytDe(ex.videoUrl);
+            var reps = ST.repTxt(e), kg = e.carga !== undefined && e.carga !== null && String(e.carga) !== '' ? String(e.carga).replace('.', ',') : '';
+            var kv = R[key] && R[key].length && R[key][0].carga !== undefined && R[key][0].carga !== null && String(R[key][0].carga) !== '' ? String(R[key][0].carga).replace('.', ',') : '';
+            var S = (e.series || rr.length) + ' × ', txt = S + reps;
+            if (e.lado && !e.cluster) { var lr = ST.ladoReps(e), u = function (n) { return e.seg ? (Number(n) > 1 ? n + ' × ' : '') + e.seg + ' s' : n; }; txt = S + (e.seg && !(Number(lr[0]) > 1) ? e.seg + '/' + e.seg + ' s' : u(lr[0]) + '/' + u(lr[1])); }
+            return h('div', { key: key, className: 'rs__ex' + (hecho ? ' is-done' : '') },
+              h('span', { className: 'rs__th' + (yid ? ' has-v' : ''), style: yid ? { backgroundImage: 'url(https://i.ytimg.com/vi/' + yid + '/mqdefault.jpg)' } : null },
+                yid ? h('span', { className: 'rs__play' }, h(G.Icon, { name: 'reproducir', size: 14 })) : h('span', { className: 'rs__n' }, etq[key] || fi + 1),
+                hecho ? h('span', { className: 'rs__ok' }, h(G.Icon, { name: 'check', size: 14 })) : null),
+              h('span', { className: 'rs__bd' },
+                h('span', { className: 'rs__nm' }, ST.nombreEj(state, e.ejId), String(e.nota || '').trim() ? h('span', { className: 'rs__nota', title: e.nota }) : null),
+                h('span', { className: 'rs__met' }, h('span', { className: 'rs__sr' }, h('b', null, txt), hechas ? h('span', { className: 'rs__hc' }, hechas + '/' + rr.length) : null),
+                  e.rpe ? h('span', { className: 'rs__pill' }, 'RPE ' + e.rpe) : null,
+                  e.descanso && !circ ? h('span', { className: 'rs__pill' }, h(G.Icon, { name: 'cronometro', size: 12 }), e.descanso + '″') : null),
+                // lo que apuntó el cliente, serie a serie
+                hechas ? h('span', { className: 'dses__sets' }, hch.map(function (r, i) { return h('span', { key: i }, (r.carga !== null && r.carga !== undefined && r.carga !== '' ? (e.cargaX === 2 ? '2 × ' : '') + nn(r.carga) + ' kg × ' : '') + nn(r.reps) + (r.repsD !== undefined && r.repsD !== null && e.lado ? '/' + nn(r.repsD) : '')); })) : null),
+              !kg && !kv ? h('span', { className: 'rs__go' })
+                : h('span', { className: 'rs__kgv' + (kv ? ' is-set' : '') }, h('b', null, (e.cargaX === 2 ? '2×' : '') + (kv || kg)), h('small', null, kv ? 'KG ✓' : 'KG')));
+          }));
+      });
+      return [hero, h('div', { key: 'lst', className: 'vc__list' }, blks)];
+    }
     function DetalleSesion() {
       var s = verSes && state.sesiones.filter(function (q) { return q.id === verSes; })[0]; if (!s) return null;
       var c = state.clientes.filter(function (q) { return q.id === s.clienteId; })[0] || {};
@@ -6743,7 +6835,7 @@ window.GAGOR_reducirFoto = function (file) {
       var est = s.estado === 'hecha' ? 'Hecha' + (s.cerradaPor === 'entrenador' ? ' · cerrada por ti · ' + hechas + '/' + tot + ' series' : '') + (s.rpe ? ' · RPE ' + s.rpe : '') : (hechas ? 'En curso · ' + hechas + '/' + tot + ' series' : (s.fecha < hoyIso ? 'Sin hacer' : 'Pendiente'));
       var bloque = null;
       return h('div', { className: 'dses', role: 'dialog', 'aria-modal': 'true', onClick: function (ev) { if (ev.target === ev.currentTarget) setVerSes(null); } },
-        h('div', { className: 'dses__box' },
+        h('div', { className: 'dses__box dsx' },
           h('div', { className: 'dses__cab' },
             h('div', null, h('p', { className: 'dses__q' }, c.nombre + ' · ' + ST.fmtFecha(s.fecha)), h('h2', { className: 'dses__t' }, s.titulo), h('p', { className: 'dses__e is-' + (s.estado === 'hecha' ? 'ok' : (hechas ? 'curso' : (s.fecha < hoyIso ? 'mal' : 'pend'))) }, est)),
             h('button', { type: 'button', className: 'dses__x', 'aria-label': 'Cerrar', onClick: function () { setVerSes(null); } }, '×')),
@@ -6760,17 +6852,7 @@ window.GAGOR_reducirFoto = function (file) {
                     commit(function (st) { var x = st.sesiones.filter(function (q) { return q.id === id; })[0]; if (!x) return; x.estado = 'hecha'; x.rpe = rp; x.cerrada = new Date().toISOString(); x.cerradaPor = 'entrenador'; if (!x.duracion) x.duracion = ST.resumenBloques(x.bloques).minutos || null; });
                     setConf(''); setCierreRpe(''); } }, 'Cerrar sesión')))
             : h('div', { className: 'rowline', style: { justifyContent: 'flex-start', margin: '0 0 12px' } }, h(G.Button, { size: 'md', icon: 'check', onClick: function () { setCierreRpe(''); setConf('cerrar-' + s.id); } }, hechas ? 'Cerrar sesión (no la terminó)' : 'Marcar como hecha'))) : null,
-          s.bloques.filter(function (b) { return b.intervalos; }).map(function (b, k) { var bi = s.bloques.indexOf(b); var hecho = ((s.registros || {})['iv' + bi] || []).some(function (r) { return r.done; }); var tt = G.intTotal(b.intervalos);
-            return h('div', { key: 'iv' + k, style: { display: 'grid', gap: '6px', margin: '8px 0' } }, h('p', { className: 'dses__bl', style: { margin: 0 } }, b.titulo + ' · ' + Math.floor(tt / 60) + ':' + ('0' + tt % 60).slice(-2) + ' min · ' + b.intervalos.length + ' tramos' + (hecho ? ' · ✓ hecho' : '')), h(G.IntervalProfile, { tramos: b.intervalos })); }),
-          h('div', { className: 'dses__list' }, fl.map(function (fx) {
-            var rr = (s.registros[fx.key] || []).filter(function (r) { return r.done; }); var e = fx.e;
-            var pres = e.series + ' × ' + ST.repTxt(e) + (e.carga ? ' · ' + (e.cargaX === 2 ? '2 \u00d7 ' : '') + nn(e.carga) + ' kg' : '');
-            var cab = fx.bloque !== bloque ? (bloque = fx.bloque, h('p', { key: 'b' + fx.key, className: 'dses__bl' }, fx.bloque)) : null;
-            return [cab, h('div', { key: fx.key, className: 'dses__ej' + (rr.length ? ' is-hecho' : '') },
-              h('span', { className: 'dses__n' }, eti[fx.key] || (rr.length ? '✓' : '·')),
-              h('div', { className: 'dses__main' }, h('b', null, ST.nombreEj(state, e.ejId)), h('span', null, pres),
-                rr.length ? h('div', { className: 'dses__sets' }, rr.map(function (r, i) { return h('span', { key: i }, (r.carga !== null && r.carga !== undefined && r.carga !== '' ? (e.cargaX === 2 ? '2 \u00d7 ' : '') + nn(r.carga) + ' kg × ' : '') + nn(r.reps) + (r.repsD !== undefined && r.repsD !== null && e.lado ? '/' + nn(r.repsD) : '') + (r.carga !== null && r.carga !== undefined && r.carga !== '' ? '' : ' reps')); })) : null))];
-          })),
+          vcCuerpo(s, nn),
           (function () {
             var man = ST.iso(ST.hoy);
             var puedeMover = s.estado !== 'hecha';
