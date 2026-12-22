@@ -3701,7 +3701,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
     function serBloque(b) { if (b.series) return String(b.series); var c = {}, mx = 0, r = ''; (b.ejercicios || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r; }
 </script>
-<script>window.GAGOR_VERSION = "2.06";
+<script>window.GAGOR_VERSION = "2.07";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -8063,9 +8063,29 @@ window.GAGOR_reducirFoto = function (file) {
       var subt = esSesion ? (cli ? cli.nombre : '—') + ' · ' + ST.fmtFecha(d.fecha) : (d.id ? (usos ? 'Programada en ' + usos + (usos === 1 ? ' sesión' : ' sesiones') : 'Aún sin programar') : 'Bloques, ejercicios y cargas de partida');
       var sal = conf === 'salir-editor';
       function ytIdDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
+      // 2.07 · cómo pone el entrenador este ejercicio habitualmente (reps, segundos y lados): lo más repetido en sus últimas 30 veces (sesiones y plantillas)
+      function habitoEj(id) {
+        var usos = [];
+        state.sesiones.forEach(function (q) { (q.bloques || []).forEach(function (b) { (b.ejercicios || []).forEach(function (e) { if (e.ejId === id) usos.push({ f: q.fecha || '', e: e }); }); }); });
+        (state.plantillas || []).forEach(function (q) { (q.bloques || []).forEach(function (b) { (b.ejercicios || []).forEach(function (e) { if (e.ejId === id) usos.push({ f: '', e: e }); }); }); });
+        if (!usos.length) return null;
+        usos.sort(function (a, b) { return a.f < b.f ? 1 : a.f > b.f ? -1 : 0; }); usos = usos.slice(0, 30);
+        var cnt = {}, mejor = null;
+        usos.forEach(function (u, i) { var e = u.e, lado = !!e.lado; var c = { reps: String(lado ? '' : (e.reps || '')), seg: String(e.seg || ''), lado: lado, repsIzq: String(lado ? (e.repsIzq || e.reps || '') : ''), repsDer: String(lado ? (e.repsDer || e.repsIzq || e.reps || '') : '') };
+          if (!c.reps && !c.seg && !c.repsIzq) return; var k = JSON.stringify(c); cnt[k] = cnt[k] || { n: 0, i: i, c: c }; cnt[k].n++; });
+        Object.keys(cnt).forEach(function (k) { var x = cnt[k]; if (!mejor || x.n > mejor.n || (x.n === mejor.n && x.i < mejor.i)) mejor = x; });
+        return mejor ? mejor.c : null;
+      }
+      function ponerHabito(q, id) { // si en la Biblioteca está marcado 1 lado / izq-der, manda eso; los números salen del hábito
+        var hb = habitoEj(id), uni = ST.esUnilateral(state, id), marcado = (ST.ejercicio(state, id) || {}).lados;
+        var lado = marcado ? uni : (hb ? hb.lado : uni);
+        var r = hb ? (hb.lado ? hb.repsIzq : hb.reps) : (q.reps || '8'), r2 = hb && hb.lado ? hb.repsDer : r;
+        q.lado = lado; q.seg = hb ? hb.seg : (q.seg || '');
+        if (lado) { q.repsIzq = r || '8'; q.repsDer = r2 || r || '8'; q.reps = q.reps || r || '8'; } else { q.reps = r || '8'; }
+      }
       function elegirEj(id) { var pk = pickEj; setPickEj(null); if (!pk || !id) return;
-        if (pk.ei === null) up(function (x) { x.bloques[pk.bi].ejercicios.push({ _u: ST.uid(), _k: null, ejId: id, series: String(x.bloques[pk.bi].series || '2'), reps: '8', lado: ST.esUnilateral(state, id), repsIzq: ST.esUnilateral(state, id) ? '8' : '', repsDer: ST.esUnilateral(state, id) ? '8' : '', seg: '', carga: '', descanso: '90', tempo: '', rpe: '', ss: '', nota: '' }); });
-        else up(function (x) { var q = x.bloques[pk.bi].ejercicios[pk.ei]; if (q.ejId !== id) q.nota = ''; /* 1.80 · la nota era del ejercicio anterior */ q.ejId = id; q.lado = ST.esUnilateral(state, id); if (q.lado) { q.repsIzq = q.repsIzq || q.reps; q.repsDer = q.repsDer || q.reps; } }); }
+        if (pk.ei === null) up(function (x) { var q = { _u: ST.uid(), _k: null, ejId: id, series: String(x.bloques[pk.bi].series || '2'), reps: '8', lado: false, repsIzq: '', repsDer: '', seg: '', carga: '', descanso: '90', tempo: '', rpe: '', ss: '', nota: '' }; ponerHabito(q, id); x.bloques[pk.bi].ejercicios.push(q); });
+        else up(function (x) { var q = x.bloques[pk.bi].ejercicios[pk.ei]; var cambia = q.ejId !== id; if (cambia) q.nota = ''; /* 1.80 · la nota era del ejercicio anterior */ q.ejId = id; if (cambia && habitoEj(id)) ponerHabito(q, id); else { q.lado = ST.esUnilateral(state, id); if (q.lado) { q.repsIzq = q.repsIzq || q.reps; q.repsDer = q.repsDer || q.reps; } } }); }
       var pickModal = pickEj ? (function () { var res0 = buscarEj(pickEj.q); var tot0 = res0.length; var mejor = res0[0];
         // 1.50 · todos los ejercicios, agrupados como en la Biblioteca; con búsqueda, dentro de cada grupo van por relevancia
         var grp = PATRONES.concat(['Otros']).map(function (g) { return { g: g, items: res0.filter(function (x) { return grupoDe(x) === g; }) }; }).filter(function (o) { return o.items.length; });
