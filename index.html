@@ -1278,23 +1278,22 @@ a.g-btn { text-decoration: none; }
 .flback { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 232px; width: 46px; height: 46px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: 0 6px 20px rgba(0,0,0,.22); cursor: pointer; opacity: 0; transform: translateY(-8px) scale(.9); pointer-events: none; transition: opacity .18s, transform .18s; }
 .flback .g-icon { display: block; }
 .edx__rbtn { cursor: pointer; text-align: center; font-variant-numeric: tabular-nums; } .edx__rbtn.is-vacio { color: var(--ink-faint, var(--ink-muted)); }
-.rpk { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; background: rgba(10,12,10,.45); }
-@media (min-width: 700px) { .rpk { align-items: center; } }
-.rpk__box { width: 100%; max-width: 380px; background: var(--surface); color: var(--ink); border-radius: 22px 22px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; box-shadow: 0 -10px 40px rgba(0,0,0,.25); }
-@media (min-width: 700px) { .rpk__box { border-radius: 22px; } }
-.rpk__hd { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; } .rpk__hd b { font: 800 17px var(--font-sans); } .rpk__hd small { grid-column: 1; color: var(--ink-muted); font-size: 13px; } .rpk__hd .edx__ib { grid-row: 1 / span 2; grid-column: 2; }
-.rpk__wh { position: relative; height: 220px; }
-.rpk__sel { position: absolute; left: 0; right: 0; top: 88px; height: 44px; border-radius: 12px; background: var(--surface-sunken); border: 1px solid var(--line-strong); pointer-events: none; }
-.rpk__sc { position: relative; height: 220px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); outline: none; overscroll-behavior: contain; }
-.rpk__sc::-webkit-scrollbar { display: none; }
-.rpk__pad { height: 88px; }
-.rpk__it { height: 44px; display: grid; place-items: center; scroll-snap-align: start; font: 600 22px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--ink-muted); cursor: pointer; transition: color .1s, font-size .1s; }
-.rpk__it.is-on { color: var(--ink); font-size: 28px; font-weight: 800; }
-.rpk__rap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.rpk__rap button { height: 46px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 800 18px var(--font-sans); cursor: pointer; }
-.rpk__rap button.is-on, .rpk__rap button:active { background: var(--ink); color: var(--surface); }
-.rpk__amb { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-muted); }
-.rpk__pie { display: grid; grid-template-columns: 1fr auto; gap: 8px; } .rpk__pie .g-btn { min-width: 110px; }
+.rpw { position: fixed; inset: 0; z-index: 70; background: rgba(8,12,10,.18); animation: rpwIn .15s ease-out; }
+@keyframes rpwIn { from { opacity: 0; } } @keyframes rpwPop { from { opacity: 0; transform: scale(.85); } } @keyframes rpwBola { from { opacity: 0; transform: translateY(-8px) scale(.7); } }
+.rpw__wh { position: fixed; border-radius: 22px; background: radial-gradient(120% 80% at 70% 0%, #2a4a3a 0%, #17261e 60%, #101a14 100%); box-shadow: 0 14px 40px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.1); animation: rpwPop .18s cubic-bezier(.2,.9,.3,1.2); overflow: visible; }
+.rpw__sel { position: absolute; left: 8px; right: 8px; border-radius: 12px; background: rgba(127,207,158,.14); box-shadow: inset 0 0 0 1.5px rgba(127,207,158,.6), 0 0 18px rgba(77,181,126,.2); pointer-events: none; }
+.rpw__sc { position: relative; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; outline: none; border-radius: 22px; -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.rpw__sc::-webkit-scrollbar { display: none; }
+.rpw__it { display: grid; place-items: center; scroll-snap-align: start; font: 700 22px var(--font-sans); font-variant-numeric: tabular-nums; color: rgba(241,237,228,.8); cursor: pointer; }
+.rpw__it.is-on { color: #fff; font-size: 28px; font-weight: 900; }
+.rpw__lap { position: absolute; right: -14px; top: -14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #F1EDE4; color: #17261e; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.rpw__rap { position: fixed; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: none; }
+.rpw__rap button { pointer-events: auto; min-width: 48px; height: 44px; padding: 0 12px; border-radius: 99px; border: 0; background: rgba(23,38,30,.94); color: #F1EDE4; font: 800 17px var(--font-sans); cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.3), 0 0 0 1px rgba(255,255,255,.08); animation: rpwBola .22s cubic-bezier(.2,.9,.3,1.3) both; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rpw__rap button:active { transform: scale(.92); }
+.rpw__rap button.is-on { background: #4DB57E; color: #0f1a13; }
+.rpw__rap .rpw__amb { font-size: 13px; font-weight: 700; background: rgba(241,237,228,.95); color: #17261e; } .rpw__rap .rpw__amb.is-on { background: #F1EDE4; }
+.rpw__in { position: fixed; width: 140px; height: 56px; border-radius: 16px; border: 0; outline: none; text-align: center; font: 800 24px var(--font-sans); background: #17261e; color: #fff; box-shadow: 0 14px 40px rgba(0,0,0,.4), inset 0 0 0 1.5px rgba(127,207,158,.6); animation: rpwPop .18s cubic-bezier(.2,.9,.3,1.2); }
+.rpw__in::placeholder { color: rgba(241,237,228,.35); }
 .dses__box.dsx { max-width: 480px; grid-template-columns: minmax(0, 1fr); color: #fff; border: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.09) 0 1px, rgba(255,255,255,.025) 1px 4px, rgba(0,0,0,.32) 4px 6px, transparent 6px 14px), radial-gradient(140% 60% at 80% 0%, #2f5a45 0%, #1c3328 45%, #142219 100%); background-attachment: local; }
 .dsx .dses__q { color: rgba(255,255,255,.7); } .dsx .dses__t { color: #fff; } .dsx .dses__x { color: #fff; border-color: rgba(255,255,255,.35); }
 .dsx .dses__e { background: rgba(255,255,255,.14); color: #fff; } .dsx .dses__e.is-ok { background: rgba(127,207,158,.22); color: #9fe0b6; } .dsx .dses__e.is-mal { background: rgba(224,166,58,.2); color: #f2c98a; }
@@ -3691,7 +3690,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
     function serBloque(b) { if (b.series) return String(b.series); var c = {}, mx = 0, r = ''; (b.ejercicios || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r; }
 </script>
-<script>window.GAGOR_VERSION = "2.03";
+<script>window.GAGOR_VERSION = "2.04";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -8123,7 +8122,7 @@ window.GAGOR_reducirFoto = function (file) {
             gs.length ? h('div', { className: 'tbx__tot' }, gs.map(function (g) { return h('span', { key: g, style: { '--gc': porG[g].c } }, h('i', null), g.replace(' dominante', '') + ' ', h('b', null, porG[g].n)); })) : null) : null];
       })();
 
-      // 2.03 · rueda de repeticiones: girar y «Listo», o tocar un número rápido; «Otro» para escribir (p. ej. 8-10)
+      // 2.04 · rueda de repeticiones flotante encima del campo: girar y tocar fuera = se queda; números rápidos debajo; lápiz para escribir
       var repEl = (function () {
         if (!repPk) return null;
         var ex = d.bloques[repPk.bi] && d.bloques[repPk.bi].ejercicios[repPk.ei]; if (!ex) return null;
@@ -8131,24 +8130,34 @@ window.GAGOR_reducirFoto = function (file) {
         var RAP = ['3', '5', '6', '8', '10', '12', '15', '20'];
         var lado = repPk.campo !== 'reps', ambos = repPk.ambos !== false;
         var cur = repPk.v; var ix = VALS.indexOf(cur); if (ix < 0) ix = VALS.indexOf('8');
-        function poner(v) { up(function (x) { var q = x.bloques[repPk.bi].ejercicios[repPk.ei]; if (lado && ambos) { q.repsIzq = v; q.repsDer = v; } else q[repPk.campo] = v; }); setRepPk(null); }
-        var IT = 44;
-        return h('div', { key: 'rpk', className: 'rpk', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Repeticiones', onClick: function (ev) { if (ev.target === ev.currentTarget) setRepPk(null); } },
-          h('div', { className: 'rpk__box' },
-            h('div', { className: 'rpk__hd' }, h('b', null, 'Repeticiones' + (repPk.campo === 'repsIzq' ? ' · izquierda' : repPk.campo === 'repsDer' ? ' · derecha' : '')), h('small', null, ST.nombreEj(state, ex.ejId) || ''),
-              h('button', { type: 'button', className: 'edx__ib', 'aria-label': 'Cerrar', onClick: function () { setRepPk(null); } }, h(G.Icon, { name: 'cerrar', size: 16 }))),
-            h('div', { className: 'rpk__wh' },
-              h('div', { className: 'rpk__sel', 'aria-hidden': 'true' }),
-              h('div', { className: 'rpk__sc', tabIndex: 0, 'aria-label': 'Rueda de repeticiones',
-                ref: function (el) { if (el && !el._ini) { el._ini = 1; el.scrollTop = ix * IT; } },
-                onScroll: function (ev) { var el = ev.currentTarget; clearTimeout(el._t); el._t = setTimeout(function () { var k = Math.max(0, Math.min(VALS.length - 1, Math.round(el.scrollTop / IT))); var v = VALS[k]; if (v !== repPk.v) setRepPk(Object.assign({}, repPk, { v: v })); }, 90); },
-                onKeyDown: function (ev) { var el = ev.currentTarget; if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') { ev.preventDefault(); el.scrollTop += (ev.key === 'ArrowDown' ? IT : -IT); } if (ev.key === 'Enter') poner(repPk.v || VALS[ix]); } },
-                h('div', { className: 'rpk__pad' }), VALS.map(function (v, k) { return h('div', { key: v, className: 'rpk__it' + (v === repPk.v ? ' is-on' : ''), onClick: function (ev) { ev.currentTarget.parentNode.scrollTo({ top: k * IT, behavior: 'smooth' }); } }, v); }), h('div', { className: 'rpk__pad' }))),
-            h('div', { className: 'rpk__rap' }, RAP.map(function (v) { return h('button', { key: v, type: 'button', className: v === cur ? 'is-on' : '', onClick: function () { poner(v); } }, v); })),
-            lado ? h('label', { className: 'rpk__amb' }, h('input', { type: 'checkbox', checked: ambos, onChange: function (ev) { setRepPk(Object.assign({}, repPk, { ambos: ev.target.checked })); } }), 'Igual en los dos lados') : null,
-            h('div', { className: 'rpk__pie' },
-              h('input', { className: 'edx__in rpk__otro', placeholder: 'Otro (8-10, máx…)', 'aria-label': 'Escribir repeticiones', defaultValue: VALS.indexOf(cur) < 0 ? cur : '', onKeyDown: function (ev) { if (ev.key === 'Enter' && ev.target.value.trim()) poner(ev.target.value.trim()); } }),
-              h('button', { type: 'button', className: 'g-btn g-btn--primary', onClick: function (ev) { var o = ev.currentTarget.parentNode.querySelector('.rpk__otro').value.trim(); poner(o && o !== (VALS.indexOf(cur) < 0 ? cur : '') ? o : (repPk.v || VALS[ix])); } }, 'Listo'))));
+        function poner(v) { if (v === undefined || v === null || v === '') { setRepPk(null); return; } up(function (x) { var q = x.bloques[repPk.bi].ejercicios[repPk.ei]; if (lado && ambos) { q.repsIzq = v; q.repsDer = v; } else q[repPk.campo] = v; }); setRepPk(null); }
+        var IT = 40, WH = 168, PAD = (WH - IT) / 2, WW = 92;
+        var r = repPk.r || { left: window.innerWidth / 2 - 30, top: window.innerHeight / 2 - 20, width: 60, height: 40 };
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var wl = Math.max(8, Math.min(vw - WW - 8, cx - WW / 2)), wt = Math.max(8, Math.min(vh - WH - 8, cy - WH / 2));
+        var RH = 104, arriba = wt + WH + 10 + RH > vh; // si no caben los números debajo, van encima de la rueda
+        var RW = Math.min(vw - 16, 300), rl = Math.max(8, Math.min(vw - RW - 8, cx - RW / 2));
+        function tambor(el) { var its = el.querySelectorAll('.rpw__it'); for (var j = 0; j < its.length; j++) { var dd = (j * IT - el.scrollTop) / IT; var a = Math.min(Math.abs(dd), 3); its[j].style.transform = 'perspective(300px) rotateX(' + (-dd * 28).toFixed(1) + 'deg) scale(' + (1 - a * 0.12).toFixed(3) + ')'; its[j].style.opacity = (1 - a * 0.35).toFixed(2); } }
+        function valRueda() { var el = document.querySelector('.rpw__sc'); if (!el) return repPk.v; return VALS[Math.max(0, Math.min(VALS.length - 1, Math.round(el.scrollTop / IT)))]; }
+        var escr = repPk.escribir;
+        return h('div', { key: 'rpk', className: 'rpw', role: 'dialog', 'aria-label': 'Repeticiones', onClick: function (ev) { if (ev.target === ev.currentTarget) { if (escr) { var t = document.querySelector('.rpw__in'); poner(t ? t.value.trim() : ''); } else poner(valRueda()); } } },
+          escr ? h('input', { className: 'rpw__in', autoFocus: true, defaultValue: cur, placeholder: '8-10', 'aria-label': 'Escribir repeticiones', style: { left: Math.max(8, Math.min(vw - 140 - 8, cx - 70)) + 'px', top: Math.max(8, cy - 28) + 'px' },
+              onKeyDown: function (ev) { if (ev.key === 'Enter') poner(ev.target.value.trim()); if (ev.key === 'Escape') setRepPk(null); } })
+            : h('div', { className: 'rpw__wh', style: { left: wl + 'px', top: wt + 'px', width: WW + 'px', height: WH + 'px' } },
+                h('div', { className: 'rpw__sel', style: { top: PAD + 'px', height: IT + 'px' }, 'aria-hidden': 'true' }),
+                h('div', { className: 'rpw__sc', tabIndex: 0, 'aria-label': 'Rueda de repeticiones', style: { height: WH + 'px' },
+                  ref: function (el) { if (el && !el._ini) { el._ini = 1; el.scrollTop = ix * IT; tambor(el); try { el.focus({ preventScroll: true }); } catch (e) {} } },
+                  onScroll: function (ev) { var el = ev.currentTarget; tambor(el); var kk = Math.round(el.scrollTop / IT); if (kk !== el._kk) { el._kk = kk; if (navigator.vibrate) { try { navigator.vibrate(4); } catch (e2) {} } } clearTimeout(el._t); el._t = setTimeout(function () { var v = VALS[Math.max(0, Math.min(VALS.length - 1, kk))]; if (v !== repPk.v) setRepPk(Object.assign({}, repPk, { v: v })); }, 90); },
+                  onKeyDown: function (ev) { var el = ev.currentTarget; if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') { ev.preventDefault(); el.scrollTop += (ev.key === 'ArrowDown' ? IT : -IT); } if (ev.key === 'Enter') poner(valRueda()); if (ev.key === 'Escape') setRepPk(null); } },
+                  h('div', { style: { height: PAD + 'px' } }),
+                  VALS.map(function (v, k) { return h('div', { key: v, className: 'rpw__it' + (v === repPk.v ? ' is-on' : ''), style: { height: IT + 'px' }, onClick: function (ev) { var sc = ev.currentTarget.parentNode; if (Math.round(sc.scrollTop / IT) === k) poner(v); else sc.scrollTo({ top: k * IT, behavior: 'smooth' }); } }, v); }),
+                  h('div', { style: { height: PAD + 'px' } })),
+                h('button', { type: 'button', className: 'rpw__lap', 'aria-label': 'Escribir a mano', title: 'Escribir (p. ej. 8-10)', onClick: function () { setRepPk(Object.assign({}, repPk, { escribir: true })); } },
+                  h('svg', { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }, h('path', { d: 'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z' }), h('path', { d: 'M13.5 6.5l4 4' })))),
+          escr ? null : h('div', { className: 'rpw__rap', style: { left: rl + 'px', top: (arriba ? wt - 10 - RH : wt + WH + 10) + 'px', width: RW + 'px', height: RH + 'px', alignContent: arriba ? 'flex-end' : 'flex-start' } },
+            RAP.map(function (v, k) { return h('button', { key: v, type: 'button', className: v === repPk.v ? 'is-on' : '', style: { animationDelay: (k * 22) + 'ms' }, onClick: function () { poner(v); } }, v); }),
+            lado ? h('button', { type: 'button', className: 'rpw__amb' + (ambos ? ' is-on' : ''), 'aria-pressed': ambos ? 'true' : 'false', title: 'Igual en los dos lados', onClick: function () { setRepPk(Object.assign({}, repPk, { ambos: !ambos })); } }, ambos ? 'Izq = Der' : 'Solo ' + (repPk.campo === 'repsIzq' ? 'izq' : 'der')) : null));
       })();
       return shell([pickModal, tablaEl, repEl,
         h(G.AppHeader, { key: 'h', title: titulo, subtitle: subt, onBack: function () { if (d.sucio) setConf('salir-editor'); else salirSin(); },
@@ -8219,9 +8228,9 @@ window.GAGOR_reducirFoto = function (file) {
                       h('div', { className: 'edx__rw' + (e.lado ? ' is-2' : '') },
                         h('select', { className: 'edx__in edx__rsel', value: e.lado ? '2' : '1', 'aria-label': 'Un número (bilateral) o dos (izquierda y derecha)', title: '1: bilateral · 2: unilateral (izquierda y derecha)', onChange: function (ev) { var dos = ev.target.value === '2'; up(function (x) { var q = x.bloques[bi].ejercicios[ei]; q.lado = dos; if (dos) { q.repsIzq = q.repsIzq || q.reps; q.repsDer = q.repsDer || q.reps; } else if (q.repsIzq) { q.reps = q.repsIzq; } }); } },
                           h('option', { value: '1' }, '1'), h('option', { value: '2' }, '2')),
-                        e.lado ? (ruedaOn ? h('button', { type: 'button', className: 'edx__in edx__rbtn' + (e.repsIzq ? '' : ' is-vacio'), 'aria-label': 'Repeticiones lado izquierdo: ' + (e.repsIzq || 'elegir'), title: 'Izquierda', onClick: function () { setRepPk({ bi: bi, ei: ei, campo: 'repsIzq', v: String(e.repsIzq || '') }); } }, e.repsIzq || 'Izq') : h('input', { className: 'edx__in', value: e.repsIzq, placeholder: 'Izq', title: 'Izquierda', inputMode: 'decimal', 'aria-label': 'Repeticiones lado izquierdo', onChange: function (ev) { campoEj(bi, ei, 'repsIzq', ev.target.value); } }))
-                          : (ruedaOn ? h('button', { type: 'button', className: 'edx__in edx__rbtn' + (e.reps ? '' : ' is-vacio'), 'aria-label': 'reps: ' + (e.reps || 'elegir'), onClick: function () { setRepPk({ bi: bi, ei: ei, campo: 'reps', v: String(e.reps || '') }); } }, e.reps || '8') : h('input', { className: 'edx__in', value: e.reps, placeholder: '8', inputMode: 'decimal', 'aria-label': 'reps', onChange: function (ev) { campoEj(bi, ei, 'reps', ev.target.value); } })),
-                        e.lado ? (ruedaOn ? h('button', { type: 'button', className: 'edx__in edx__rbtn' + (e.repsDer ? '' : ' is-vacio'), 'aria-label': 'Repeticiones lado derecho: ' + (e.repsDer || 'elegir'), title: 'Derecha', onClick: function () { setRepPk({ bi: bi, ei: ei, campo: 'repsDer', v: String(e.repsDer || '') }); } }, e.repsDer || 'Der') : h('input', { className: 'edx__in', value: e.repsDer, placeholder: 'Der', title: 'Derecha', inputMode: 'decimal', 'aria-label': 'Repeticiones lado derecho', onChange: function (ev) { campoEj(bi, ei, 'repsDer', ev.target.value); } })) : null)), inp('seg', '—'), h('label', { className: 'edx__f' }, h('span', { className: 'edx__fl' }, e.cargaX === 2 ? 'Kg c/u' : 'Kg'),
+                        e.lado ? (ruedaOn ? h('button', { type: 'button', className: 'edx__in edx__rbtn' + (e.repsIzq ? '' : ' is-vacio'), 'aria-label': 'Repeticiones lado izquierdo: ' + (e.repsIzq || 'elegir'), title: 'Izquierda', onClick: function (ev) { var rc = ev.currentTarget.getBoundingClientRect(); setRepPk({ bi: bi, ei: ei, campo: 'repsIzq', v: String(e.repsIzq || ''), r: { left: rc.left, top: rc.top, width: rc.width, height: rc.height } }); } }, e.repsIzq || 'Izq') : h('input', { className: 'edx__in', value: e.repsIzq, placeholder: 'Izq', title: 'Izquierda', inputMode: 'decimal', 'aria-label': 'Repeticiones lado izquierdo', onChange: function (ev) { campoEj(bi, ei, 'repsIzq', ev.target.value); } }))
+                          : (ruedaOn ? h('button', { type: 'button', className: 'edx__in edx__rbtn' + (e.reps ? '' : ' is-vacio'), 'aria-label': 'reps: ' + (e.reps || 'elegir'), onClick: function (ev) { var rc = ev.currentTarget.getBoundingClientRect(); setRepPk({ bi: bi, ei: ei, campo: 'reps', v: String(e.reps || ''), r: { left: rc.left, top: rc.top, width: rc.width, height: rc.height } }); } }, e.reps || '8') : h('input', { className: 'edx__in', value: e.reps, placeholder: '8', inputMode: 'decimal', 'aria-label': 'reps', onChange: function (ev) { campoEj(bi, ei, 'reps', ev.target.value); } })),
+                        e.lado ? (ruedaOn ? h('button', { type: 'button', className: 'edx__in edx__rbtn' + (e.repsDer ? '' : ' is-vacio'), 'aria-label': 'Repeticiones lado derecho: ' + (e.repsDer || 'elegir'), title: 'Derecha', onClick: function (ev) { var rc = ev.currentTarget.getBoundingClientRect(); setRepPk({ bi: bi, ei: ei, campo: 'repsDer', v: String(e.repsDer || ''), r: { left: rc.left, top: rc.top, width: rc.width, height: rc.height } }); } }, e.repsDer || 'Der') : h('input', { className: 'edx__in', value: e.repsDer, placeholder: 'Der', title: 'Derecha', inputMode: 'decimal', 'aria-label': 'Repeticiones lado derecho', onChange: function (ev) { campoEj(bi, ei, 'repsDer', ev.target.value); } })) : null)), inp('seg', '—'), h('label', { className: 'edx__f' }, h('span', { className: 'edx__fl' }, e.cargaX === 2 ? 'Kg c/u' : 'Kg'),
                       h('div', { className: 'edx__rw edx__rw--kg' },
                         h('select', { className: 'edx__in edx__rsel', value: e.cargaX === 2 ? '2' : '1', 'aria-label': 'Un peso o dos (mancuernas)', title: '1: un peso · 2×: dos mancuernas de X kg', onChange: function (ev) { campoEj(bi, ei, 'cargaX', ev.target.value === '2' ? 2 : 1); } },
                           h('option', { value: '1' }, '1'), h('option', { value: '2' }, '2×')),
