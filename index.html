@@ -3864,7 +3864,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
     function serBloque(b) { if (b.series) return String(b.series); var c = {}, mx = 0, r = ''; (b.ejercicios || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r; }
 </script>
-<script>window.GAGOR_VERSION = "2.09";
+<script>window.GAGOR_VERSION = "2.10";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -8288,6 +8288,7 @@ window.GAGOR_reducirFoto = function (file) {
           var nm = ST.nombreEj(state, e.ejId) || 'un ejercicio';
           if (!e.ejId) malo = 'Hay un ejercicio sin elegir.';
           else if (!(numTxt(e.series) >= 1 && numTxt(e.series) <= 20)) malo = 'Revisa las series de ' + nm + ' (de 1 a 20).';
+          else if (e.reac) { var cr = rxLimpio(e.reac); if (!G.rxPool(cr).length) malo = 'Elige al menos un estímulo en ' + nm + '.'; else if (!(numTxt(e.seg) >= 5 && numTxt(e.seg) <= 600)) malo = 'Los segundos de cada serie de ' + nm + ' van de 5 a 600.'; else if (!(cr.min >= 0.3 && cr.max <= 20)) malo = 'El tiempo entre estímulos de ' + nm + ' va de 0,3 a 20 s.'; } // 2.10 · la reacción no lleva reps
           else if (!(numTxt(e.lado ? (e.repsIzq || e.reps) : e.reps) >= 1 && numTxt(e.lado ? (e.repsIzq || e.reps) : e.reps) <= 300) || (e.lado && e.repsDer && !(numTxt(e.repsDer) >= 1 && numTxt(e.repsDer) <= 300))) malo = 'Revisa las repeticiones de ' + nm + '.';
           else if (e.seg && !(numTxt(e.seg) >= 1 && numTxt(e.seg) <= 600)) malo = 'Los segundos de ' + nm + ' van de 1 a 600.';
           else if (e.carga && numTxt(e.carga) === null) malo = 'La carga de ' + nm + ' no es un número.';
