@@ -1641,6 +1641,10 @@ details[open] > summary .whist__chev { transform: rotate(180deg); }
 .rs__vh { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .rs__vh b { font-size: 16px; }
 .rs__vx { border: 0; background: var(--surface-sunken); color: var(--ink); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
 .edx__bser { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 13px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .04em; }
+.edx__bstep { display: inline-grid; grid-template-rows: 1fr 1fr; gap: 2px; margin-left: -2px; }
+.edx__bstep button { width: 28px; height: 17px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.edx__bstep button:active { background: var(--surface-sunken); } .edx__bstep button:disabled { opacity: .35; cursor: default; }
+@media (pointer: coarse) { .edx__bstep button { width: 34px; height: 20px; } }
 .edx__bser input { width: 56px; padding: 6px 8px; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--surface); color: var(--ink); font: 800 16px var(--font-sans); text-align: center; }
 .edx__lado { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); cursor: pointer; user-select: none; }
 .edx__lado input { margin: 0; accent-color: var(--accent); }
@@ -3880,7 +3884,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
     function serBloque(b) { if (b.series) return String(b.series); var c = {}, mx = 0, r = ''; (b.ejercicios || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r; }
 </script>
-<script>window.GAGOR_VERSION = "2.12";
+<script>window.GAGOR_VERSION = "2.13";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -8547,7 +8551,11 @@ window.GAGOR_reducirFoto = function (file) {
               h('label', { className: 'edx__lado' + (b.circuito ? ' is-on' : ''), title: 'En circuito: una serie de cada ejercicio del bloque, por orden, y vuelta a empezar' }, h('input', { type: 'checkbox', checked: !!b.circuito, onChange: function (ev) { var v = ev.target.checked; up(function (x) { x.bloques[bi].circuito = v; }); } }), 'En circuito'),
               h('label', { className: 'edx__bser', title: 'Series de todo el bloque. Cambiarlo cambia los ejercicios que tenían las del bloque; en cada ejercicio puedes poner otras.' }, 'Series',
                 h('input', { type: 'text', inputMode: 'numeric', value: b.series || '', 'aria-label': 'Series del bloque', onChange: function (ev) { var v = ev.target.value.replace(/[^0-9]/g, '');
-                  up(function (x) { var bl = x.bloques[bi], prev = String(bl.series || ''); bl.series = v; bl.ejercicios.forEach(function (e) { if (!e.series || String(e.series) === prev) e.series = v; }); }); } })),
+                  up(function (x) { var bl = x.bloques[bi], prev = String(bl.series || ''); bl.series = v; bl.ejercicios.forEach(function (e) { if (!e.series || String(e.series) === prev) e.series = v; }); }); } }),
+                // 2.13 · flechas para subir/bajar las series del bloque sin escribir
+                h('span', { className: 'edx__bstep' }, [1, -1].map(function (dlt) { return h('button', { key: dlt, type: 'button', 'aria-label': dlt > 0 ? 'Una serie más en el bloque' : 'Una serie menos en el bloque', disabled: dlt < 0 ? (Number(b.series) || 2) <= 1 : (Number(b.series) || 2) >= 20,
+                  onClick: function (ev) { ev.preventDefault(); up(function (x) { var bl = x.bloques[bi], prev = String(bl.series || ''), v = String(Math.max(1, Math.min(20, (Number(bl.series) || 2) + dlt))); bl.series = v; bl.ejercicios.forEach(function (e) { if (!e.series || String(e.series) === prev) e.series = v; }); }); } },
+                  h('svg', { viewBox: '0 0 12 8', width: 10, height: 7, 'aria-hidden': 'true' }, h('path', { d: dlt > 0 ? 'M1 7 L6 2 L11 7' : 'M1 1 L6 6 L11 1', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }))); }))),
               h('span', { className: 'edx__bmeta' }, sb.ejercicios + ' ej. · ' + sb.series + ' series'),
               h('span', { className: 'edx__acts' },
                 h('button', { type: 'button', className: 'edx__ib', 'aria-label': 'Subir bloque', disabled: bi === 0, onClick: function () { moverBloque(bi, -1); } }, h(G.Icon, { name: 'arriba', size: 16 })),
