@@ -1278,6 +1278,11 @@ a.g-btn { text-decoration: none; }
 .flback { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 232px; width: 46px; height: 46px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: 0 6px 20px rgba(0,0,0,.22); cursor: pointer; opacity: 0; transform: translateY(-8px) scale(.9); pointer-events: none; transition: opacity .18s, transform .18s; }
 .flback .g-icon { display: block; }
 
+/* 2.14 · bandas */
+.edx__banda { display: grid; place-items: center; min-height: 100%; padding: 0 8px; border-radius: 12px; background: #fbefd9; color: #8a5a12; font: 800 13px var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edx__rw--kg:has(.is-banda) { grid-template-columns: 1fr !important; } .edx__rsel.is-banda { width: 100%; max-width: none; background-color: #fbefd9; color: #8a5a12; font-weight: 800; border-color: #e7c98f; }
+.edx__bandaln { margin: 4px 0 0; font-size: 13px; color: #8a5a12; } .edx__bandaln b { font-weight: 800; }
+.rs__band b { font-size: 15px; line-height: 1.1; text-align: right; } .rs__band { max-width: 84px; }
 /* 2.11 · notas leídas */
 .rs__nl { display: flex; align-items: flex-start; gap: 6px; margin-top: 3px; font-size: 13px; line-height: 1.3; color: #9a6a14; text-align: left; cursor: pointer; text-transform: none; }
 .rs__nl > span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -3876,6 +3881,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var px = Math.round((ev.clientX - r.left) / r.width * c.w), py = Math.round((ev.clientY - r.top) / r.height * c.h);
       for (var rad = 0; rad <= 10; rad += 2) for (var dy = -rad; dy <= rad; dy += 2) for (var dx = -rad; dx <= rad; dx += 2) { var X = px + dx, Y = py + dy; if (X < 0 || Y < 0 || X >= c.w || Y >= c.h) continue; var id = c.lab[Y * c.w + X]; if (id) return MU_IMG.G[id - 1]; }
       return null; }
+    // 2.14 · bandas elásticas en lugar de kg (e.banda = nombre completo)
+    var BANDAS = [['Mini banda dura', 'Mini dura'], ['Mini banda blanda', 'Mini blanda'], ['Banda larga amarilla', 'Amarilla'], ['Banda larga roja', 'Roja'], ['Banda larga fina', 'Fina']];
+    function bandaCorta(b) { var x = BANDAS.filter(function (q) { return q[0] === b; })[0]; return x ? x[1] : String(b || ''); }
     // 2.11 · notas del entrenador leídas por el cliente: ses.leidas[key] = huella del texto (si el entrenador la cambia, vuelve a «sin leer»)
     function notaHuella(txt) { var x = String(txt || '').trim(), hh = 0; for (var i = 0; i < x.length; i++) hh = (hh * 31 + x.charCodeAt(i)) | 0; return x.length + ':' + hh; }
     function notaLeida(ses, key, txt) { return !!(ses && ses.leidas && ses.leidas[key] === notaHuella(txt)); }
@@ -3884,7 +3892,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
     function serBloque(b) { if (b.series) return String(b.series); var c = {}, mx = 0, r = ''; (b.ejercicios || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r; }
 </script>
-<script>window.GAGOR_VERSION = "2.13";
+<script>window.GAGOR_VERSION = "2.14";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6354,6 +6362,7 @@ window.GAGOR_reducirFoto = function (file) {
                       e.descanso && !circ ? h('span', { className: 'rs__pill rs__pill--d' }, h(G.Icon, { name: 'cronometro', size: 12 }), e.descanso + '″') : null)),
                   (function () { // 1.97 · el cliente apunta aquí los kg que ha movido (se guardan en todas las series del ejercicio)
                     var reg = ses.registros && ses.registros[key]; var kv = reg && reg.length && reg[0].carga !== undefined && reg[0].carga !== null && String(reg[0].carga) !== '' ? String(reg[0].carga).replace('.', ',') : '';
+                    if (e.banda) return h('span', { className: 'rs__kgv rs__band', title: e.banda }, h('b', null, bandaCorta(e.banda)), h('small', null, t('BANDA')));
                     if (!kg && !kv) return h('span', { className: 'rs__go' }); // 2.02 · sin flecha: el ✓ de la derecha ocupa su sitio
                     function guarda(v) { v = String(v || '').replace(',', '.').trim(); if (v !== '' && isNaN(Number(v))) return; var cur = kv.replace(',', '.'); if (v === cur || (v === '' && !reg)) return;
                       commit(function (st) { var x = st.sesiones.filter(function (q) { return q.id === ses.id; })[0]; if (!x) return; x.registros = x.registros || {}; var arr = regs(x, key, e).map(function (r) { return Object.assign({}, r, { carga: v === '' ? e.carga : Number(v) }); }); x.registros[key] = arr; }); }
@@ -6474,7 +6483,7 @@ window.GAGOR_reducirFoto = function (file) {
       var chips = [cur.circ ? t('Circuito · vuelta ') + (r0 + 1) + t(' de ') + nVueltas : null, ssLab ? t('Superserie ') + ssLab : null, (cur.circ ? finVuelta : ssUltimo) ? t('Descanso ') + descansoTxt(e.descanso) : t('Sin descanso'), e.tempo ? t('Tempo ') + e.tempo : null, e.rpe ? t('RPE ') + e.rpe : null].filter(Boolean);
       var tec = (ex.como && ex.como.length) || (ex.evita && ex.evita.length);
       return h('div', { className: 'phone' },
-        h(G.AppHeader, { title: ST.nombreEj(state, e.ejId), subtitle: cur.circ ? e.series + ' \u00d7 ' + ST.repTxt(e) + (e.carga ? ' · ' + (e.cargaX === 2 ? t('2 mancuernas de ') : '') + n(e.carga) + t(' kg') : '') : t(cur.bloque) + t(' · ejercicio ') + (idx + 1) + t(' de ') + fl.length, onBack: function () { setView('resumen'); } }),
+        h(G.AppHeader, { title: ST.nombreEj(state, e.ejId), subtitle: cur.circ ? e.series + ' \u00d7 ' + ST.repTxt(e) + (e.banda ? ' · ' + t(e.banda) : e.carga ? ' · ' + (e.cargaX === 2 ? t('2 mancuernas de ') : '') + n(e.carga) + t(' kg') : '') : t(cur.bloque) + t(' · ejercicio ') + (idx + 1) + t(' de ') + fl.length, onBack: function () { setView('resumen'); } }),
         h('div', { className: 'scroll' },
           h('ol', { className: 'steps', 'aria-label': t('Ejercicios de la sesión') }, fl.map(function (fx, i) {
             return h('li', { key: fx.key, className: 'steps__i' + (exDone(ses, fx) ? ' is-done' : '') + (i === idx ? ' is-on' : '') },
@@ -6483,7 +6492,7 @@ window.GAGOR_reducirFoto = function (file) {
           String(e.nota || '').trim() ? NotaEnt(String(e.nota).trim(), { key: 'cn' + cur.key }) : null,
           ex.videoUrl ? h(G.ExerciseVideo, { title: ex.nombre, url: ex.videoUrl }) : null,
           h('div', { className: 'target' },
-            cur.circ ? null : h('p', { className: 'target__big' }, e.series + ' \u00d7 ' + ST.repTxt(e), e.carga ? (e.cargaX === 2 ? h('span', { style: { display: 'block', fontSize: '0.55em', marginTop: '4px' } }, t('2 mancuernas de ') + n(e.carga) + t(' kg')) : h('span', null, ' · ' + n(e.carga) + t(' kg'))) : null),
+            cur.circ ? null : h('p', { className: 'target__big' }, e.series + ' \u00d7 ' + ST.repTxt(e), e.banda ? h('span', { style: { display: 'block', fontSize: '0.55em', marginTop: '4px' } }, t(e.banda)) : e.carga ? (e.cargaX === 2 ? h('span', { style: { display: 'block', fontSize: '0.55em', marginTop: '4px' } }, t('2 mancuernas de ') + n(e.carga) + t(' kg')) : h('span', null, ' · ' + n(e.carga) + t(' kg'))) : null),
             e.cluster && e.cluster.t > 1 && !e.seg ? h('p', { className: 'small', style: { margin: '6px 0 0', padding: '8px 12px', borderRadius: '10px', background: 'var(--surface-sunken)' } }, h('b', null, t('Serie cluster: ')), ST.clusterExpl(e)) : null,
             h('ul', { className: 'chips' }, chips.map(function (c, i) { return h('li', { key: i }, c); })),
             ssCon.length ? h('p', { className: 'target__note' }, t('Alterna con ') + ssCon.map(function (f) { return ST.nombreEj(state, f.e.ejId); }).join(t(' y ')) + t(': una serie de cada y luego descansa.')) : null,
@@ -6522,7 +6531,7 @@ window.GAGOR_reducirFoto = function (file) {
       var fl = flat(ses); var cur = fl[idx]; var e = cur.e; var ex = ST.ejercicio(state, e.ejId) || {}; var rows = regs(ses, cur.key, e);
       if (e.reac) return RxEj(cur, true);
       var lastSet = guide.si === rows.length - 1, lastEx = idx === fl.length - 1; var row = rows[guide.si];
-      function cargaTxt(x) { return x.carga ? (x.cargaX === 2 ? ' · ' + t('2 mancuernas de ') : ' × ') + n(x.carga) + t(' kg') : ''; }
+      function cargaTxt(x) { if (x.banda) return ' · ' + t(x.banda); return x.carga ? (x.cargaX === 2 ? ' · ' + t('2 mancuernas de ') : ' × ') + n(x.carga) + t(' kg') : ''; }
       var ordG = ST.ordenSesion(ses); var pG = ordG.findIndex(function (o) { return o.i === idx && o.r === guide.si; }); var sigG = pG >= 0 ? ordG[pG + 1] || null : null;
       if (pG >= 0) { lastSet = !sigG || sigG.i !== idx; lastEx = !sigG; }
       var sinDescanso = cur.circ && sigG && fl[sigG.i].circ && fl[sigG.i].key.split('-')[0] === cur.key.split('-')[0] && sigG.r === guide.si;
@@ -6561,7 +6570,7 @@ window.GAGOR_reducirFoto = function (file) {
         body = [h(G.PhaseTimer, { key: 'r' + guide.key, phase: 'rest', total: e.descanso || 60, resetKey: guide.key, detail: next(), onEnd: advance }),
           h(G.ExerciseVideo, { key: 'nv', title: nxtX.nombre, url: nxtX.videoUrl, note: t('Lo que viene: ') + (nxtX.nombre || '').toLowerCase() })];
       }
-      var upcoming = fl.slice(idx + 1).map(function (fx) { return { exercise: ST.nombreEj(state, fx.e.ejId) + ' · ' + fx.e.series + ' × ' + ST.repTxt(fx.e) + (fx.e.cargaX === 2 && fx.e.carga ? t(' · 2 mancuernas') : ''), value: fx.e.carga || 0, unit: fx.e.carga ? 'kg' : '', date: descansoTxt(fx.e.descanso) }; });
+      var upcoming = fl.slice(idx + 1).map(function (fx) { return { exercise: ST.nombreEj(state, fx.e.ejId) + ' · ' + fx.e.series + ' × ' + ST.repTxt(fx.e) + (fx.e.cargaX === 2 && fx.e.carga ? t(' · 2 mancuernas') : '') + (fx.e.banda ? ' · ' + t(fx.e.banda) : ''), value: fx.e.carga || 0, unit: fx.e.carga ? 'kg' : '', date: descansoTxt(fx.e.descanso) }; });
       return h('div', { className: 'phone' },
         h(G.AppHeader, { title: ST.nombreEj(state, e.ejId), subtitle: t('Ejercicio ') + (idx + 1) + t(' de ') + fl.length + t(' · Serie ') + (guide.si + 1) + t(' de ') + rows.length, onBack: function () { setView('sesion'); }, action: h(G.Button, { variant: 'ghost', size: 'md', icon: 'cerrar', onClick: function () { setView('hoy'); } }, t('Salir')) }),
         h('div', { className: 'scroll' }, body, upcoming.length ? h(G.Disclosure, { icon: 'adelante', title: t('Lo que viene'), meta: upcoming.length + (upcoming.length === 1 ? t(' ejercicio') : t(' ejercicios')) }, h(G.RecordList, { items: upcoming })) : null, botonChat({ ejId: e.ejId }))
@@ -7089,7 +7098,8 @@ window.GAGOR_reducirFoto = function (file) {
                   e.descanso && !circ ? h('span', { className: 'rs__pill' }, h(G.Icon, { name: 'cronometro', size: 12 }), e.descanso + '″') : null),
                 // lo que apuntó el cliente, serie a serie
                 hechas ? h('span', { className: 'dses__sets' }, hch.map(function (r, i) { return h('span', { key: i }, (r.carga !== null && r.carga !== undefined && r.carga !== '' ? (e.cargaX === 2 ? '2 × ' : '') + nn(r.carga) + ' kg × ' : '') + nn(r.reps) + (r.repsD !== undefined && r.repsD !== null && e.lado ? '/' + nn(r.repsD) : '')); })) : null),
-              !kg && !kv ? h('span', { className: 'rs__go' })
+              e.banda ? h('span', { className: 'rs__kgv rs__band', title: e.banda }, h('b', null, bandaCorta(e.banda)), h('small', null, 'BANDA'))
+              : !kg && !kv ? h('span', { className: 'rs__go' })
                 : h('span', { className: 'rs__kgv' + (kv ? ' is-set' : '') }, h('b', null, (e.cargaX === 2 ? '2×' : '') + (kv || kg)), h('small', null, kv ? 'KG ✓' : 'KG')));
           }));
       });
@@ -7605,7 +7615,7 @@ window.GAGOR_reducirFoto = function (file) {
                   h('span', { className: 'g-planner__itemname' }, s.titulo + (s.estado === 'hecha' ? ' ✓' : '')),
                   s.semana ? h('span', { className: 'g-planner__prog' }, 'Semana ' + s.semana + ' de ' + s.semanas) : null,
                   fl.slice(0, 4).map(function (fx, i) { var ult = ST.ultimaCargaReal(state, cliente.id, fx.e.ejId);
-                    return h('span', { key: i, style: { display: 'block', fontSize: '13px', lineHeight: '18px' } }, ST.nombreEj(state, fx.e.ejId) + ' ' + fx.e.series + '×' + ST.repTxt(fx.e) + (fx.e.carga ? ' ' + (fx.e.cargaX === 2 ? '2\u00d7' : '') + n(fx.e.carga) : ''), ult !== null ? h('span', { className: 'g-planner__last' }, ' · real ' + n(ult)) : null); }),
+                    return h('span', { key: i, style: { display: 'block', fontSize: '13px', lineHeight: '18px' } }, ST.nombreEj(state, fx.e.ejId) + ' ' + fx.e.series + '×' + ST.repTxt(fx.e) + (fx.e.banda ? ' ' + bandaCorta(fx.e.banda) : fx.e.carga ? ' ' + (fx.e.cargaX === 2 ? '2\u00d7' : '') + n(fx.e.carga) : ''), ult !== null ? h('span', { className: 'g-planner__last' }, ' · real ' + n(ult)) : null); }),
                   fl.length > 4 ? h('span', { style: { display: 'block', fontSize: '13px', color: 'var(--ink-muted)' } }, '+' + (fl.length - 4) + ' más') : null,
                   h('span', { className: 'g-planner__acts' },
                     s.estado === 'hecha' ? h('button', { type: 'button', className: 'link', onClick: function () { setVerSes(s.id); } }, 'Ver · copiar') : h('button', { type: 'button', className: 'link', onClick: function () { editarSesion(s); } }, 'Editar'),
@@ -7636,11 +7646,12 @@ window.GAGOR_reducirFoto = function (file) {
        convierte al guardar.                                                   */
     function txtNum(v) { return v === null || v === undefined || v === '' ? '' : String(v).replace('.', ','); }
     function numTxt(v) { var x = parseFloat(String(v || '').replace(',', '.')); return isFinite(x) ? x : null; }
-    function aBorrador(e, k) { return { _u: ST.uid(), _k: k, ejId: e.ejId, series: txtNum(e.series), reps: txtNum(e.reps), lado: !!e.lado, repsIzq: txtNum(e.repsIzq), repsDer: txtNum(e.repsDer), seg: txtNum(e.seg), carga: txtNum(e.carga), cargaX: e.cargaX === 2 ? 2 : 1, descanso: txtNum(e.descanso), tempo: e.tempo || '', rpe: txtNum(e.rpe), ss: e.ss || '', nota: e.nota || '', clT: e.cluster ? (e.cluster.p && e.cluster.p.length > 1 ? e.cluster.p.join('-') : String(e.cluster.t)) : '', clD: e.cluster && e.cluster.d ? String(e.cluster.d) : '', clOn: !!e.cluster, reac: e.reac ? rxBorrador(e.reac) : null }; }
+    function aBorrador(e, k) { return { _u: ST.uid(), _k: k, ejId: e.ejId, series: txtNum(e.series), reps: txtNum(e.reps), lado: !!e.lado, repsIzq: txtNum(e.repsIzq), repsDer: txtNum(e.repsDer), seg: txtNum(e.seg), carga: txtNum(e.carga), cargaX: e.cargaX === 2 ? 2 : 1, descanso: txtNum(e.descanso), tempo: e.tempo || '', rpe: txtNum(e.rpe), ss: e.ss || '', nota: e.nota || '', clT: e.cluster ? (e.cluster.p && e.cluster.p.length > 1 ? e.cluster.p.join('-') : String(e.cluster.t)) : '', clD: e.cluster && e.cluster.d ? String(e.cluster.d) : '', clOn: !!e.cluster, reac: e.reac ? rxBorrador(e.reac) : null, banda: e.banda || '' }; }
     function clPatron(v) { if (!/-/.test(String(v || ''))) return null; var a = String(v).split('-').map(function (x) { return Math.round(Number(x)); }).filter(function (x) { return x > 0; }); return a.length > 1 ? a : null; }
     function deBorrador(d, conClave) {
       var e = { ejId: d.ejId, series: Math.round(numTxt(d.series) || 0), reps: Math.round(numTxt(d.reps) || 0), carga: numTxt(d.carga), descanso: Math.round(numTxt(d.descanso) || 0) };
       if (numTxt(d.seg) > 0) e.seg = Math.round(numTxt(d.seg)); if (d.cargaX === 2) e.cargaX = 2; if (d.lado) { e.lado = true; if (numTxt(d.repsIzq) > 0) e.reps = Math.round(numTxt(d.repsIzq)); if (numTxt(d.repsIzq) > 0) e.repsIzq = Math.round(numTxt(d.repsIzq)); if (numTxt(d.repsDer) > 0) e.repsDer = Math.round(numTxt(d.repsDer)); } if (d.tempo && d.tempo.trim()) e.tempo = d.tempo.trim(); if (numTxt(d.rpe)) e.rpe = numTxt(d.rpe); if (d.ss) e.ss = d.ss; if (d.nota && d.nota.trim()) e.nota = d.nota.trim(); if (d.clOn && !e.seg) { var pc = clPatron(d.clT); if (pc) e.cluster = { t: pc.length, p: pc, d: Math.round(numTxt(d.clD) || 0) || 10 }; else if (Math.round(numTxt(d.clT) || 0) >= 2) e.cluster = { t: Math.round(numTxt(d.clT)), d: Math.round(numTxt(d.clD) || 0) || 10 }; }
+      if (d.banda && !d.reac) { e.banda = d.banda; e.carga = null; delete e.cargaX; }
       if (d.reac) { var rc = rxLimpio(d.reac); delete rc.dur; delete rc.series; delete rc.desc; e.reac = rc; e.reps = 0; delete e.lado; delete e.repsIzq; delete e.repsDer; delete e.cluster; e.carga = null; if (!e.seg) e.seg = 30; } // 2.09 · reacción dentro de un bloque
       if (conClave && d._k) e._k = d._k; return e;
     }
@@ -7828,6 +7839,7 @@ window.GAGOR_reducirFoto = function (file) {
           var reg = ((s.registros || {})[bi + '-' + ei] || []).filter(function (r) { return r && r.done && r.carga !== null && r.carga !== undefined && r.carga !== ''; });
           var vals = reg.map(function (r) { return nn(r.carga); }); var pesos = reg.length ? (vals.every(function (v) { return v === vals[0]; }) ? vals[0] : vals.join(' / ')) + ' kg' : (e.carga !== null && e.carga !== undefined && e.carga !== '' ? (e.cargaX === 2 ? '2 × ' : '') + nn(e.carga) + ' kg' : '');
           if (reg.length && e.cargaX === 2) pesos = '2 × ' + pesos;
+          if (e.banda) pesos = e.banda;
           filas.push({ ej: String(ST.nombreEj(state, e.ejId) || '').toUpperCase(), series: e.series, reps: repsTxt(e), pesos: pesos, fin: ei === b.ejercicios.length - 1 });
         });
       });
@@ -8372,7 +8384,7 @@ window.GAGOR_reducirFoto = function (file) {
       function kgHabito(id) {
         if (!(esSesion && d.clienteId)) return null; var best = null;
         state.sesiones.forEach(function (q) { if (q.clienteId !== d.clienteId || q.id === d.id) return; (q.bloques || []).forEach(function (b) { (b.ejercicios || []).forEach(function (e) {
-          if (e.ejId !== id || e.carga === undefined || e.carga === null || String(e.carga) === '') return; if (!best || (q.fecha || '') > best.f) best = { f: q.fecha || '', carga: String(e.carga), cargaX: e.cargaX }; }); }); });
+          if (e.ejId !== id || ((e.carga === undefined || e.carga === null || String(e.carga) === '') && !e.banda)) return; if (!best || (q.fecha || '') > best.f) best = { f: q.fecha || '', carga: e.banda ? '' : String(e.carga), cargaX: e.cargaX, banda: e.banda || '' }; }); }); });
         return best;
       }
       // reps, segundos, lados y kg como los pone habitualmente; lo del ejercicio anterior se quita. Descanso y RPE no se tocan.
@@ -8380,14 +8392,14 @@ window.GAGOR_reducirFoto = function (file) {
         var exR = ST.ejercicio(state, id) || {};
         if (exR.reaccion || esRx) { // 2.09 · ejercicio «Reacción»: se copia el último que pusiste (estímulos y segundos)
           var ult = null; state.sesiones.concat(state.plantillas || []).forEach(function (s0) { (s0.bloques || []).forEach(function (b0) { (b0.ejercicios || []).forEach(function (e0) { if (e0.ejId === id && e0.reac && (!ult || (s0.fecha || '') > ult.f)) ult = { f: s0.fecha || '', e: e0 }; }); }); });
-          q.reac = rxBorrador(ult ? ult.e.reac : { flechas: ['u', 'd', 'l', 'r'], min: 1.5, max: 2.5 }); q.seg = String(ult && ult.e.seg ? ult.e.seg : 30); q.reps = ''; q.lado = false; q.repsIzq = ''; q.repsDer = ''; q.carga = ''; q.cargaX = 1; q.clOn = false; return; }
+          q.reac = rxBorrador(ult ? ult.e.reac : { flechas: ['u', 'd', 'l', 'r'], min: 1.5, max: 2.5 }); q.seg = String(ult && ult.e.seg ? ult.e.seg : 30); q.reps = ''; q.lado = false; q.repsIzq = ''; q.repsDer = ''; q.carga = ''; q.cargaX = 1; q.banda = ''; q.clOn = false; return; }
         q.reac = null;
         var hb = habitoEj(id), uni = ST.esUnilateral(state, id), marcado = (ST.ejercicio(state, id) || {}).lados;
         var lado = marcado ? uni : (hb ? hb.lado : uni);
         var r = hb ? (hb.lado ? hb.repsIzq : hb.reps) : '8', r2 = hb && hb.lado ? hb.repsDer : r;
         q.lado = lado; q.seg = hb ? hb.seg : '';
         if (lado) { q.repsIzq = r || '8'; q.repsDer = r2 || r || '8'; q.reps = r || '8'; } else { q.reps = r || '8'; q.repsIzq = ''; q.repsDer = ''; }
-        var kg = kgHabito(id); q.carga = kg ? kg.carga : ''; q.cargaX = kg && kg.cargaX === 2 ? 2 : 1;
+        var kg = kgHabito(id); q.carga = kg ? kg.carga : ''; q.cargaX = kg && kg.cargaX === 2 ? 2 : 1; q.banda = kg && kg.banda ? kg.banda : '';
       }
       function elegirReaccion() { var x0 = state.ejercicios.filter(function (x) { return x.reaccion; })[0]; var id0 = x0 ? x0.id : ST.uid();
         if (!x0) commit(function (st) { st.ejercicios.push({ id: id0, nombre: 'Reacción', patron: 'Potencia', material: [], dificultad: 'Baja', reaccion: true, lados: 1, como: ['Mira la pantalla del móvil y reacciona a cada estímulo como te ha explicado tu entrenador.'], evita: [] }); });
@@ -8584,9 +8596,12 @@ window.GAGOR_reducirFoto = function (file) {
                           : (ruedaOn ? h('button', { type: 'button', className: 'edx__in edx__rbtn' + (e.reps ? '' : ' is-vacio'), 'aria-label': 'reps: ' + (e.reps || 'elegir'), onClick: function (ev) { var rc = ev.currentTarget.getBoundingClientRect(); setRepPk({ bi: bi, ei: ei, campo: 'reps', v: String(e.reps || ''), r: { left: rc.left, top: rc.top, width: rc.width, height: rc.height } }); } }, e.reps || '8') : h('input', { className: 'edx__in', value: e.reps, placeholder: '8', inputMode: 'decimal', 'aria-label': 'reps', onChange: function (ev) { campoEj(bi, ei, 'reps', ev.target.value); } })),
                         e.lado ? (ruedaOn ? h('button', { type: 'button', className: 'edx__in edx__rbtn' + (e.repsDer ? '' : ' is-vacio'), 'aria-label': 'Repeticiones lado derecho: ' + (e.repsDer || 'elegir'), title: 'Derecha', onClick: function (ev) { var rc = ev.currentTarget.getBoundingClientRect(); setRepPk({ bi: bi, ei: ei, campo: 'repsDer', v: String(e.repsDer || ''), r: { left: rc.left, top: rc.top, width: rc.width, height: rc.height } }); } }, e.repsDer || 'Der') : h('input', { className: 'edx__in', value: e.repsDer, placeholder: 'Der', title: 'Derecha', inputMode: 'decimal', 'aria-label': 'Repeticiones lado derecho', onChange: function (ev) { campoEj(bi, ei, 'repsDer', ev.target.value); } })) : null)), inp('seg', '—'), h('label', { className: 'edx__f' }, h('span', { className: 'edx__fl' }, e.cargaX === 2 ? 'Kg c/u' : 'Kg'),
                       h('div', { className: 'edx__rw edx__rw--kg' },
-                        h('select', { className: 'edx__in edx__rsel', value: e.cargaX === 2 ? '2' : '1', 'aria-label': 'Un peso o dos (mancuernas)', title: '1: un peso · 2×: dos mancuernas de X kg', onChange: function (ev) { campoEj(bi, ei, 'cargaX', ev.target.value === '2' ? 2 : 1); } },
-                          h('option', { value: '1' }, '1'), h('option', { value: '2' }, '2×')),
-                        h('input', { className: 'edx__in', value: e.carga, placeholder: '—', inputMode: 'decimal', 'aria-label': e.cargaX === 2 ? 'Kg de cada mancuerna' : 'carga', onChange: function (ev) { campoEj(bi, ei, 'carga', ev.target.value); } }))), inp('descanso', '90'), inp('tempo', '—', { inputMode: 'text' }), inp('rpe', '—'),
+                        h('select', { className: 'edx__in edx__rsel' + (e.banda ? ' is-banda' : ''), value: e.banda ? 'b:' + e.banda : (e.cargaX === 2 ? '2' : '1'), 'aria-label': 'Un peso, dos mancuernas o banda elástica', title: '1: un peso · 2×: dos mancuernas de X kg · o una banda elástica',
+                          onChange: function (ev) { var v = ev.target.value; up(function (x) { var q = x.bloques[bi].ejercicios[ei]; if (v.indexOf('b:') === 0) { q.banda = v.slice(2); q.carga = ''; q.cargaX = 1; } else { q.banda = ''; q.cargaX = v === '2' ? 2 : 1; } }); } },
+                          h('option', { value: '1' }, '1'), h('option', { value: '2' }, '2×'),
+                          h('optgroup', { label: 'Banda elástica' }, BANDAS.map(function (q) { return h('option', { key: q[0], value: 'b:' + q[0] }, q[0].indexOf('Mini') === 0 ? q[1] : 'Banda ' + q[1].toLowerCase()); }))),
+                        e.banda ? null
+                          : h('input', { className: 'edx__in', value: e.carga, placeholder: '—', inputMode: 'decimal', 'aria-label': e.cargaX === 2 ? 'Kg de cada mancuerna' : 'carga', onChange: function (ev) { campoEj(bi, ei, 'carga', ev.target.value); } }))), inp('descanso', '90'), inp('tempo', '—', { inputMode: 'text' }), inp('rpe', '—'),
                     h('label', { className: 'edx__f' }, h('span', { className: 'edx__fl' }, 'Súper'), h('select', { className: 'edx__in edx__ss', value: e.ss || '', 'aria-label': 'Superserie', onChange: function (ev) { campoEj(bi, ei, 'ss', ev.target.value); } }, h('option', { value: '' }, '—'), 'ABCDEF'.split('').map(function (l) { return h('option', { key: l, value: l }, l); }))),
                     h('span', { className: 'edx__acts' },
                       h('button', { type: 'button', className: 'edx__ib', 'aria-label': 'Subir', disabled: bi === 0 && ei === 0, onClick: function () { mover(bi, ei, -1); } }, h(G.Icon, { name: 'arriba', size: 16 })),
@@ -8594,6 +8609,7 @@ window.GAGOR_reducirFoto = function (file) {
                       h('button', { type: 'button', className: 'edx__ib', 'aria-label': 'Duplicar', onClick: function () { up(function (x) { var c = JSON.parse(JSON.stringify(x.bloques[bi].ejercicios[ei])); c._u = ST.uid(); c._k = null; x.bloques[bi].ejercicios.splice(ei + 1, 0, c); }); } }, h(G.Icon, { name: 'copiar', size: 16 })),
                       h('button', { type: 'button', className: 'edx__ib', 'aria-label': 'Quitar', onClick: function () { up(function (x) { x.bloques[bi].ejercicios.splice(ei, 1); }); } }, h(G.Icon, { name: 'cerrar', size: 16 })))),
                   h('div', { className: 'edx__sub' },
+                    e.banda ? h('p', { className: 'edx__bandaln' }, h('b', null, 'Banda: '), e.banda) : null,
                     e.reac ? (function () { var c = e.reac; var cl = rxLimpio(Object.assign({}, c, { dur: e.seg, series: e.series || b.series, desc: e.descanso })); var pool = G.rxPool(cl);
                       function campo(k2, v) { up(function (x) { x.bloques[bi].ejercicios[ei].reac[k2] = v; }); }
                       function alterna(k2, v) { up(function (x) { var r0 = x.bloques[bi].ejercicios[ei].reac; var a2 = r0[k2] || []; var i2 = a2.indexOf(v); if (i2 >= 0) a2.splice(i2, 1); else a2.push(v); r0[k2] = a2; }); }
