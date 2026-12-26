@@ -3890,9 +3890,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     // 2.01 · compartidos por la sesión del cliente (Resumen) y su vista previa en la web del entrenador
     var RES_COL = ['#5f9a78', '#c67b56', '#5b7aa0', '#c29a3e', '#8e6a8f', '#4f8f8f'];
     function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
-    function serBloque(b) { if (b.series) return String(b.series); var c = {}, mx = 0, r = ''; (b.ejercicios || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r; }
+    // 2.15 · lo que se enseña como «N SERIES» del bloque: el número más alto de series de sus ejercicios (si uno se cambió a mano a 3 y el bloque pone 2, sale 3)
+    function serBloque(b) { var mx = 0; (b.ejercicios || []).forEach(function (e) { var v = Number(e.series) || 0; if (v > mx) mx = v; }); return mx ? String(mx) : (b.series ? String(b.series) : ''); }
 </script>
-<script>window.GAGOR_VERSION = "2.14";
+<script>window.GAGOR_VERSION = "2.15";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
