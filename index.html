@@ -585,7 +585,7 @@
 .edx__pick .g-icon { flex: none; opacity: .55; }
 .edx__pick.is-vacio span { color: var(--ink-muted); font-weight: 500; }
 .edx__add.edx__pick { justify-content: flex-start; font-weight: 600; }
-.dses__box.pkbox { max-width: 620px; display: grid; grid-template-rows: auto auto 1fr; gap: 8px; height: min(640px, calc(100dvh - 32px)); }
+.dses__box.pkbox { max-width: 620px; display: grid; grid-template-rows: auto auto auto 1fr; gap: 8px; height: min(640px, calc(100dvh - 32px)); }
 .pk__top { display: flex; gap: 8px; align-items: center; }
 .pk__q { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink); }
 .pk__q:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -3880,7 +3880,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
     function serBloque(b) { if (b.series) return String(b.series); var c = {}, mx = 0, r = ''; (b.ejercicios || []).forEach(function (e) { var v = String(e.series || ''); if (!v) return; c[v] = (c[v] || 0) + 1; if (c[v] > mx) { mx = c[v]; r = v; } }); return r; }
 </script>
-<script>window.GAGOR_VERSION = "2.11";
+<script>window.GAGOR_VERSION = "2.12";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
