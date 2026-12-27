@@ -1282,6 +1282,15 @@ a.g-btn { text-decoration: none; }
 .pk__desde { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-muted); }
 .pk__desde select, .pk__desde input { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-sunken); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 10px; }
 .pk__desde input { border-radius: 10px; padding: 3px 8px; }
+/* 2.18 · escudo del grupo */
+.g-client__av { position: relative; flex: 0 0 auto; display: flex; }
+.g-client__esc { position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; object-fit: contain; border-radius: 6px; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); }
+.escg { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-sunken); }
+.escg__img { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; flex: none; }
+.escg__img--vacio { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--line-strong); color: var(--ink-muted); }
+.escg__tx { flex: 1; min-width: 0; display: grid; } .escg__tx b { font-size: 15px; } .escg__tx small { color: var(--ink-muted); font-size: 12.5px; }
+.escg__sub { cursor: pointer; } .escg__x { border: 0; background: none; color: var(--ink-muted); cursor: pointer; padding: 6px; border-radius: 50%; }
+.g-head--min .g-head__crest { margin-left: auto; width: 44px; height: 44px; }
 /* 2.16 · semana de la ficha */
 .cwk__nav { display: flex; align-items: center; gap: 6px; } .cwk__rg { min-width: 92px; text-align: center; }
 @media (max-width: 560px) { .cwk__head { flex-wrap: wrap; align-items: center; } .cwk__nav { width: 100%; } .cwk__rg { flex: 1; } .cwk__hoy { order: 9; } }
@@ -2975,7 +2984,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return h(
       'button',
       { type: 'button', className: cx('g-client', p.className), onClick: p.onOpen },
-      h('span', { className: cx('g-client__avatar', p.photo && 'has-foto'), 'aria-hidden': 'true' }, p.photo ? h('img', { src: p.photo, alt: '' }) : (p.name || '?').slice(0, 1)),
+      h('span', { className: 'g-client__av' }, h('span', { className: cx('g-client__avatar', p.photo && 'has-foto'), 'aria-hidden': 'true' }, p.photo ? h('img', { src: p.photo, alt: '' }) : (p.name || '?').slice(0, 1)),
+        p.escudo ? h('img', { className: 'g-client__esc', src: p.escudo, alt: '' }) : null),
       h(
         'span',
         { className: 'g-client__main' },
@@ -3900,9 +3910,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var RES_COL = ['#5f9a78', '#c67b56', '#5b7aa0', '#c29a3e', '#8e6a8f', '#4f8f8f'];
     function ytDe(u) { var m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : null; }
     // 2.15 · lo que se enseña como «N SERIES» del bloque: el número más alto de series de sus ejercicios (si uno se cambió a mano a 3 y el bloque pone 2, sale 3)
-    function serBloque(b) { var mx = 0; (b.ejercicios || []).forEach(function (e) { var v = Number(e.series) || 0; if (v > mx) mx = v; }); return mx ? String(mx) : (b.series ? String(b.series) : ''); }
+    function grupoBaseTxt(g) { return String(g || '').split(' · ')[0].trim(); }
+function escudoReducir(file, cb) { var fr = new FileReader(); fr.onload = function () { var im = new Image(); im.onload = function () { var M = 192, k = Math.min(1, M / Math.max(im.width, im.height)); var cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); var u = cv.toDataURL('image/png'); if (u.length > 90000) u = cv.toDataURL('image/jpeg', 0.85); cb(u); }; im.src = fr.result; }; fr.readAsDataURL(file); }
+function serBloque(b) { var mx = 0; (b.ejercicios || []).forEach(function (e) { var v = Number(e.series) || 0; if (v > mx) mx = v; }); return mx ? String(mx) : (b.series ? String(b.series) : ''); }
 </script>
-<script>window.GAGOR_VERSION = "2.17";
+<script>window.GAGOR_VERSION = "2.18";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6241,7 +6253,7 @@ window.GAGOR_reducirFoto = function (file) {
       var pend = ST.pendienteSeguimiento(state, cid); var otroDia = diaSel && diaSel !== hoyIso;
       var nEj = sesHoy ? flat(sesHoy).length : 0;
       return h('div', { className: 'phone' },
-        h(G.AppHeader, { title: t('Hoy'), subtitle: ST.fmtFecha(hoyIso), action: h('div', { style: { display: 'flex', gap: '4px' } },
+        h(G.AppHeader, { title: t('Hoy'), subtitle: ST.fmtFecha(hoyIso), crestUrl: cliente && cliente.escudo || null, crestAlt: 'Escudo de ' + grupoBaseTxt(cliente && cliente.grupo), action: h('div', { style: { display: 'flex', gap: '4px' } },
           h(G.Button, { variant: 'ghost', size: 'md', icon: 'calendario', onClick: function () { setMesSel(hoyIso.slice(0, 7)); setDiaSel(hoyIso); setView('calendario'); } }, t('Calendario')),
           (cliente.prefs && cliente.prefs.foto ? h('button', { type: 'button', className: 'yo-btn', onClick: function () { setView('ajustes'); } }, h('span', null, h('img', { src: cliente.prefs.foto, alt: '' })), cliente.nombre.split(' ')[0]) : h(G.Button, { variant: 'ghost', size: 'md', icon: 'usuario', onClick: function () { setView('ajustes'); } }, cliente.nombre.split(' ')[0]))) }),
         h('div', { className: 'scroll' },
@@ -6316,7 +6328,7 @@ window.GAGOR_reducirFoto = function (file) {
       function marcarLeida(key, txt) { if (!txt || notaLeida(ses, key, txt)) return; var sid0 = ses.id; commit(function (st) { var x = st.sesiones.filter(function (q) { return q.id === sid0; })[0]; if (!x) return; x.leidas = Object.assign({}, x.leidas || {}); x.leidas[key] = notaHuella(txt); }); }
       function abrir(fi) { var fx = fl[fi]; if (fx && String(fx.e.nota || '').trim()) marcarLeida(fx.key, String(fx.e.nota).trim()); setIdx(fi); setView('sesion'); }
       return h('div', { className: 'phone rs-ses' },
-        h(G.AppHeader, { title: '', className: 'g-head--min', onBack: function () { setView('hoy'); }, center: h(G.Logo, { variant: 'mark', height: 42 }) }),
+        h(G.AppHeader, { title: '', className: 'g-head--min', onBack: function () { setView('hoy'); }, center: h(G.Logo, { variant: 'mark', height: 42 }), crestUrl: cliente && cliente.escudo || null, crestAlt: 'Escudo de ' + grupoBaseTxt(cliente && cliente.grupo) }),
         h('div', { className: 'scroll' },
           h('section', { className: 'rs__hero' },
             h('div', { className: 'rs__ht' },
@@ -7384,7 +7396,7 @@ window.GAGOR_reducirFoto = function (file) {
             var px = x.ad.planned ? x.ad.done / x.ad.planned : 0, py = y.ad.planned ? y.ad.done / y.ad.planned : 0; if (py !== px) return py - px;
             return String(x.c.nombre || '').localeCompare(String(y.c.nombre || ''), 'es'); }).map(function (o) {
           var c = o.c; var ad = o.ad; var av = todosAvisos.filter(function (a) { return a.clienteId === c.id; });
-          return h(G.ClientRow, { key: c.id, photo: c.prefs && c.prefs.foto, name: c.nombre, group: c.grupo + ' · código ' + c.codigo, done: ad.done, planned: ad.planned, last: ultimo(c), alerts: av.length ? (av.length === 1 ? (av[0].label || { rpe: 'RPE alto', carga: 'Carga anómala', sesion: 'Sesión no hecha' }[av[0].kind] || 'Aviso') : av.length + ' avisos') : '', onOpen: function () { setCid(c.id); setView('cliente'); } });
+          return h(G.ClientRow, { key: c.id, photo: c.prefs && c.prefs.foto, escudo: c.escudo || null, name: c.nombre, group: c.grupo + ' · código ' + c.codigo, done: ad.done, planned: ad.planned, last: ultimo(c), alerts: av.length ? (av.length === 1 ? (av[0].label || { rpe: 'RPE alto', carga: 'Carga anómala', sesion: 'Sesión no hecha' }[av[0].kind] || 'Aviso') : av.length + ' avisos') : '', onOpen: function () { setCid(c.id); setView('cliente'); } });
         })),
         h('div', { key: 'n', className: 'panel', style: { display: 'grid', gap: '12px', maxWidth: '720px' } },
           h('h2', { style: { margin: 0, fontFamily: 'var(--font-display)', fontSize: '20px' } }, 'Añadir cliente'),
@@ -7394,7 +7406,7 @@ window.GAGOR_reducirFoto = function (file) {
             h(G.TextField, { label: 'Código de acceso', value: nuevo.codigo, placeholder: 'Se crea solo', error: state.clientes.some(function (c) { return c.codigo === nuevo.codigo; }) ? 'Ese código ya lo tiene otro cliente' : (state.demo === false && nuevo.codigo && nuevo.codigo.length < 8 ? 'Mínimo 8 caracteres, para que nadie lo adivine' : undefined), hint: 'Con él entra en la app. Luego le mandas la invitación desde su ficha.', onChange: function (x) { setNuevo(Object.assign({}, nuevo, { codigo: x.toUpperCase().replace(/\s/g, ''), auto: false })); } })),
           h('div', null, h(G.Button, { size: 'md', icon: 'mas', disabled: !nuevo.nombre || !nuevo.codigo || nuevo.codigo.length < (state.demo === false ? 8 : 3) || state.clientes.some(function (c) { return c.codigo === nuevo.codigo; }), onClick: function () {
             var id = ST.uid();
-            commit(function (st) { st.clientes.push({ id: id, nombre: nuevo.nombre.trim(), grupo: nuevo.grupo.trim(), codigo: nuevo.codigo, seguimiento: { nivel: 'basico' }, prefs: {}, plan: { cuota: 0, periodo: 'mensual', desde: hoyIso, activo: false }, fiscal: { nombre: '', nif: '', direccion: '' } }); });
+            commit(function (st) { var escN = (st.clientes.filter(function (z) { return z.escudo && nuevo.grupo.trim() && grupoBaseTxt(z.grupo) === grupoBaseTxt(nuevo.grupo); })[0] || {}).escudo; st.clientes.push({ id: id, escudo: escN || undefined, nombre: nuevo.nombre.trim(), grupo: nuevo.grupo.trim(), codigo: nuevo.codigo, seguimiento: { nivel: 'basico' }, prefs: {}, plan: { cuota: 0, periodo: 'mensual', desde: hoyIso, activo: false }, fiscal: { nombre: '', nif: '', direccion: '' } }); });
             setNuevo({ nombre: '', grupo: '', codigo: '' }); setCid(id); setView('cliente');
           } }, 'Crear cliente')))
       ]);
@@ -7406,7 +7418,7 @@ window.GAGOR_reducirFoto = function (file) {
       var carga = ST.cargasSemanales(state, c.id, 8); var recs = ST.records(state, c.id); var rec = ST.recuperacion(state, c.id);
       var hechas = ses.filter(function (s) { return s.estado === 'hecha'; }); var ad = adherencia(c);
       return shell([
-        h('div', { key: 'h', className: 'head' }, h(G.AppHeader, { title: c.nombre, subtitle: c.grupo + ' · código ' + c.codigo, onBack: function () { setView('clientes'); } })),
+        h('div', { key: 'h', className: 'head' }, h(G.AppHeader, { title: c.nombre, subtitle: c.grupo + ' · código ' + c.codigo, crestUrl: c.escudo || null, crestAlt: 'Escudo de ' + grupoBaseTxt(c.grupo), onBack: function () { setView('clientes'); } })),
         h('div', { key: 's', className: 'tilesauto ctiles' },
           h('div', { className: 'ctile is-g' }, h('span', { className: 'ctile__ic' }, h(G.Icon, { name: 'ejercicios', size: 22 })), h(G.StatTile, { label: 'Recuperación', value: rec.palabra, detail: rec.detalle })),
           (function () { var m = ST.animoDe(state, c.id); var hv = m[hoyIso]; var desde = ST.iso(ST.addDays(ST.hoy, -6)); var ks = Object.keys(m).filter(function (k) { return k >= desde && k <= hoyIso; });
@@ -7570,8 +7582,16 @@ window.GAGOR_reducirFoto = function (file) {
                     cambiaCod && !errC ? h('p', { className: 'small', style: { margin: 0, color: 'var(--alert)' } }, 'Con el código nuevo, ' + (edCli.nombre || c.nombre).split(' ')[0] + ' tendrá que usar el código nuevo si se le cierra la sesión, y el enlace de la invitación antigua deja de valer. Mándale la invitación nueva.') : null,
                     h('div', { className: 'rowline' }, h(G.Button, { size: 'md', variant: 'secondary', onClick: function () { setEdCli(null); } }, 'Cancelar'),
                       h(G.Button, { size: 'md', icon: 'check', disabled: !!errC || !edCli.nombre.trim(), onClick: function () { var id = c.id, n = edCli.nombre.trim(), g = edCli.grupo.trim();
-                        commit(function (st) { var q = st.clientes.filter(function (z) { return z.id === id; })[0]; if (q) { q.nombre = n; q.grupo = g; q.codigo = cod; } }); setEdCli(null); } }, 'Guardar')));
+                        commit(function (st) { var q = st.clientes.filter(function (z) { return z.id === id; })[0]; if (q) { var cambiaG = grupoBaseTxt(q.grupo) !== grupoBaseTxt(g); q.nombre = n; q.grupo = g; q.codigo = cod; if (cambiaG) { var otro = st.clientes.filter(function (z) { return z.id !== id && z.escudo && grupoBaseTxt(z.grupo) === grupoBaseTxt(g); })[0]; if (otro) q.escudo = otro.escudo; else delete q.escudo; } } }); setEdCli(null); } }, 'Guardar')));
                 })() : h(G.Button, { full: true, size: 'md', variant: 'secondary', icon: 'editar', onClick: function () { setEdCli({ id: c.id, nombre: c.nombre || '', grupo: c.grupo || '', codigo: c.codigo || '' }); } }, 'Editar nombre y código'),
+                // 2.18 · escudo del grupo: se guarda en cada cliente del grupo (así llega a su móvil)
+                (c.grupo || '').trim() ? (function () { var g = grupoBaseTxt(c.grupo); var nG = state.clientes.filter(function (q) { return grupoBaseTxt(q.grupo) === g; }).length;
+                  function poner(url) { commit(function (st) { st.clientes.forEach(function (q) { if (grupoBaseTxt(q.grupo) === g) { if (url) q.escudo = url; else delete q.escudo; } }); }); }
+                  return h('div', { className: 'escg' },
+                    c.escudo ? h('img', { className: 'escg__img', src: c.escudo, alt: 'Escudo de ' + g }) : h('span', { className: 'escg__img escg__img--vacio', 'aria-hidden': 'true' }, h(G.Icon, { name: 'equipo', size: 20 })),
+                    h('span', { className: 'escg__tx' }, h('b', null, 'Escudo de «' + g + '»'), h('small', null, nG + (nG === 1 ? ' cliente' : ' clientes') + ' · les sale en su app')),
+                    h('label', { className: 'g-btn g-btn--secondary g-btn--md escg__sub' }, c.escudo ? 'Cambiar' : 'Subir', h('input', { type: 'file', accept: 'image/*', style: { display: 'none' }, onChange: function (ev) { var f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (f) escudoReducir(f, poner); } })),
+                    c.escudo ? h('button', { type: 'button', className: 'escg__x', 'aria-label': 'Quitar escudo', title: 'Quitar escudo', onClick: function () { poner(null); } }, h(G.Icon, { name: 'cerrar', size: 16 })) : null); })() : null,
                 h(G.Button, { full: true, size: 'md', icon: copiado === 'inv' + c.id ? 'check' : 'copiar', onClick: function () { copiar(invitacion(c), 'inv' + c.id); } }, copiado === 'inv' + c.id ? 'Invitación copiada' : 'Copiar invitación'),
                 h('a', { className: 'g-btn g-btn--secondary g-btn--md g-btn--full', href: 'https://wa.me/?text=' + encodeURIComponent(invitacion(c)), target: '_blank', rel: 'noopener' }, h(G.Icon, { name: 'mensaje', size: 18 }), 'Enviar por WhatsApp'),
                 bajaConf ? h('div', { className: 'confirm' }, h('p', { className: 'small', style: { margin: 0 } }, 'Deja de poder entrar. Sus sesiones y cobros se quedan en tu historial.'),
