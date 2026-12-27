@@ -1282,6 +1282,17 @@ a.g-btn { text-decoration: none; }
 .pk__desde { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-muted); }
 .pk__desde select, .pk__desde input { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-sunken); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 10px; }
 .pk__desde input { border-radius: 10px; padding: 3px 8px; }
+/* 2.19 · clientes del grupo */
+.escg { flex-wrap: wrap; } .escg__man { flex-basis: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 1px dashed var(--line-strong); border-radius: 10px; background: none; color: var(--ink); font: 600 14px/20px var(--font-sans); cursor: pointer; }
+.gman { flex-basis: 100%; display: grid; gap: 4px; max-height: 320px; overflow: auto; }
+.gman__it { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+.gman__it.is-on { border-color: var(--accent, #2f9e6a); }
+.gman__ck { width: 22px; height: 22px; flex: none; border-radius: 6px; border: 1.5px solid var(--line-strong); display: flex; align-items: center; justify-content: center; }
+.gman__it.is-on .gman__ck { background: var(--accent, #2f9e6a); border-color: var(--accent, #2f9e6a); color: #fff; }
+.gman__tx { display: grid; min-width: 0; } .gman__tx b { font-size: 14.5px; } .gman__tx small { color: var(--ink-muted); font-size: 12px; }
+.gchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -2px; }
+.gchips__c { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-sunken); color: var(--ink); font: 500 13px/18px var(--font-sans); cursor: pointer; }
+.gchips__c small { color: var(--ink-muted); font-size: 11.5px; } .gchips__c.is-on { background: var(--ink); color: var(--surface); } .gchips__c.is-on small { color: inherit; opacity: .7; }
 /* 2.18 · escudo del grupo */
 .g-client__av { position: relative; flex: 0 0 auto; display: flex; }
 .g-client__esc { position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; object-fit: contain; border-radius: 6px; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); }
@@ -3914,7 +3925,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 function escudoReducir(file, cb) { var fr = new FileReader(); fr.onload = function () { var im = new Image(); im.onload = function () { var M = 192, k = Math.min(1, M / Math.max(im.width, im.height)); var cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); var u = cv.toDataURL('image/png'); if (u.length > 90000) u = cv.toDataURL('image/jpeg', 0.85); cb(u); }; im.src = fr.result; }; fr.readAsDataURL(file); }
 function serBloque(b) { var mx = 0; (b.ejercicios || []).forEach(function (e) { var v = Number(e.series) || 0; if (v > mx) mx = v; }); return mx ? String(mx) : (b.series ? String(b.series) : ''); }
 </script>
-<script>window.GAGOR_VERSION = "2.18";
+<script>window.GAGOR_VERSION = "2.19";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6975,7 +6986,9 @@ window.GAGOR_reducirFoto = function (file) {
     var cs = useState(state.clientes[0] ? state.clientes[0].id : null); var cid = cs[0], setCid = cs[1];
     var wk = useState(0); var week = wk[0], setWeek = wk[1];
     var swk = useState(0); var semOff = swk[0], setSemOff = swk[1];
-    var cwk = useState({ cid: null, off: 0 }); var cwSem = cwk[0], setCwSem = cwk[1]; var rdk = useState({ id: null, desde: null, modo: '1' }); var repDesde = rdk[0], setRepDesde = rdk[1]; // 2.17 · desde cuándo avisa de ejercicios ya hechos // 2.16 · semana que se ve en la ficha del cliente
+    var cwk = useState({ cid: null, off: 0 }); var cwSem = cwk[0], setCwSem = cwk[1]; var gmk = useState(null); var grpMan = gmk[0], setGrpMan = gmk[1];
+    function chipsGrupo(val, pon) { var m = {}; (state.clientes || []).forEach(function (q) { var g = (q.grupo || '').trim(); if (g) m[g] = (m[g] || 0) + 1; }); var ks = Object.keys(m).sort(); if (!ks.length) return null;
+      return h('div', { className: 'gchips', role: 'group', 'aria-label': 'Grupos que ya tienes' }, ks.map(function (g) { return h('button', { key: g, type: 'button', className: 'gchips__c' + ((val || '').trim() === g ? ' is-on' : ''), onClick: function () { pon(g); } }, g, h('small', null, m[g])); })); } /* 2.19 · elegir los clientes de un grupo */ var rdk = useState({ id: null, desde: null, modo: '1' }); var repDesde = rdk[0], setRepDesde = rdk[1]; // 2.17 · desde cuándo avisa de ejercicios ya hechos // 2.16 · semana que se ve en la ficha del cliente
     var vsk = useState(null); var verSes = vsk[0], setVerSes0 = vsk[1];
     var msl = useState(null); var mSel = msl[0], setMSel = msl[1]; // 1.78 · varias sesiones a la vez: { cid, ids: [], ver, tab }
     var amk = useState(''); var avisoMov = amk[0], setAvisoMov = amk[1];
@@ -7402,7 +7415,7 @@ window.GAGOR_reducirFoto = function (file) {
           h('h2', { style: { margin: 0, fontFamily: 'var(--font-display)', fontSize: '20px' } }, 'Añadir cliente'),
           h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' } },
             h(G.TextField, { label: 'Nombre', value: nuevo.nombre, onChange: function (x) { setNuevo(Object.assign({}, nuevo, { nombre: x, codigo: nuevo.auto === false ? nuevo.codigo : (x.trim() ? codigoSugerido(x) : '') })); } }),
-            h(G.TextField, { label: 'Grupo', value: nuevo.grupo, placeholder: 'Sénior · base', onChange: function (x) { setNuevo(Object.assign({}, nuevo, { grupo: x })); } }),
+            h(G.TextField, { label: 'Grupo', value: nuevo.grupo, placeholder: 'Sénior · base', onChange: function (x) { setNuevo(Object.assign({}, nuevo, { grupo: x })); } }), chipsGrupo(nuevo.grupo, function (g) { setNuevo(Object.assign({}, nuevo, { grupo: g })); }),
             h(G.TextField, { label: 'Código de acceso', value: nuevo.codigo, placeholder: 'Se crea solo', error: state.clientes.some(function (c) { return c.codigo === nuevo.codigo; }) ? 'Ese código ya lo tiene otro cliente' : (state.demo === false && nuevo.codigo && nuevo.codigo.length < 8 ? 'Mínimo 8 caracteres, para que nadie lo adivine' : undefined), hint: 'Con él entra en la app. Luego le mandas la invitación desde su ficha.', onChange: function (x) { setNuevo(Object.assign({}, nuevo, { codigo: x.toUpperCase().replace(/\s/g, ''), auto: false })); } })),
           h('div', null, h(G.Button, { size: 'md', icon: 'mas', disabled: !nuevo.nombre || !nuevo.codigo || nuevo.codigo.length < (state.demo === false ? 8 : 3) || state.clientes.some(function (c) { return c.codigo === nuevo.codigo; }), onClick: function () {
             var id = ST.uid();
@@ -7577,7 +7590,7 @@ window.GAGOR_reducirFoto = function (file) {
                   var cambiaCod = cod !== (c.codigo || '').toUpperCase();
                   return h('div', { className: 'confirm stack stack--8' },
                     h(G.TextField, { label: 'Nombre', value: edCli.nombre, onChange: function (x) { setEdCli(Object.assign({}, edCli, { nombre: x })); } }),
-                    h(G.TextField, { label: 'Grupo', value: edCli.grupo, onChange: function (x) { setEdCli(Object.assign({}, edCli, { grupo: x })); } }),
+                    h(G.TextField, { label: 'Grupo', value: edCli.grupo, onChange: function (x) { setEdCli(Object.assign({}, edCli, { grupo: x })); } }), chipsGrupo(edCli.grupo, function (g) { setEdCli(Object.assign({}, edCli, { grupo: g })); }),
                     h(G.TextField, { label: 'Código de acceso', value: edCli.codigo, error: errC || null, onChange: function (x) { setEdCli(Object.assign({}, edCli, { codigo: x.toUpperCase().replace(/\s/g, '') })); } }),
                     cambiaCod && !errC ? h('p', { className: 'small', style: { margin: 0, color: 'var(--alert)' } }, 'Con el código nuevo, ' + (edCli.nombre || c.nombre).split(' ')[0] + ' tendrá que usar el código nuevo si se le cierra la sesión, y el enlace de la invitación antigua deja de valer. Mándale la invitación nueva.') : null,
                     h('div', { className: 'rowline' }, h(G.Button, { size: 'md', variant: 'secondary', onClick: function () { setEdCli(null); } }, 'Cancelar'),
@@ -7591,7 +7604,15 @@ window.GAGOR_reducirFoto = function (file) {
                     c.escudo ? h('img', { className: 'escg__img', src: c.escudo, alt: 'Escudo de ' + g }) : h('span', { className: 'escg__img escg__img--vacio', 'aria-hidden': 'true' }, h(G.Icon, { name: 'equipo', size: 20 })),
                     h('span', { className: 'escg__tx' }, h('b', null, 'Escudo de «' + g + '»'), h('small', null, nG + (nG === 1 ? ' cliente' : ' clientes') + ' · les sale en su app')),
                     h('label', { className: 'g-btn g-btn--secondary g-btn--md escg__sub' }, c.escudo ? 'Cambiar' : 'Subir', h('input', { type: 'file', accept: 'image/*', style: { display: 'none' }, onChange: function (ev) { var f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (f) escudoReducir(f, poner); } })),
-                    c.escudo ? h('button', { type: 'button', className: 'escg__x', 'aria-label': 'Quitar escudo', title: 'Quitar escudo', onClick: function () { poner(null); } }, h(G.Icon, { name: 'cerrar', size: 16 })) : null); })() : null,
+                    c.escudo ? h('button', { type: 'button', className: 'escg__x', 'aria-label': 'Quitar escudo', title: 'Quitar escudo', onClick: function () { poner(null); } }, h(G.Icon, { name: 'cerrar', size: 16 })) : null,
+                    h('button', { type: 'button', className: 'escg__man', 'aria-expanded': grpMan === g, onClick: function () { setGrpMan(grpMan === g ? null : g); } }, h(G.Icon, { name: 'equipo', size: 16 }), grpMan === g ? 'Listo' : 'Elegir los clientes del grupo'),
+                    grpMan === g ? h('div', { className: 'gman' }, state.clientes.slice().sort(function (a, b) { var A = grupoBaseTxt(a.grupo) === g ? 0 : 1, B = grupoBaseTxt(b.grupo) === g ? 0 : 1; return A - B || String(a.nombre).localeCompare(String(b.nombre)); }).map(function (q) {
+                      var dentro = grupoBaseTxt(q.grupo) === g;
+                      return h('button', { key: q.id, type: 'button', className: 'gman__it' + (dentro ? ' is-on' : ''), 'aria-pressed': dentro, onClick: function () { var qid = q.id;
+                          commit(function (st) { var z = st.clientes.filter(function (y) { return y.id === qid; })[0]; if (!z) return; if (dentro) { z.grupo = ''; delete z.escudo; } else { z.grupo = c.grupo; var es = st.clientes.filter(function (y) { return y.escudo && grupoBaseTxt(y.grupo) === g; })[0]; if (es) z.escudo = es.escudo; else delete z.escudo; } }); } },
+                        h('span', { className: 'gman__ck', 'aria-hidden': 'true' }, dentro ? h(G.Icon, { name: 'check', size: 14 }) : null),
+                        h('span', { className: 'gman__tx' }, h('b', null, q.nombre), h('small', null, dentro ? 'En el grupo' : ((q.grupo || '').trim() ? q.grupo : 'Sin grupo'))));
+                    })) : null); })() : null,
                 h(G.Button, { full: true, size: 'md', icon: copiado === 'inv' + c.id ? 'check' : 'copiar', onClick: function () { copiar(invitacion(c), 'inv' + c.id); } }, copiado === 'inv' + c.id ? 'Invitación copiada' : 'Copiar invitación'),
                 h('a', { className: 'g-btn g-btn--secondary g-btn--md g-btn--full', href: 'https://wa.me/?text=' + encodeURIComponent(invitacion(c)), target: '_blank', rel: 'noopener' }, h(G.Icon, { name: 'mensaje', size: 18 }), 'Enviar por WhatsApp'),
                 bajaConf ? h('div', { className: 'confirm' }, h('p', { className: 'small', style: { margin: 0 } }, 'Deja de poder entrar. Sus sesiones y cobros se quedan en tu historial.'),
