@@ -1278,6 +1278,10 @@ a.g-btn { text-decoration: none; }
 .flback { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 232px; width: 46px; height: 46px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: 0 6px 20px rgba(0,0,0,.22); cursor: pointer; opacity: 0; transform: translateY(-8px) scale(.9); pointer-events: none; transition: opacity .18s, transform .18s; }
 .flback .g-icon { display: block; }
 
+.pk__cnt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 0 0 6px; }
+.pk__desde { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-muted); }
+.pk__desde select, .pk__desde input { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-sunken); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 10px; }
+.pk__desde input { border-radius: 10px; padding: 3px 8px; }
 /* 2.16 · semana de la ficha */
 .cwk__nav { display: flex; align-items: center; gap: 6px; } .cwk__rg { min-width: 92px; text-align: center; }
 @media (max-width: 560px) { .cwk__head { flex-wrap: wrap; align-items: center; } .cwk__nav { width: 100%; } .cwk__rg { flex: 1; } .cwk__hoy { order: 9; } }
@@ -3898,7 +3902,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     // 2.15 · lo que se enseña como «N SERIES» del bloque: el número más alto de series de sus ejercicios (si uno se cambió a mano a 3 y el bloque pone 2, sale 3)
     function serBloque(b) { var mx = 0; (b.ejercicios || []).forEach(function (e) { var v = Number(e.series) || 0; if (v > mx) mx = v; }); return mx ? String(mx) : (b.series ? String(b.series) : ''); }
 </script>
-<script>window.GAGOR_VERSION = "2.16";
+<script>window.GAGOR_VERSION = "2.17";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6959,7 +6963,7 @@ window.GAGOR_reducirFoto = function (file) {
     var cs = useState(state.clientes[0] ? state.clientes[0].id : null); var cid = cs[0], setCid = cs[1];
     var wk = useState(0); var week = wk[0], setWeek = wk[1];
     var swk = useState(0); var semOff = swk[0], setSemOff = swk[1];
-    var cwk = useState({ cid: null, off: 0 }); var cwSem = cwk[0], setCwSem = cwk[1]; // 2.16 · semana que se ve en la ficha del cliente
+    var cwk = useState({ cid: null, off: 0 }); var cwSem = cwk[0], setCwSem = cwk[1]; var rdk = useState({ id: null, desde: null, modo: '1' }); var repDesde = rdk[0], setRepDesde = rdk[1]; // 2.17 · desde cuándo avisa de ejercicios ya hechos // 2.16 · semana que se ve en la ficha del cliente
     var vsk = useState(null); var verSes = vsk[0], setVerSes0 = vsk[1];
     var msl = useState(null); var mSel = msl[0], setMSel = msl[1]; // 1.78 · varias sesiones a la vez: { cid, ids: [], ver, tab }
     var amk = useState(''); var avisoMov = amk[0], setAvisoMov = amk[1];
@@ -8230,11 +8234,21 @@ window.GAGOR_reducirFoto = function (file) {
       }
       function txtHist(x) { var r = (x.reps === null || x.reps === undefined ? 0 : x.reps) + (x.repsD !== null && x.repsD !== undefined ? '/' + x.repsD : ''); return r + (r === '1' || r === 1 ? ' rep' : ' reps') + ' · ' + (x.x2 && x.kg ? '2 × ' : '') + String(x.kg === null ? 0 : x.kg).replace('.', ',') + ' kg'; }
       var repSem = {};
+      // 2.17 · desde cuándo avisar: por defecto la semana de la sesión; vuelve a eso al abrir otra sesión
+      var repKey = d.id || 'nueva'; var repModo = repDesde.id === repKey ? repDesde.modo : 'l'; var repFecha = repDesde.id === repKey ? repDesde.desde : null;
+      function ponRep(m, f) { setRepDesde({ id: repKey, modo: m, desde: f === undefined ? repFecha : f }); }
+      var repDia = repModo === 'f' ? repFecha : (/^\d{4}-/.test(repModo) ? repModo : null);
+      var DSR = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+      function diaTxt(f) { return DSR[new Date(f + 'T12:00:00').getDay()] + ' ' + Number(f.slice(8)) + '/' + Number(f.slice(5, 7)); }
+      var repTxt = repDia && d.fecha && repDia < ST.semanaDe(d.fecha) ? 'desde el ' + diaTxt(repDia) : 'esta semana';
       if (esSesion && d.clienteId && d.fecha) {
         var lunS = ST.semanaDe(d.fecha); var domS = ST.iso(ST.addDays(new Date(lunS + 'T12:00:00'), 6)); var DS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-        state.sesiones.filter(function (q) { return q.clienteId === d.clienteId && q.id !== d.id && !q.local && q.fecha >= lunS && q.fecha <= domS; }).forEach(function (q) {
+        var MS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+        var desdeS = repModo === 'f' ? (repFecha && repFecha <= domS ? repFecha : lunS) : (/^\d{4}-/.test(repModo) ? repModo : lunS);
+        var otroMes = desdeS.slice(0, 7) !== domS.slice(0, 7);
+        state.sesiones.filter(function (q) { return q.clienteId === d.clienteId && q.id !== d.id && !q.local && q.fecha >= desdeS && q.fecha <= domS; }).forEach(function (q) {
           ST.ejerciciosPlanos(q).forEach(function (fx) { if (!fx.e.ejId) return; var hecho = (q.registros[fx.key] || []).some(function (r) { return r.done; }) || q.estado === 'hecha';
-            (repSem[fx.e.ejId] = repSem[fx.e.ejId] || []).push(DS[new Date(q.fecha + 'T12:00:00').getDay()] + ' ' + Number(q.fecha.slice(8)) + (hecho ? ' (hecho)' : (q.fecha < hoyIso ? ' (sin hacer)' : (q.fecha === hoyIso ? ' (hoy)' : ' (programado)')))); });
+            (repSem[fx.e.ejId] = repSem[fx.e.ejId] || []).push(DS[new Date(q.fecha + 'T12:00:00').getDay()] + ' ' + Number(q.fecha.slice(8)) + (otroMes ? ' ' + MS[Number(q.fecha.slice(5, 7)) - 1] : '') + (hecho ? ' (hecho)' : (q.fecha < hoyIso ? ' (sin hacer)' : (q.fecha === hoyIso ? ' (hoy)' : ' (programado)')))); });
         });
       }
       var regsHechos = ses ? Object.keys(ses.registros || {}).filter(function (k) { return (ses.registros[k] || []).some(function (r) { return r.done; }); }) : [];
@@ -8431,7 +8445,13 @@ window.GAGOR_reducirFoto = function (file) {
               h('input', { className: 'pk__q', autoFocus: true, value: pickEj.q, placeholder: 'Busca: banca, squat, hip, foam, copenhague…', 'aria-label': 'Buscar ejercicio', onChange: function (ev) { setPickEj(Object.assign({}, pickEj, { q: ev.target.value })); }, onKeyDown: function (ev) { if (ev.key === 'Enter' && res0[0]) elegirEj(res0[0].id); if (ev.key === 'Escape') setPickEj(null); } }),
               h('button', { type: 'button', className: 'dses__x', 'aria-label': 'Cerrar', onClick: function () { setPickEj(null); } }, '×')),
             h('button', { type: 'button', className: 'pk__rx', onClick: elegirReaccion }, h('b', null, '⚡ Reacción'), h('small', null, 'Flechas, números, colores, formas, sonidos… a pantalla completa')),
-            h('p', { className: 'muted small', style: { margin: '0 0 6px' } }, pickEj.q.trim() ? (tot0 ? tot0 + (tot0 === 1 ? ' ejercicio' : ' ejercicios') + ' · Enter elige el marcado' : 'Nada con «' + pickEj.q.trim() + '». Prueba con otra palabra o en inglés.') : state.ejercicios.length + ' ejercicios · escribe cualquier palabra del nombre'),
+            h('div', { className: 'pk__cnt' }, h('p', { className: 'muted small', style: { margin: 0 } }, pickEj.q.trim() ? (tot0 ? tot0 + (tot0 === 1 ? ' ejercicio' : ' ejercicios') + ' · Enter elige el marcado' : 'Nada con «' + pickEj.q.trim() + '». Prueba con otra palabra o en inglés.') : state.ejercicios.length + ' ejercicios · escribe cualquier palabra del nombre'),
+              esSesion && d.clienteId ? h('label', { className: 'pk__desde' }, h('span', null, 'Avisar desde'),
+                h('select', { value: repModo, 'aria-label': 'Desde qué día avisar de ejercicios ya hechos', onChange: function (ev) { var m = ev.target.value; ponRep(m, m === 'f' ? (repFecha || ST.iso(ST.addDays(new Date(ST.semanaDe(d.fecha) + 'T12:00:00'), -1))) : repFecha); } },
+                  (function () { var l0 = ST.semanaDe(d.fecha); var op = [h('option', { key: 'l', value: 'l' }, diaTxt(l0) + ' · esta semana')];
+                    for (var k = 1; k <= 7; k++) { var f = ST.iso(ST.addDays(new Date(l0 + 'T12:00:00'), -k)); op.push(h('option', { key: f, value: f }, diaTxt(f))); }
+                    op.push(h('option', { key: 'f', value: 'f' }, 'otro día…')); return op; })()),
+                repModo === 'f' ? h('input', { type: 'date', value: repFecha || '', max: d.fecha, 'aria-label': 'Fecha desde la que avisar', onChange: function (ev) { ponRep('f', ev.target.value || null); } }) : null) : null),
             h('div', { className: 'pk__list' }, grp.map(function (o) {
               return h('div', { key: o.g, className: 'pk__grp', style: { '--gc': colorGrupo(o.g) } }, h('p', { className: 'pk__gh' }, h('i', null), h('b', null, o.g), h('span', null, o.items.length)),
                 o.items.map(function (x) {
@@ -8651,7 +8671,7 @@ window.GAGOR_reducirFoto = function (file) {
                         h('span', { className: 'edx__hv' }, hx.veces === 1 ? 'Lo ha hecho 1 vez' : 'Lo ha hecho ' + hx.veces + ' veces'),
                         hx.ult.kg !== null && String(e.carga).replace(',', '.') !== String(hx.ult.kg) ? h('button', { type: 'button', className: 'edx__usar', onClick: function () { campoEj(bi, ei, 'carga', String(hx.ult.kg).replace('.', ',')); } }, 'Poner ' + String(hx.ult.kg).replace('.', ',') + ' kg') : null);
                     })() : null,
-                    e.ejId && repSem[e.ejId] ? h('p', { className: 'edx__rep', role: 'note' }, '▲ Ya lo tiene esta semana: ' + repSem[e.ejId].join(', ')) : null,
+                    e.ejId && repSem[e.ejId] ? h('p', { className: 'edx__rep', role: 'note' }, '▲ Ya lo tiene ' + repTxt + ': ' + repSem[e.ejId].join(', ')) : null,
                     e.seg && !e.clOn ? null : (e.clOn ? h('span', { className: 'edx__cl' },
                         h('b', null, 'Cluster'),
                         h('input', { className: 'edx__in edx__clt', value: e.clT, placeholder: '3 o 3-2-1', inputMode: 'text', 'aria-label': 'Tramos por serie', title: 'Número de tramos (3) o cada tramo con guiones (3-2-1). Con guiones, las reps se ponen solas.', onChange: function (ev) { var v = ev.target.value.replace(/[^0-9-]/g, ''), pc = clPatron(v);
