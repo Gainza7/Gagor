@@ -1278,6 +1278,11 @@ a.g-btn { text-decoration: none; }
 .flback { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 232px; width: 46px; height: 46px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: 0 6px 20px rgba(0,0,0,.22); cursor: pointer; opacity: 0; transform: translateY(-8px) scale(.9); pointer-events: none; transition: opacity .18s, transform .18s; }
 .flback .g-icon { display: block; }
 
+/* 2.16 · semana de la ficha */
+.cwk__nav { display: flex; align-items: center; gap: 6px; } .cwk__rg { min-width: 92px; text-align: center; }
+@media (max-width: 560px) { .cwk__head { flex-wrap: wrap; align-items: center; } .cwk__nav { width: 100%; } .cwk__rg { flex: 1; } .cwk__hoy { order: 9; } }
+.cwk__arr { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; } .cwk__arr:active { background: var(--surface-sunken); }
+.cwk__hoy { height: 30px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--surface-sunken); color: var(--ink); font: 700 13px var(--font-sans); cursor: pointer; }
 /* 2.14 · bandas */
 .edx__banda { display: grid; place-items: center; min-height: 100%; padding: 0 8px; border-radius: 12px; background: #fbefd9; color: #8a5a12; font: 800 13px var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .edx__rw--kg:has(.is-banda) { grid-template-columns: 1fr !important; } .edx__rsel.is-banda { width: 100%; max-width: none; background-color: #fbefd9; color: #8a5a12; font-weight: 800; border-color: #e7c98f; }
@@ -3893,7 +3898,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     // 2.15 · lo que se enseña como «N SERIES» del bloque: el número más alto de series de sus ejercicios (si uno se cambió a mano a 3 y el bloque pone 2, sale 3)
     function serBloque(b) { var mx = 0; (b.ejercicios || []).forEach(function (e) { var v = Number(e.series) || 0; if (v > mx) mx = v; }); return mx ? String(mx) : (b.series ? String(b.series) : ''); }
 </script>
-<script>window.GAGOR_VERSION = "2.15";
+<script>window.GAGOR_VERSION = "2.16";
 /* ======================================================= GAGOR · beta · idiomas */
 /* Los textos de la app están escritos en castellano y pasan por t(). Aquí viven las
    traducciones al inglés y al catalán, con el texto castellano como clave. Lo que no
@@ -6954,6 +6959,7 @@ window.GAGOR_reducirFoto = function (file) {
     var cs = useState(state.clientes[0] ? state.clientes[0].id : null); var cid = cs[0], setCid = cs[1];
     var wk = useState(0); var week = wk[0], setWeek = wk[1];
     var swk = useState(0); var semOff = swk[0], setSemOff = swk[1];
+    var cwk = useState({ cid: null, off: 0 }); var cwSem = cwk[0], setCwSem = cwk[1]; // 2.16 · semana que se ve en la ficha del cliente
     var vsk = useState(null); var verSes = vsk[0], setVerSes0 = vsk[1];
     var msl = useState(null); var mSel = msl[0], setMSel = msl[1]; // 1.78 · varias sesiones a la vez: { cid, ids: [], ver, tab }
     var amk = useState(''); var avisoMov = amk[0], setAvisoMov = amk[1];
@@ -7442,9 +7448,17 @@ window.GAGOR_reducirFoto = function (file) {
               var DSEM = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
               function rango(lun) { var a = new Date(lun + 'T12:00:00'), b = ST.addDays(a, 6); return a.getMonth() === b.getMonth() ? a.getDate() + ' – ' + b.getDate() + ' ' + MES[b.getMonth()] : a.getDate() + ' ' + MES[a.getMonth()] + ' – ' + b.getDate() + ' ' + MES[b.getMonth()]; }
               var lunHoy = ST.semanaDe(hoyIso);
-              var dias = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return ST.iso(ST.addDays(new Date(lunHoy + 'T12:00:00'), k)); });
+              var off = cwSem.cid === c.id ? cwSem.off : 0; function irSem(o) { setCwSem({ cid: c.id, off: o }); }
+              var lunVer = ST.iso(ST.addDays(new Date(lunHoy + 'T12:00:00'), off * 7));
+              var dias = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return ST.iso(ST.addDays(new Date(lunVer + 'T12:00:00'), k)); });
+              var titSem = off === 0 ? 'Esta semana' : off === -1 ? 'Semana pasada' : off === 1 ? 'Semana que viene' : (off < 0 ? 'Hace ' + (-off) + ' semanas' : 'Dentro de ' + off + ' semanas');
               return h('div', { key: 'sem', className: 'panel cwk' },
-                h('div', { className: 'cwk__head' }, h('h2', { className: 'h2', style: { margin: 0 } }, 'Esta semana'), h('span', { className: 'muted small' }, rango(lunHoy))),
+                h('div', { className: 'cwk__head' }, h('h2', { className: 'h2', style: { margin: 0 } }, titSem),
+                  h('div', { className: 'cwk__nav' },
+                    off !== 0 ? h('button', { type: 'button', className: 'cwk__hoy', onClick: function () { irSem(0); } }, 'Hoy') : null,
+                    h('button', { type: 'button', className: 'cwk__arr', 'aria-label': 'Semana anterior', onClick: function () { irSem(off - 1); } }, h(G.Icon, { name: 'atras', size: 16 })),
+                    h('span', { className: 'muted small cwk__rg' }, rango(lunVer)),
+                    h('button', { type: 'button', className: 'cwk__arr', 'aria-label': 'Semana siguiente', onClick: function () { irSem(off + 1); } }, h(G.Icon, { name: 'adelante', size: 16 })))),
                 h('div', { className: 'cwk__grid' }, dias.map(function (d, k) { var del = ses.filter(function (q) { return q.fecha === d; }).slice().reverse();
                   return h('div', { key: d, className: 'cwk__d' + (d === hoyIso ? ' is-hoy' : '') },
                     h('span', { className: 'cwk__dl' }, DSEM[k] + ' ' + Number(d.slice(8))),
